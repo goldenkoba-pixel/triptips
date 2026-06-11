@@ -1317,6 +1317,32 @@ export const USEFUL_APPS: UsefulApp[] = [
   { name: "Egyptair", emoji: "✈️", desc: "Vols domestiques Caire-Louxor-Hurghada-Sharm.", category: "Transport", country: "egypt" },
   { name: "Vodafone Cash", emoji: "📱", desc: "Paiement mobile + transferts. Carte SIM Vodafone à l'aéroport.", category: "Argent", country: "egypt" },
 
+
+  // Tunisie
+  { name: "Bolt", emoji: "⚡", desc: "VTC fiable à Tunis et Sousse, compteur garanti.", category: "Transport", country: "tunisia" },
+  { name: "Glovo", emoji: "🛵", desc: "Livraison food principale en Tunisie.", category: "Food", country: "tunisia" },
+  { name: "Ooredoo / Orange TN", emoji: "📶", desc: "SIM à l'aéroport (~20 TND), pas d'eSIM grand public.", category: "Connectivité", country: "tunisia" },
+
+  // Inde
+  { name: "Uber", emoji: "🚗", desc: "Excellent dans toutes les métropoles indiennes.", category: "Transport", country: "india" },
+  { name: "Ola", emoji: "🚕", desc: "Alternative locale à Uber, souvent moins chère.", category: "Transport", country: "india" },
+  { name: "Zomato", emoji: "🍛", desc: "Livraison food + avis restos. Indispensable.", category: "Food", country: "india" },
+  { name: "Swiggy", emoji: "🥘", desc: "Concurrent de Zomato, livraison rapide.", category: "Food", country: "india" },
+  { name: "IRCTC Rail Connect", emoji: "🚆", desc: "App officielle pour réserver les trains.", category: "Transport", country: "india" },
+  { name: "Paytm / PhonePe", emoji: "📱", desc: "Paiement UPI roi en Inde. Compte avec passeport possible.", category: "Argent", country: "india" },
+
+  // Sénégal
+  { name: "Yango", emoji: "🚗", desc: "VTC russe très implanté à Dakar.", category: "Transport", country: "senegal" },
+  { name: "Heetch", emoji: "🚕", desc: "VTC francophone à Dakar.", category: "Transport", country: "senegal" },
+  { name: "Orange Money", emoji: "💰", desc: "Paiement mobile omniprésent.", category: "Argent", country: "senegal" },
+  { name: "Wave", emoji: "🌊", desc: "Transferts d'argent moins chers qu'Orange Money.", category: "Argent", country: "senegal" },
+
+  // Espagne
+  { name: "Cabify", emoji: "🚖", desc: "VTC alternative à Uber, fort en Espagne.", category: "Transport", country: "spain" },
+  { name: "Free Now", emoji: "🚕", desc: "Taxis officiels via app, prix au compteur.", category: "Transport", country: "spain" },
+  { name: "Renfe", emoji: "🚆", desc: "App officielle pour AVE et trains régionaux.", category: "Transport", country: "spain" },
+  { name: "ElTenedor (TheFork)", emoji: "🍽️", desc: "Réservation restos avec -30 à -50%.", category: "Food", country: "spain" },
+  { name: "Bizum", emoji: "💸", desc: "Paiement entre proches via numéro (besoin compte ES).", category: "Argent", country: "spain" },
 ];
 
 export type Challenge = {
