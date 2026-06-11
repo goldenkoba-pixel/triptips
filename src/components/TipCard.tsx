@@ -89,20 +89,6 @@ export function TipCard({
           <span className="font-bold">Astuce locale · </span>
           {tip.localTip}
         </p>
-        {countrySlug && (
-          <button
-            onClick={() => setShowReviews((v) => !v)}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-[11px] font-bold text-secondary-foreground"
-          >
-            <MessageCircle className="h-3 w-3" />
-            {showReviews ? "—" : "💬"} Avis / Reviews
-          </button>
-        )}
-        {showReviews && countrySlug && (
-          <div className="pt-2">
-            <ReviewsSection tipId={tip.id} countrySlug={countrySlug} citySlug={citySlug} />
-          </div>
-        )}
       </div>
     </article>
   );
