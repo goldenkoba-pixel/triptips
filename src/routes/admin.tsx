@@ -5,8 +5,12 @@ import { AlertTriangle, Check, X } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
+import { moderateScamReport } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/admin")({
+  // Don't SSR admin content — avoids leaking pending reports in initial HTML
+  // before the client-side auth check redirects non-admins.
+  ssr: false,
   component: AdminPage,
 });
 
