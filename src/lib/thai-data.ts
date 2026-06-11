@@ -1156,3 +1156,144 @@ export const CHECKLIST: ChecklistItem[] = [
   { id: "ck-eg2", country: "egypt", label: "Installer Uber", cat: "Transport" },
   { id: "ck-eg3", country: "egypt", label: "Petits billets EGP (bakchich)", cat: "Argent" },
 ];
+
+export type Law = {
+  id: string;
+  country: string;
+  emoji: string;
+  title: string;
+  level: "critique" | "important" | "bon-à-savoir";
+  category: "Drogues" | "Royauté/État" | "Religion" | "Tenue" | "Alcool" | "LGBT" | "Photo" | "Conduite" | "Argent" | "Mœurs";
+  description: string;
+  penalty?: string;
+  tip?: string;
+};
+
+export const LAWS: Law[] = [
+  // ============ THAÏLANDE ============
+  { id: "law-th1", country: "thailand", emoji: "👑", title: "Lèse-majesté : ne JAMAIS critiquer la famille royale", level: "critique", category: "Royauté/État",
+    description: "Article 112 : insulter, diffamer ou menacer le roi, la reine, l'héritier ou le régent est un crime. Même un post Facebook, un billet abîmé (la photo du roi est dessus) ou marcher sur un billet compte.",
+    penalty: "3 à 15 ans de prison par chef d'accusation",
+    tip: "Ne plaisante jamais sur la royauté, même entre amis. Lève-toi pour l'hymne royal (18h dans les gares/parcs)." },
+  { id: "law-th2", country: "thailand", emoji: "🚬", title: "Drogues : tolérance zéro (sauf cannabis encadré)", level: "critique", category: "Drogues",
+    description: "Cocaïne, ecstasy, MDMA, kétamine, méthamphétamine = peine de mort possible pour trafic, longues peines pour possession. Le cannabis est dépénalisé mais réglementé (interdit en public, <20 ans, femmes enceintes).",
+    penalty: "Jusqu'à la peine de mort pour trafic",
+    tip: "Refuse tout produit offert dans un bar/Full Moon Party. Les contrôles ciblent les touristes." },
+  { id: "law-th3", country: "thailand", emoji: "🚭", title: "Cigarette électronique = INTERDITE", level: "critique", category: "Mœurs",
+    description: "Vapoter, vendre ou même importer une e-cig/vape est illégal depuis 2014. Contrôles aéroport fréquents.",
+    penalty: "Confiscation + amende lourde + jusqu'à 10 ans",
+    tip: "Laisse ta vape à la maison. Sérieusement." },
+  { id: "law-th4", country: "thailand", emoji: "🛕", title: "Respect strict des temples", level: "important", category: "Religion",
+    description: "Épaules et genoux couverts, chaussures retirées, ne pointe pas les pieds vers un Bouddha, ne touche pas un moine si tu es une femme.",
+    tip: "Garde un paréo léger dans ton sac." },
+  { id: "law-th5", country: "thailand", emoji: "🍺", title: "Alcool : horaires stricts", level: "important", category: "Alcool",
+    description: "Vente uniquement 11h-14h et 17h-minuit. Interdit les jours de fêtes bouddhistes et la veille d'élections. Pas d'alcool dans les temples ni dans certains parcs.",
+    tip: "Fais tes stocks avant 14h pour l'apéro plage." },
+
+  // ============ ALGÉRIE ============
+  { id: "law-dz1", country: "algeria", emoji: "📸", title: "Photos interdites : militaire, police, infrastructures", level: "critique", category: "Photo",
+    description: "Photographier un poste de police, un militaire, un aéroport, un pont, un barrage ou un palais présidentiel = soupçon d'espionnage. Très sérieux.",
+    penalty: "Garde à vue, confiscation matériel, jusqu'à plusieurs années",
+    tip: "Demande TOUJOURS avant. Dans le doute, range l'appareil." },
+  { id: "law-dz2", country: "algeria", emoji: "🚬", title: "Drogues : très lourdes peines", level: "critique", category: "Drogues",
+    description: "Possession, consommation ou trafic = prison ferme. Cannabis inclus, malgré la production locale.",
+    penalty: "2 à 20 ans + amendes lourdes" },
+  { id: "law-dz3", country: "algeria", emoji: "🍺", title: "Alcool : vente très restreinte", level: "important", category: "Alcool",
+    description: "Vente interdite le vendredi, jours fériés et tout le Ramadan. Pas d'alcool en public. Manger/boire en public pendant le Ramadan peut entraîner une arrestation.",
+    tip: "Hôtels et restos classés peuvent servir. Discrétion." },
+  { id: "law-dz4", country: "algeria", emoji: "🏳️‍🌈", title: "Homosexualité : criminalisée", level: "critique", category: "LGBT",
+    description: "Article 338 du code pénal. Toute relation entre personnes de même sexe est interdite. Affichage public à éviter absolument.",
+    penalty: "2 mois à 2 ans + amende" },
+  { id: "law-dz5", country: "algeria", emoji: "👗", title: "Tenue : couvrante, surtout pour les femmes", level: "important", category: "Tenue",
+    description: "Pas obligatoire de se voiler mais épaules, décolleté et jambes couverts hors plages/hôtels. Évite shorts courts en ville.",
+    tip: "Un foulard léger dans le sac est utile pour les mosquées." },
+  { id: "law-dz6", country: "algeria", emoji: "💱", title: "Change au noir : illégal mais omniprésent", level: "important", category: "Argent",
+    description: "Le change parallèle (Square Port Saïd, Alger) offre 2x le taux officiel mais c'est illégal. Risque d'arnaque ou de contrôle.",
+    tip: "Petits montants, change recommandé via hôtel ou agence officielle pour la sécurité." },
+  { id: "law-dz7", country: "algeria", emoji: "🚗", title: "Conduite : ceinture, alcool zéro", level: "bon-à-savoir", category: "Conduite",
+    description: "Alcoolémie 0,00. Ceinture obligatoire avant + arrière. Permis international requis.",
+    tip: "Routes sahariennes : escorte parfois obligatoire selon zones." },
+
+  // ============ MAROC ============
+  { id: "law-ma1", country: "morocco", emoji: "🚬", title: "Cannabis (kif) : illégal malgré la culture", level: "critique", category: "Drogues",
+    description: "Achat/consommation reste un délit pour les touristes. Rif = zone à risque, vendeurs liés à la police parfois.",
+    penalty: "Amende lourde, prison ferme possible" },
+  { id: "law-ma2", country: "morocco", emoji: "🏳️‍🌈", title: "Homosexualité : article 489 — interdite", level: "critique", category: "LGBT",
+    description: "Relations entre personnes de même sexe punies. Discrétion totale exigée en public.",
+    penalty: "6 mois à 3 ans + amende" },
+  { id: "law-ma3", country: "morocco", emoji: "🕌", title: "Mosquées : interdites aux non-musulmans", level: "important", category: "Religion",
+    description: "Sauf exceptions (Hassan II à Casablanca). Ne pas entrer sans autorisation.",
+    tip: "Tenue couvrante près des lieux de culte." },
+  { id: "law-ma4", country: "morocco", emoji: "💑", title: "Cohabitation non-mariés", level: "bon-à-savoir", category: "Mœurs",
+    description: "Officiellement interdite pour les Marocains. Tolérée pour touristes étrangers en hôtel. Riads peuvent demander preuves.",
+    tip: "Réserve un hôtel classé pour éviter les questions." },
+  { id: "law-ma5", country: "morocco", emoji: "🌙", title: "Ramadan : manger en public mal vu", level: "important", category: "Religion",
+    description: "Pas illégal pour les étrangers mais très mal perçu. Cafés/restos fermés le jour dans les petites villes.",
+    tip: "Mange à l'hôtel ou discrètement." },
+
+  // ============ TURQUIE ============
+  { id: "law-tr1", country: "turkey", emoji: "🇹🇷", title: "Insulter Atatürk ou le drapeau = délit", level: "critique", category: "Royauté/État",
+    description: "Loi 5816 : protège la mémoire d'Atatürk. Ne déchire pas un billet, ne pose pas un pied sur un drapeau, pas de blague.",
+    penalty: "1 à 3 ans de prison" },
+  { id: "law-tr2", country: "turkey", emoji: "🏺", title: "Antiquités : exportation interdite", level: "critique", category: "Mœurs",
+    description: "Sortir une pièce archéologique, même un caillou romain trouvé au sol = trafic de biens culturels.",
+    penalty: "5 à 12 ans de prison",
+    tip: "N'achète qu'avec certificat officiel." },
+  { id: "law-tr3", country: "turkey", emoji: "🚬", title: "Drogues : tolérance zéro", level: "critique", category: "Drogues",
+    description: "Cannabis inclus. Contrôles fréquents à Istanbul (Taksim, festivals).",
+    penalty: "2 à 5 ans minimum" },
+  { id: "law-tr4", country: "turkey", emoji: "🕌", title: "Mosquées : règles strictes", level: "important", category: "Religion",
+    description: "Femmes : foulard + épaules/genoux couverts. Hommes : pantalon long. Pas de visite pendant la prière.",
+    tip: "Foulards prêtés à l'entrée de la Mosquée Bleue." },
+
+  // ============ INDONÉSIE ============
+  { id: "law-id1", country: "indonesia", emoji: "🚬", title: "Drogues : peine de mort à Bali", level: "critique", category: "Drogues",
+    description: "Trafic = peloton d'exécution (cas réels). Possession = des années de prison à Kerobokan. Contrôles aéroport Denpasar systématiques.",
+    penalty: "Jusqu'à la peine de mort",
+    tip: "Ne porte JAMAIS un sac pour quelqu'un d'autre." },
+  { id: "law-id2", country: "indonesia", emoji: "💑", title: "Sexe hors mariage : nouveau code pénal", level: "important", category: "Mœurs",
+    description: "Depuis 2026, le sexe hors mariage est un délit (plainte de famille requise). Risque réel surtout pour couples non mariés en homestay.",
+    penalty: "Jusqu'à 1 an de prison",
+    tip: "Réserve hôtels classés, plus tolérants envers touristes." },
+  { id: "law-id3", country: "indonesia", emoji: "🛕", title: "Temples balinais : sarong obligatoire", level: "important", category: "Religion",
+    description: "Sarong + ceinture fournis à l'entrée. Femmes en règles ne peuvent pas entrer (règle religieuse).",
+    tip: "Respecte les offrandes au sol — ne marche pas dessus." },
+  { id: "law-id4", country: "indonesia", emoji: "🛵", title: "Scooter : permis international + casque", level: "important", category: "Conduite",
+    description: "Sans permis valide, ton assurance ne couvre RIEN en cas d'accident. Contrôles fréquents à Bali, amende 250k IDR sur place.",
+    tip: "Le permis A est requis. Le bakchich tente — refuse poliment et demande le poste." },
+  { id: "law-id5", country: "indonesia", emoji: "🏳️‍🌈", title: "Aceh : charia stricte", level: "critique", category: "LGBT",
+    description: "Province d'Aceh applique la charia : alcool, jeux d'argent, relations hors mariage et homosexualité punis de coups de bâton publics.",
+    tip: "Évite Aceh si concerné. Ailleurs, tolérance variable." },
+
+  // ============ VIETNAM ============
+  { id: "law-vn1", country: "vietnam", emoji: "🇻🇳", title: "Critiquer le Parti = délit", level: "critique", category: "Royauté/État",
+    description: "Posts politiques, drapeau VN du sud, propagande anti-État = arrestation. Loi cybersécurité 2019 surveille les réseaux.",
+    penalty: "Plusieurs années de prison" },
+  { id: "law-vn2", country: "vietnam", emoji: "🚬", title: "Drogues : sévérité extrême", level: "critique", category: "Drogues",
+    description: "Possession >600g héroïne = peine de mort. Cannabis = prison ferme.",
+    penalty: "Jusqu'à la peine de mort" },
+  { id: "law-vn3", country: "vietnam", emoji: "📸", title: "Photos militaires/frontières interdites", level: "important", category: "Photo",
+    description: "Bases militaires, frontière chinoise/cambodgienne, aéroports.",
+    tip: "Demande avant de photographier des personnes en uniforme." },
+  { id: "law-vn4", country: "vietnam", emoji: "🛂", title: "Garde TOUJOURS ton passeport sur toi", level: "important", category: "Mœurs",
+    description: "Contrôles d'identité possibles. L'hôtel doit déclarer ta présence à la police locale.",
+    tip: "Photo copie + original dans 2 endroits différents." },
+
+  // ============ ÉGYPTE ============
+  { id: "law-eg1", country: "egypt", emoji: "📸", title: "Photos militaires/ponts interdites", level: "critique", category: "Photo",
+    description: "Soldats, postes police, ponts du Nil, aéroports, métro du Caire. Risque arrestation immédiate.",
+    penalty: "Garde à vue, possible procès espionnage" },
+  { id: "law-eg2", country: "egypt", emoji: "🏳️‍🌈", title: "LGBT : pas illégal mais traqué via 'débauche'", level: "critique", category: "LGBT",
+    description: "Police utilise Grindr/Tinder pour piéger. Loi sur la débauche utilisée comme prétexte.",
+    penalty: "Jusqu'à 3 ans",
+    tip: "Évite les apps de rencontre sur place." },
+  { id: "law-eg3", country: "egypt", emoji: "🏺", title: "Antiquités : exportation = prison", level: "critique", category: "Mœurs",
+    description: "Même un fragment ramassé à Saqqarah. Scanners aéroport détectent la pierre ancienne.",
+    penalty: "5 ans minimum + amende énorme" },
+  { id: "law-eg4", country: "egypt", emoji: "👗", title: "Tenue couvrante hors resorts", level: "important", category: "Tenue",
+    description: "Le Caire, Louxor, Alexandrie : épaules + genoux couverts. Maillot ok uniquement à Hurghada/Sharm.",
+    tip: "Foulard utile pour mosquées et soleil." },
+  { id: "law-eg5", country: "egypt", emoji: "💊", title: "Médicaments : Tramadol = drogue", level: "critique", category: "Drogues",
+    description: "Tramadol, codéine, opiacés = saisie + arrestation à l'aéroport. Ordonnance traduite obligatoire.",
+    tip: "Voyage avec ordonnance + boîte d'origine." },
+];

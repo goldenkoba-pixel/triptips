@@ -13,6 +13,7 @@ import { Route as TripRouteImport } from './routes/trip'
 import { Route as TdacRouteImport } from './routes/tdac'
 import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as MapRouteImport } from './routes/map'
+import { Route as LawsRouteImport } from './routes/laws'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as ChallengesRouteImport } from './routes/challenges'
 import { Route as AppsRouteImport } from './routes/apps'
@@ -37,6 +38,11 @@ const SafetyRoute = SafetyRouteImport.update({
 const MapRoute = MapRouteImport.update({
   id: '/map',
   path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LawsRoute = LawsRouteImport.update({
+  id: '/laws',
+  path: '/laws',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExploreRoute = ExploreRouteImport.update({
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/apps': typeof AppsRoute
   '/challenges': typeof ChallengesRoute
   '/explore': typeof ExploreRoute
+  '/laws': typeof LawsRoute
   '/map': typeof MapRoute
   '/safety': typeof SafetyRoute
   '/tdac': typeof TdacRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/apps': typeof AppsRoute
   '/challenges': typeof ChallengesRoute
   '/explore': typeof ExploreRoute
+  '/laws': typeof LawsRoute
   '/map': typeof MapRoute
   '/safety': typeof SafetyRoute
   '/tdac': typeof TdacRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/apps': typeof AppsRoute
   '/challenges': typeof ChallengesRoute
   '/explore': typeof ExploreRoute
+  '/laws': typeof LawsRoute
   '/map': typeof MapRoute
   '/safety': typeof SafetyRoute
   '/tdac': typeof TdacRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/apps'
     | '/challenges'
     | '/explore'
+    | '/laws'
     | '/map'
     | '/safety'
     | '/tdac'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/apps'
     | '/challenges'
     | '/explore'
+    | '/laws'
     | '/map'
     | '/safety'
     | '/tdac'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/apps'
     | '/challenges'
     | '/explore'
+    | '/laws'
     | '/map'
     | '/safety'
     | '/tdac'
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   AppsRoute: typeof AppsRoute
   ChallengesRoute: typeof ChallengesRoute
   ExploreRoute: typeof ExploreRoute
+  LawsRoute: typeof LawsRoute
   MapRoute: typeof MapRoute
   SafetyRoute: typeof SafetyRoute
   TdacRoute: typeof TdacRoute
@@ -175,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/map'
       fullPath: '/map'
       preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laws': {
+      id: '/laws'
+      path: '/laws'
+      fullPath: '/laws'
+      preLoaderRoute: typeof LawsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explore': {
@@ -220,6 +240,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppsRoute: AppsRoute,
   ChallengesRoute: ChallengesRoute,
   ExploreRoute: ExploreRoute,
+  LawsRoute: LawsRoute,
   MapRoute: MapRoute,
   SafetyRoute: SafetyRoute,
   TdacRoute: TdacRoute,
