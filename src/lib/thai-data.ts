@@ -103,6 +103,54 @@ export const COUNTRIES: Country[] = [
     lat: 26.5, lng: 30, zoom: 5,
     preview: true,
   },
+  {
+    slug: "tunisia",
+    name: "Tunisie",
+    flag: "🇹🇳",
+    tagline: "Méditerranée, médinas, Sahara",
+    currency: "Dinar (TND)",
+    language: "Arabe / Français",
+    visa: "Exempté 90j (UE)",
+    gradient: "from-lagoon to-teal",
+    lat: 34, lng: 9, zoom: 6,
+    preview: true,
+  },
+  {
+    slug: "india",
+    name: "Inde",
+    flag: "🇮🇳",
+    tagline: "Épices, palais, Himalaya",
+    currency: "Roupie (INR)",
+    language: "Hindi / Anglais",
+    visa: "e-visa requis",
+    gradient: "from-sunset to-coral",
+    lat: 22, lng: 79, zoom: 4,
+    preview: true,
+  },
+  {
+    slug: "senegal",
+    name: "Sénégal",
+    flag: "🇸🇳",
+    tagline: "Téranga, Atlantique, savane",
+    currency: "Franc CFA (XOF)",
+    language: "Français / Wolof",
+    visa: "Exempté 90j (UE)",
+    gradient: "from-jungle to-palm",
+    lat: 14.5, lng: -14.5, zoom: 6,
+    preview: true,
+  },
+  {
+    slug: "spain",
+    name: "Espagne",
+    flag: "🇪🇸",
+    tagline: "Tapas, fiesta, plages",
+    currency: "Euro (€)",
+    language: "Espagnol",
+    visa: "Schengen (UE libre)",
+    gradient: "from-gold to-coral",
+    lat: 40, lng: -3.7, zoom: 5,
+    preview: true,
+  },
 ];
 
 export type City = {
@@ -794,6 +842,188 @@ export const CITIES: City[] = [
       apps: ["Uber", "Careem", "Talabat"],
     },
   },
+
+  // ============ TUNISIE (preview) ============
+  {
+    slug: "tunis", country: "tunisia",
+    name: "Tunis", emoji: "🕌", tagline: "Médina & Carthage",
+    vibe: "Médina UNESCO, Sidi Bou Saïd, ruines romaines",
+    gradient: "from-lagoon to-teal",
+    lat: 36.8065, lng: 10.1815,
+    budgetPerDay: { backpacker: "60 TND", mid: "160 TND", comfort: "400 TND+" },
+    neighborhoods: [
+      { name: "Médina", desc: "Souks, Zitouna, ruelles ottomanes", emoji: "🕌" },
+      { name: "Sidi Bou Saïd", desc: "Village bleu et blanc face à la mer", emoji: "💙" },
+      { name: "La Marsa / Gammarth", desc: "Plages, cafés branchés", emoji: "🏖️" },
+    ],
+    practical: {
+      transport: "Bolt à Tunis. Métro léger (TGM) vers Carthage et Marsa.",
+      payment: "Cash roi. CB ok en hôtels/grandes surfaces. ATM partout.",
+      internet: "eSIM limitée — SIM Ooredoo/Orange à l'aéroport (~20 TND).",
+      apps: ["Bolt", "Glovo", "Booking", "Google Translate"],
+    },
+  },
+  {
+    slug: "djerba", country: "tunisia",
+    name: "Djerba", emoji: "🏝️", tagline: "Île douce du Sud",
+    vibe: "Plages, synagogue Ghriba, street art à Erriadh",
+    gradient: "from-gold to-coral",
+    lat: 33.8076, lng: 10.8451,
+    budgetPerDay: { backpacker: "70 TND", mid: "180 TND", comfort: "450 TND+" },
+    neighborhoods: [
+      { name: "Houmt Souk", desc: "Capitale, marchés, restos de poisson", emoji: "🐟" },
+      { name: "Erriadh (Djerbahood)", desc: "Village peint par 150 street artistes", emoji: "🎨" },
+      { name: "Zone touristique", desc: "Resorts, plages de sable fin", emoji: "🌴" },
+    ],
+    practical: {
+      transport: "Louhage (taxi collectif) ou voiture de location.",
+      payment: "Cash. Hôtels acceptent CB.",
+      internet: "4G correcte en ville, plus faible côté plages sud.",
+      apps: ["Bolt", "Booking", "Maps.me"],
+    },
+  },
+
+  // ============ INDE (preview) ============
+  {
+    slug: "delhi", country: "india",
+    name: "Delhi", emoji: "🛺", tagline: "Capitale chaotique",
+    vibe: "Old Delhi, Fort Rouge, contrastes XXL",
+    gradient: "from-sunset to-coral",
+    lat: 28.6139, lng: 77.209,
+    budgetPerDay: { backpacker: "1500 INR", mid: "4000 INR", comfort: "10000 INR+" },
+    neighborhoods: [
+      { name: "Old Delhi", desc: "Chandni Chowk, Jama Masjid, street food", emoji: "🍛" },
+      { name: "Connaught Place", desc: "Centre colonial, restos, shopping", emoji: "🛍️" },
+      { name: "Hauz Khas", desc: "Lac, ruines, cafés branchés", emoji: "☕" },
+    ],
+    practical: {
+      transport: "Métro Delhi excellent. Uber/Ola partout. Évite tuk-tuks sans compteur.",
+      payment: "UPI roi (Paytm/PhonePe). Cash pour rickshaws. CB en mall.",
+      internet: "Airtel/Jio SIM ~500 INR avec passeport. 4G ultra rapide.",
+      apps: ["Uber", "Ola", "Zomato", "Swiggy", "IRCTC"],
+    },
+  },
+  {
+    slug: "goa", country: "india",
+    name: "Goa", emoji: "🏖️", tagline: "Plages et héritage portugais",
+    vibe: "Plages, marchés hippies, églises baroques",
+    gradient: "from-palm to-jungle",
+    lat: 15.2993, lng: 74.124,
+    budgetPerDay: { backpacker: "1200 INR", mid: "3500 INR", comfort: "9000 INR+" },
+    neighborhoods: [
+      { name: "Nord (Anjuna, Vagator)", desc: "Vie nocturne, marchés hippies", emoji: "🎵" },
+      { name: "Sud (Palolem, Agonda)", desc: "Plages calmes, familles", emoji: "🌴" },
+      { name: "Panjim", desc: "Vieille ville Latin Quarter portugais", emoji: "⛪" },
+    ],
+    practical: {
+      transport: "Scooter quasi indispensable (~400 INR/j). GoaMiles app pour taxi.",
+      payment: "Cash + UPI. Shacks acceptent rarement la CB.",
+      internet: "Jio fiable. Coworkings à Anjuna/Assagao.",
+      apps: ["GoaMiles", "Uber", "Zomato", "Airalo"],
+    },
+  },
+
+  // ============ SÉNÉGAL (preview) ============
+  {
+    slug: "dakar", country: "senegal",
+    name: "Dakar", emoji: "🌊", tagline: "Capitale atlantique",
+    vibe: "Île de Gorée, marchés colorés, scène musicale",
+    gradient: "from-jungle to-palm",
+    lat: 14.7167, lng: -17.4677,
+    budgetPerDay: { backpacker: "15000 XOF", mid: "40000 XOF", comfort: "100000 XOF+" },
+    neighborhoods: [
+      { name: "Plateau", desc: "Centre administratif, marchés, ferry Gorée", emoji: "🏛️" },
+      { name: "Almadies", desc: "Plages, restos, vie nocturne expat", emoji: "🍹" },
+      { name: "Médina", desc: "Populaire, authentique, marché Tilène", emoji: "🛍️" },
+      { name: "Île de Gorée", desc: "Mémoire de l'esclavage, ferry 20 min", emoji: "⛴️" },
+    ],
+    practical: {
+      transport: "Yango/Heetch fiables. Cars rapides locaux pour l'expérience.",
+      payment: "Cash XOF roi. Orange Money omniprésent. CB en hôtels/grandes surfaces.",
+      internet: "Orange/Free SIM à l'aéroport. 4G très correcte.",
+      apps: ["Yango", "Heetch", "Orange Money", "Maps.me"],
+    },
+  },
+  {
+    slug: "saint-louis", country: "senegal",
+    name: "Saint-Louis", emoji: "🎷", tagline: "Ancienne capitale coloniale",
+    vibe: "Île UNESCO, festival jazz, langue de Barbarie",
+    gradient: "from-gold to-sunset",
+    lat: 16.0179, lng: -16.4896,
+    budgetPerDay: { backpacker: "12000 XOF", mid: "30000 XOF", comfort: "80000 XOF+" },
+    neighborhoods: [
+      { name: "Île de Saint-Louis", desc: "Maisons coloniales, ponts, UNESCO", emoji: "🌉" },
+      { name: "Langue de Barbarie", desc: "Village de pêcheurs, plage", emoji: "🎣" },
+      { name: "Sor", desc: "Continent, marché, vie locale", emoji: "🛒" },
+    ],
+    practical: {
+      transport: "Calèche dans l'île. Taxi pour le parc national.",
+      payment: "Cash quasi exclusivement.",
+      internet: "4G ok en ville, faible dans le parc.",
+      apps: ["Maps.me", "Booking", "Orange Money"],
+    },
+  },
+
+  // ============ ESPAGNE (preview) ============
+  {
+    slug: "barcelona", country: "spain",
+    name: "Barcelone", emoji: "🏛️", tagline: "Gaudí & Méditerranée",
+    vibe: "Sagrada Família, tapas, plages urbaines",
+    gradient: "from-gold to-coral",
+    lat: 41.3851, lng: 2.1734,
+    budgetPerDay: { backpacker: "50€", mid: "120€", comfort: "250€+" },
+    neighborhoods: [
+      { name: "Gothic / El Born", desc: "Vieille ville médiévale, bars à tapas", emoji: "🍷" },
+      { name: "Eixample", desc: "Gaudí, shopping, restos chics", emoji: "🏛️" },
+      { name: "Gràcia", desc: "Bohème, places animées, locaux", emoji: "🎭" },
+      { name: "Barceloneta", desc: "Plage, paellas, vibe estivale", emoji: "🏖️" },
+    ],
+    practical: {
+      transport: "Métro TMB excellent. T-casual 10 trajets ~12€.",
+      payment: "CB acceptée partout (sans contact). Cash rarement nécessaire.",
+      internet: "eSIM Airalo/Orange impeccable. 5G partout.",
+      apps: ["TMB", "Cabify", "Free Now", "ElTenedor"],
+    },
+  },
+  {
+    slug: "madrid", country: "spain",
+    name: "Madrid", emoji: "🍷", tagline: "Capitale festive",
+    vibe: "Prado, tapas, terrazas, nightlife XXL",
+    gradient: "from-coral to-sunset",
+    lat: 40.4168, lng: -3.7038,
+    budgetPerDay: { backpacker: "45€", mid: "110€", comfort: "230€+" },
+    neighborhoods: [
+      { name: "Sol / Centro", desc: "Cœur touristique, Plaza Mayor", emoji: "📍" },
+      { name: "La Latina", desc: "Tapas du dimanche, El Rastro", emoji: "🍤" },
+      { name: "Malasaña", desc: "Branchée, bars indie, vintage", emoji: "🎸" },
+      { name: "Chueca", desc: "LGBT-friendly, restos, animation", emoji: "🌈" },
+    ],
+    practical: {
+      transport: "Métro Madrid très fiable. Abono touristique 1-7j.",
+      payment: "CB sans contact partout. Bizum entre locaux.",
+      internet: "Réseau parfait. eSIM Airalo nickel.",
+      apps: ["Metro Madrid", "Cabify", "Free Now", "ElTenedor"],
+    },
+  },
+  {
+    slug: "sevilla", country: "spain",
+    name: "Séville", emoji: "💃", tagline: "Andalousie passionnée",
+    vibe: "Flamenco, Alcázar, orangers et patios",
+    gradient: "from-sunset to-gold",
+    lat: 37.3891, lng: -5.9845,
+    budgetPerDay: { backpacker: "40€", mid: "100€", comfort: "220€+" },
+    neighborhoods: [
+      { name: "Santa Cruz", desc: "Ancien quartier juif, ruelles fleuries", emoji: "🌺" },
+      { name: "Triana", desc: "Berceau du flamenco, tapas authentiques", emoji: "💃" },
+      { name: "Alameda", desc: "Bohème, bars nocturnes", emoji: "🍻" },
+    ],
+    practical: {
+      transport: "Tout à pied. Métro 1 ligne. Vélos Sevici.",
+      payment: "CB partout. Cash pour petits bars.",
+      internet: "5G excellent.",
+      apps: ["Cabify", "Sevici", "ElTenedor"],
+    },
+  },
 ];
 
 export type Category =
@@ -1087,6 +1317,32 @@ export const USEFUL_APPS: UsefulApp[] = [
   { name: "Egyptair", emoji: "✈️", desc: "Vols domestiques Caire-Louxor-Hurghada-Sharm.", category: "Transport", country: "egypt" },
   { name: "Vodafone Cash", emoji: "📱", desc: "Paiement mobile + transferts. Carte SIM Vodafone à l'aéroport.", category: "Argent", country: "egypt" },
 
+
+  // Tunisie
+  { name: "Bolt", emoji: "⚡", desc: "VTC fiable à Tunis et Sousse, compteur garanti.", category: "Transport", country: "tunisia" },
+  { name: "Glovo", emoji: "🛵", desc: "Livraison food principale en Tunisie.", category: "Food", country: "tunisia" },
+  { name: "Ooredoo / Orange TN", emoji: "📶", desc: "SIM à l'aéroport (~20 TND), pas d'eSIM grand public.", category: "Connectivité", country: "tunisia" },
+
+  // Inde
+  { name: "Uber", emoji: "🚗", desc: "Excellent dans toutes les métropoles indiennes.", category: "Transport", country: "india" },
+  { name: "Ola", emoji: "🚕", desc: "Alternative locale à Uber, souvent moins chère.", category: "Transport", country: "india" },
+  { name: "Zomato", emoji: "🍛", desc: "Livraison food + avis restos. Indispensable.", category: "Food", country: "india" },
+  { name: "Swiggy", emoji: "🥘", desc: "Concurrent de Zomato, livraison rapide.", category: "Food", country: "india" },
+  { name: "IRCTC Rail Connect", emoji: "🚆", desc: "App officielle pour réserver les trains.", category: "Transport", country: "india" },
+  { name: "Paytm / PhonePe", emoji: "📱", desc: "Paiement UPI roi en Inde. Compte avec passeport possible.", category: "Argent", country: "india" },
+
+  // Sénégal
+  { name: "Yango", emoji: "🚗", desc: "VTC russe très implanté à Dakar.", category: "Transport", country: "senegal" },
+  { name: "Heetch", emoji: "🚕", desc: "VTC francophone à Dakar.", category: "Transport", country: "senegal" },
+  { name: "Orange Money", emoji: "💰", desc: "Paiement mobile omniprésent.", category: "Argent", country: "senegal" },
+  { name: "Wave", emoji: "🌊", desc: "Transferts d'argent moins chers qu'Orange Money.", category: "Argent", country: "senegal" },
+
+  // Espagne
+  { name: "Cabify", emoji: "🚖", desc: "VTC alternative à Uber, fort en Espagne.", category: "Transport", country: "spain" },
+  { name: "Free Now", emoji: "🚕", desc: "Taxis officiels via app, prix au compteur.", category: "Transport", country: "spain" },
+  { name: "Renfe", emoji: "🚆", desc: "App officielle pour AVE et trains régionaux.", category: "Transport", country: "spain" },
+  { name: "ElTenedor (TheFork)", emoji: "🍽️", desc: "Réservation restos avec -30 à -50%.", category: "Food", country: "spain" },
+  { name: "Bizum", emoji: "💸", desc: "Paiement entre proches via numéro (besoin compte ES).", category: "Argent", country: "spain" },
 ];
 
 export type Challenge = {
@@ -1226,6 +1482,36 @@ export const SAFETY_TIPS: SafetyTip[] = [
   { id: "s-eg8", country: "egypt", title: "Croisière Nil : choisis 5* sérieux", desc: "Bateaux discount = hygiène limite. Préfère Movenpick, Sonesta, Oberoi.", emoji: "🛳️", level: "info" },
   { id: "s-eg9", country: "egypt", title: "Eau robinet : non, glaçons non", desc: "Bois Baraka, Nestlé Pure. Brossage dents en bouteille aussi au Caire.", emoji: "💧", level: "info" },
 
+
+  // Tunisie
+  { id: "s-tn1", country: "tunisia", title: "Faux guides à la médina de Tunis", desc: "Refuse les rabatteurs qui te 'montrent le chemin' = boutiques à commission. Garde Google Maps.", emoji: "🧭", level: "warn" },
+  { id: "s-tn2", country: "tunisia", title: "Taxis sans compteur", desc: "Exige le compteur (taximètre). Sinon refuse. Tarif majoré la nuit (+50% officiel).", emoji: "🚕", level: "warn" },
+  { id: "s-tn3", country: "tunisia", title: "Photos de zones sensibles", desc: "Ministères, ambassades, casernes : interdit. À éviter aussi près des frontières libyennes.", emoji: "📸", level: "danger" },
+  { id: "s-tn4", country: "tunisia", title: "Désert : agence agréée obligatoire", desc: "Pour le Sud (Douz, Tozeur, Ksar Ghilane), passe par une agence locale. Ne pars jamais seul en 4x4.", emoji: "🏜️", level: "warn" },
+  { id: "s-tn5", country: "tunisia", title: "Eau du robinet = bouteille", desc: "Évite, surtout en été. Marques locales : Safia, Aïn Garci.", emoji: "💧", level: "info" },
+
+  // Inde
+  { id: "s-in1", country: "india", title: "Arnaque du faux office du tourisme", desc: "Faux 'Government Tourist Office' à Delhi pour vendre des tours hors de prix. Va uniquement chez India Tourism (Janpath).", emoji: "🏢", level: "warn" },
+  { id: "s-in2", country: "india", title: "Tuk-tuk : compteur ou prix avant", desc: "Refuse 'compteur cassé'. Fixe le prix AVANT ou utilise Uber/Ola.", emoji: "🛺", level: "warn" },
+  { id: "s-in3", country: "india", title: "Delhi belly : prévention essentielle", desc: "Eau bouteille capsulée uniquement. Pas de glaçons sauf hôtel chic. Probiotiques avant départ.", emoji: "🤢", level: "warn" },
+  { id: "s-in4", country: "india", title: "Femmes seules : vigilance", desc: "Tenue couvrante. Évite trains de nuit en compartiment mixte. Wagon métro réservé femmes (Delhi).", emoji: "⚠️", level: "warn" },
+  { id: "s-in5", country: "india", title: "Trains : réserve via IRCTC, pas via rabatteurs", desc: "Faux agents à la gare 'le train est annulé' = tour overpriced. Va au comptoir Foreign Tourist.", emoji: "🚆", level: "warn" },
+  { id: "s-in6", country: "india", title: "Drogues à Goa = piège policier", desc: "Vendeurs souvent liés à la police locale. Amende énorme ou prison.", emoji: "🚬", level: "danger" },
+  { id: "s-in7", country: "india", title: "Vaches sacrées et temples", desc: "Ne touche jamais une vache. Chaussures retirées dans tout temple, cuir parfois interdit.", emoji: "🐄", level: "info" },
+
+  // Sénégal
+  { id: "s-sn1", country: "senegal", title: "Faux guides 'amis de la France'", desc: "À Dakar et Saint-Louis, refuse poliment ('non merci, ça va'). Insistance fréquente mais sans danger.", emoji: "🧭", level: "info" },
+  { id: "s-sn2", country: "senegal", title: "Cars rapides : exotique mais bondé", desc: "Pittoresque mais risqué (vitesse, pickpockets). Préfère Yango/taxi pour les longues distances.", emoji: "🚐", level: "warn" },
+  { id: "s-sn3", country: "senegal", title: "Paludisme : prophylaxie recommandée", desc: "Consulte avant départ. Anti-moustiques DEET 30%+ obligatoire le soir.", emoji: "🦟", level: "warn" },
+  { id: "s-sn4", country: "senegal", title: "Eau du robinet = bouteille", desc: "Bois Kirène ou Cristaline locale. Évite glaçons hors hôtels.", emoji: "💧", level: "info" },
+  { id: "s-sn5", country: "senegal", title: "Photos de personnes : demande avant", desc: "Surtout marabouts, femmes voilées. 'Photo, s'il te plaît ?' avec sourire.", emoji: "📸", level: "info" },
+
+  // Espagne
+  { id: "s-es1", country: "spain", title: "Pickpockets à Barcelone (Rambla, métro L3)", desc: "Spécialistes ultra rapides. Sac devant toi, téléphone JAMAIS sur la table en terrasse.", emoji: "🎒", level: "warn" },
+  { id: "s-es2", country: "spain", title: "Faux pétitions / faux sourds", desc: "Distraction pour piquer ton portefeuille. Ignore et continue.", emoji: "📋", level: "warn" },
+  { id: "s-es3", country: "spain", title: "Distributeur : carte avalée 'arnaque'", desc: "Si carte coincée, n'écoute personne qui 'aide'. Bloque immédiatement via ton app banque.", emoji: "💳", level: "warn" },
+  { id: "s-es4", country: "spain", title: "Restos touristiques 'menu del día' piégés", desc: "Près de la Sagrada Família/Sol : addition gonflée. Vérifie carte affichée + prix avant.", emoji: "🍽️", level: "info" },
+  { id: "s-es5", country: "spain", title: "Plages : objets jamais sans surveillance", desc: "Vols éclair pendant la baignade. Sacoche étanche dans l'eau ou laisse tout à l'hôtel.", emoji: "🏖️", level: "warn" },
 ];
 
 export type ChecklistItem = { id: string; country: string; label: string; cat: string };
@@ -1317,6 +1603,41 @@ export const CHECKLIST: ChecklistItem[] = [
   { id: "ck-eg7", country: "egypt", label: "Adaptateur type C/F (220V)", cat: "Équipement" },
   { id: "ck-eg8", country: "egypt", label: "Tenue couvrante + foulard", cat: "Équipement" },
 
+
+  // Tunisie
+  { id: "ck-tn1", country: "tunisia", label: "Passeport valide 3 mois après retour", cat: "Papiers" },
+  { id: "ck-tn2", country: "tunisia", label: "SIM Ooredoo/Orange à l'aéroport", cat: "Connectivité" },
+  { id: "ck-tn3", country: "tunisia", label: "Installer Bolt + Glovo", cat: "Transport" },
+  { id: "ck-tn4", country: "tunisia", label: "Cash EUR à changer sur place", cat: "Argent" },
+  { id: "ck-tn5", country: "tunisia", label: "Adaptateur type C/E (230V)", cat: "Équipement" },
+  { id: "ck-tn6", country: "tunisia", label: "Tenue couvrante (médinas, mosquées)", cat: "Équipement" },
+
+  // Inde
+  { id: "ck-in1", country: "india", label: "e-visa Inde (5 jours délai)", cat: "Papiers" },
+  { id: "ck-in2", country: "india", label: "Vaccins typhoïde + hépatite A + rage", cat: "Santé" },
+  { id: "ck-in3", country: "india", label: "Prophylaxie palu (selon région/saison)", cat: "Santé" },
+  { id: "ck-in4", country: "india", label: "Installer Uber + Ola + Zomato", cat: "Transport" },
+  { id: "ck-in5", country: "india", label: "SIM Airtel/Jio avec passeport", cat: "Connectivité" },
+  { id: "ck-in6", country: "india", label: "Cash INR (change à l'aéroport)", cat: "Argent" },
+  { id: "ck-in7", country: "india", label: "Médicaments tourista + probiotiques", cat: "Santé" },
+  { id: "ck-in8", country: "india", label: "Tenue couvrante (temples, monuments)", cat: "Équipement" },
+  { id: "ck-in9", country: "india", label: "Adaptateur type C/D/M (230V)", cat: "Équipement" },
+
+  // Sénégal
+  { id: "ck-sn1", country: "senegal", label: "Vaccin fièvre jaune obligatoire", cat: "Santé" },
+  { id: "ck-sn2", country: "senegal", label: "Prophylaxie paludisme", cat: "Santé" },
+  { id: "ck-sn3", country: "senegal", label: "Anti-moustiques DEET 30%+", cat: "Santé" },
+  { id: "ck-sn4", country: "senegal", label: "Installer Yango + Heetch", cat: "Transport" },
+  { id: "ck-sn5", country: "senegal", label: "SIM Orange/Free à l'aéroport", cat: "Connectivité" },
+  { id: "ck-sn6", country: "senegal", label: "Cash XOF (change à l'arrivée)", cat: "Argent" },
+  { id: "ck-sn7", country: "senegal", label: "Adaptateur type C/E (230V)", cat: "Équipement" },
+
+  // Espagne
+  { id: "ck-es1", country: "spain", label: "Carte d'identité ou passeport (UE)", cat: "Papiers" },
+  { id: "ck-es2", country: "spain", label: "Carte européenne d'assurance maladie", cat: "Santé" },
+  { id: "ck-es3", country: "spain", label: "eSIM Airalo / forfait UE free roaming", cat: "Connectivité" },
+  { id: "ck-es4", country: "spain", label: "Installer Cabify + Free Now + ElTenedor", cat: "Transport" },
+  { id: "ck-es5", country: "spain", label: "Sacoche anti-vol (Barcelone)", cat: "Équipement" },
 ];
 
 export type Law = {
@@ -1458,4 +1779,82 @@ export const LAWS: Law[] = [
   { id: "law-eg5", country: "egypt", emoji: "💊", title: "Médicaments : Tramadol = drogue", level: "critique", category: "Drogues",
     description: "Tramadol, codéine, opiacés = saisie + arrestation à l'aéroport. Ordonnance traduite obligatoire.",
     tip: "Voyage avec ordonnance + boîte d'origine." },
+
+  // ============ TUNISIE ============
+  { id: "law-tn1", country: "tunisia", emoji: "🚬", title: "Drogues : tolérance zéro (loi 52)", level: "critique", category: "Drogues",
+    description: "Cannabis (zatla) inclus. La loi 52 prévoit 1 an ferme minimum pour simple consommation (assouplie en 2017 mais restrictions fortes).",
+    penalty: "1 à 5 ans + amende lourde",
+    tip: "Refuse toute proposition, même 'discrète'." },
+  { id: "law-tn2", country: "tunisia", emoji: "🏳️‍🌈", title: "Homosexualité criminalisée (art. 230)", level: "critique", category: "LGBT",
+    description: "Relations entre personnes de même sexe interdites. Tests anaux encore pratiqués lors d'arrestations.",
+    penalty: "Jusqu'à 3 ans",
+    tip: "Discrétion totale en public." },
+  { id: "law-tn3", country: "tunisia", emoji: "📸", title: "Photos militaires/officielles interdites", level: "important", category: "Photo",
+    description: "Bâtiments officiels, militaires, ports, aéroport Tunis-Carthage. Demande avant pour personnes en uniforme.",
+    penalty: "Garde à vue, confiscation matériel" },
+  { id: "law-tn4", country: "tunisia", emoji: "🌙", title: "Ramadan : manger en public mal vu", level: "important", category: "Religion",
+    description: "Pas illégal pour étrangers mais cafés/restos fermés en journée hors zones touristiques. Discrétion bienvenue.",
+    tip: "Mange à l'hôtel ou dans les zones balnéaires." },
+  { id: "law-tn5", country: "tunisia", emoji: "👗", title: "Tenue : couvrante hors plages/resorts", level: "bon-à-savoir", category: "Tenue",
+    description: "Pas obligatoire de se voiler. Maillot OK à la plage et au resort, pas en ville. Évite short ultra court en médina.",
+    tip: "Foulard léger pour les mosquées (Zitouna, Kairouan)." },
+
+  // ============ INDE ============
+  { id: "law-in1", country: "india", emoji: "🚬", title: "Drogues : NDPS Act, peines très lourdes", level: "critique", category: "Drogues",
+    description: "Cannabis, MDMA, cocaïne : 10 à 20 ans pour 'quantité commerciale'. Goa et Mumbai très surveillés.",
+    penalty: "10 à 20 ans + amende",
+    tip: "Le bhang (lait à base de cannabis) toléré uniquement lors de Holi et dans certains états." },
+  { id: "law-in2", country: "india", emoji: "🐄", title: "Abattage de vaches interdit dans plusieurs États", level: "important", category: "Religion",
+    description: "Bœuf interdit ou très restreint au Gujarat, Maharashtra, UP, etc. Lynchages de 'cow vigilantes' déjà recensés.",
+    tip: "Évite de cuisiner ou rapporter du bœuf dans ces États." },
+  { id: "law-in3", country: "india", emoji: "🛕", title: "Temples : règles strictes", level: "important", category: "Religion",
+    description: "Chaussures retirées partout. Cuir parfois interdit (ceinture, sac). Photos souvent interdites à l'intérieur.",
+    tip: "Suis les locaux, fais une donation symbolique." },
+  { id: "law-in4", country: "india", emoji: "🤝", title: "Démonstrations d'affection en public", level: "bon-à-savoir", category: "Mœurs",
+    description: "Article 294 : actes 'obscènes' en public punis. Bisous langoureux ou plus risquent une amende.",
+    penalty: "Amende, parfois 3 mois max",
+    tip: "Tenir la main = ok partout, plus = privé." },
+  { id: "law-in5", country: "india", emoji: "📸", title: "Photos militaires/aéroport/pont interdites", level: "critique", category: "Photo",
+    description: "Bases militaires, aéroports, ponts stratégiques, frontières (Pakistan, Chine). Drones quasi systématiquement interdits sans permis.",
+    penalty: "Confiscation matériel, arrestation possible" },
+  { id: "law-in6", country: "india", emoji: "🍺", title: "Alcool : règles selon l'État", level: "important", category: "Alcool",
+    description: "Gujarat, Bihar, Nagaland, Mizoram, Lakshadweep = totalement sec (dry states). Permis touristique requis au Gujarat.",
+    tip: "Vérifie l'âge légal local (18-25 selon État)." },
+
+  // ============ SÉNÉGAL ============
+  { id: "law-sn1", country: "senegal", emoji: "🏳️‍🌈", title: "Homosexualité : article 319 — interdite", level: "critique", category: "LGBT",
+    description: "Actes 'contre nature' criminalisés. Société très conservatrice, agressions signalées.",
+    penalty: "1 à 5 ans + amende",
+    tip: "Discrétion absolue, évite les apps de rencontre sur place." },
+  { id: "law-sn2", country: "senegal", emoji: "🚬", title: "Drogues : tolérance zéro", level: "critique", category: "Drogues",
+    description: "Yamba (cannabis) inclus. Trafic ou possession = prison ferme.",
+    penalty: "2 à 10 ans + amende" },
+  { id: "law-sn3", country: "senegal", emoji: "📸", title: "Photos officielles : demande l'autorisation", level: "important", category: "Photo",
+    description: "Présidence, militaires, aéroport, ponts (notamment ponts de Saint-Louis). Marabouts : demande toujours.",
+    tip: "Un sourire et 'photo s'il vous plaît' = souvent oui." },
+  { id: "law-sn4", country: "senegal", emoji: "🕌", title: "Lieux saints (Touba, Tivaouane)", level: "important", category: "Religion",
+    description: "À Touba : alcool, tabac, tenues légères strictement interdits. Femmes voile recommandé.",
+    tip: "Renseigne-toi avant de visiter une ville sainte mouride/tijane." },
+  { id: "law-sn5", country: "senegal", emoji: "💑", title: "Pudeur en public", level: "bon-à-savoir", category: "Mœurs",
+    description: "Pays musulman tolérant mais effusions très mal vues hors plages/resorts. Tenue couvrante en dehors de Dakar centre.",
+    tip: "Adapte-toi au quartier (médina vs Almadies)." },
+
+  // ============ ESPAGNE ============
+  { id: "law-es1", country: "spain", emoji: "🚬", title: "Cannabis : usage privé toléré, public puni", level: "important", category: "Drogues",
+    description: "Fumer/posséder en public = amende administrative (601 à 30 000€). Trafic = prison. 'Cannabis clubs' réservés aux membres résidents.",
+    penalty: "Amende 601€ minimum en public",
+    tip: "Aucune tolérance dans la rue, même à Barcelone." },
+  { id: "law-es2", country: "spain", emoji: "🍺", title: "Alcool dans la rue (botellón) interdit", level: "bon-à-savoir", category: "Alcool",
+    description: "Boire en pleine rue = amende (jusqu'à 3 000€ selon ville). Plages : interdit la nuit dans la plupart des communes.",
+    tip: "Reste en terrasse ou bar." },
+  { id: "law-es3", country: "spain", emoji: "👙", title: "Maillot uniquement à la plage", level: "bon-à-savoir", category: "Tenue",
+    description: "Barcelone, Palma : amende pour torse nu / bikini hors plage et promenade.",
+    penalty: "Jusqu'à 300€",
+    tip: "T-shirt obligatoire dès que tu quittes le sable." },
+  { id: "law-es4", country: "spain", emoji: "📸", title: "Police nationale : photos limitées", level: "bon-à-savoir", category: "Photo",
+    description: "Loi 'mordaza' : photographier des forces de l'ordre en intervention peut être sanctionné si diffusion juge 'risque'.",
+    tip: "Filme tes vacances sans cibler les agents." },
+  { id: "law-es5", country: "spain", emoji: "🚗", title: "Conduite : alcoolémie 0,5 g/L (0,3 jeunes)", level: "important", category: "Conduite",
+    description: "Limites strictes. Radars partout. Amendes lourdes + retrait permis immédiat possible.",
+    tip: "Permis UE OK. Hors UE : permis international." },
 ];
