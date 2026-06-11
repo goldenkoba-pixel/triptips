@@ -1,5 +1,113 @@
+// Données multi-pays pour TripTips.
+// Fichier nommé "thai-data.ts" pour des raisons historiques — il contient
+// désormais TOUS les pays. Ajoute un pays = un objet dans COUNTRIES + des
+// City/Tip/UsefulApp/SafetyTip/ChecklistItem avec le bon `country`.
+
+export type Country = {
+  slug: string;
+  name: string;
+  flag: string;
+  tagline: string;
+  currency: string;
+  language: string;
+  visa: string;
+  gradient: string;
+  // Centrage carte
+  lat: number;
+  lng: number;
+  zoom: number;
+  // Pays "preview" = données encore légères
+  preview?: boolean;
+};
+
+export const COUNTRIES: Country[] = [
+  {
+    slug: "thailand",
+    name: "Thaïlande",
+    flag: "🇹🇭",
+    tagline: "Sourires, street food, plages",
+    currency: "Baht (฿)",
+    language: "Thaï",
+    visa: "Exempté 60j (UE)",
+    gradient: "from-coral to-sunset",
+    lat: 13.5, lng: 101, zoom: 6,
+  },
+  {
+    slug: "algeria",
+    name: "Algérie",
+    flag: "🇩🇿",
+    tagline: "Méditerranée, Casbah, Sahara",
+    currency: "Dinar (DZD)",
+    language: "Arabe / Français",
+    visa: "Visa requis (UE)",
+    gradient: "from-jungle to-teal",
+    lat: 28.0, lng: 2.5, zoom: 5,
+  },
+  {
+    slug: "morocco",
+    name: "Maroc",
+    flag: "🇲🇦",
+    tagline: "Médinas, désert, océan",
+    currency: "Dirham (MAD)",
+    language: "Arabe / Français",
+    visa: "Exempté 90j (UE)",
+    gradient: "from-coral to-gold",
+    lat: 31.5, lng: -7, zoom: 6,
+    preview: true,
+  },
+  {
+    slug: "turkey",
+    name: "Turquie",
+    flag: "🇹🇷",
+    tagline: "Istanbul, Cappadoce, côte égée",
+    currency: "Lire (TRY)",
+    language: "Turc",
+    visa: "Exempté 90j (UE)",
+    gradient: "from-sunset to-coral",
+    lat: 39, lng: 35, zoom: 5,
+    preview: true,
+  },
+  {
+    slug: "indonesia",
+    name: "Indonésie",
+    flag: "🇮🇩",
+    tagline: "Bali, volcans, surf",
+    currency: "Roupie (IDR)",
+    language: "Indonésien",
+    visa: "VOA 30j (UE)",
+    gradient: "from-palm to-jungle",
+    lat: -2, lng: 118, zoom: 4,
+    preview: true,
+  },
+  {
+    slug: "vietnam",
+    name: "Vietnam",
+    flag: "🇻🇳",
+    tagline: "Pho, baies, rizières",
+    currency: "Dong (VND)",
+    language: "Vietnamien",
+    visa: "e-visa 90j",
+    gradient: "from-jungle to-palm",
+    lat: 16, lng: 107, zoom: 5,
+    preview: true,
+  },
+  {
+    slug: "egypt",
+    name: "Égypte",
+    flag: "🇪🇬",
+    tagline: "Pyramides, Nil, plongée",
+    currency: "Livre (EGP)",
+    language: "Arabe",
+    visa: "Visa à l'arrivée",
+    gradient: "from-gold to-sunset",
+    lat: 26.5, lng: 30, zoom: 5,
+    preview: true,
+  },
+];
+
 export type City = {
   slug: string;
+  country: string;
   name: string;
   emoji: string;
   tagline: string;
@@ -13,11 +121,10 @@ export type City = {
 };
 
 export const CITIES: City[] = [
+  // ============ THAÏLANDE ============
   {
-    slug: "bangkok",
-    name: "Bangkok",
-    emoji: "🛺",
-    tagline: "Capitale frénétique",
+    slug: "bangkok", country: "thailand",
+    name: "Bangkok", emoji: "🛺", tagline: "Capitale frénétique",
     vibe: "Street food, marchés de nuit, temples dorés",
     gradient: "from-coral to-sunset",
     lat: 13.7563, lng: 100.5018,
@@ -32,14 +139,12 @@ export const CITIES: City[] = [
       transport: "BTS + MRT > taxi. Rabbit Card indispensable. Évite le trafic 16h–19h.",
       payment: "Cash roi en street food. PromptPay & QR partout. Cartes ok en mall.",
       internet: "eSIM Airalo 5GB / 7j ≈ 10€. AIS = meilleur réseau à BKK.",
-      apps: ["Grab", "Bolt", "Line", "Google Translate"],
+      apps: ["Grab", "Bolt", "LINE MAN", "Google Translate"],
     },
   },
   {
-    slug: "chiang-mai",
-    name: "Chiang Mai",
-    emoji: "🏯",
-    tagline: "Cœur du Nord",
+    slug: "chiang-mai", country: "thailand",
+    name: "Chiang Mai", emoji: "🏯", tagline: "Cœur du Nord",
     vibe: "Montagnes, temples, cafés cool",
     gradient: "from-palm to-teal",
     lat: 18.7883, lng: 98.9853,
@@ -53,14 +158,12 @@ export const CITIES: City[] = [
       transport: "Songthaew rouge 30฿. Scooter 200฿/j (permis obligatoire).",
       payment: "Cash partout. ATM TTB sans frais. QR PromptPay en café.",
       internet: "Très bonne fibre. Coworking 200฿/j.",
-      apps: ["Grab", "Bolt", "Line", "Maps.me"],
+      apps: ["Grab", "Bolt", "LINE MAN", "Maps.me"],
     },
   },
   {
-    slug: "phuket",
-    name: "Phuket",
-    emoji: "🌴",
-    tagline: "Île reine",
+    slug: "phuket", country: "thailand",
+    name: "Phuket", emoji: "🌴", tagline: "Île reine",
     vibe: "Plages, beach clubs, snorkeling",
     gradient: "from-teal to-accent",
     lat: 7.8804, lng: 98.3923,
@@ -79,10 +182,8 @@ export const CITIES: City[] = [
     },
   },
   {
-    slug: "krabi",
-    name: "Krabi",
-    emoji: "🪨",
-    tagline: "Karsts & lagons",
+    slug: "krabi", country: "thailand",
+    name: "Krabi", emoji: "🪨", tagline: "Karsts & lagons",
     vibe: "Bateaux longue-queue, falaises, Railay",
     gradient: "from-accent to-palm",
     lat: 8.0863, lng: 98.9063,
@@ -100,10 +201,8 @@ export const CITIES: City[] = [
     },
   },
   {
-    slug: "koh-samui",
-    name: "Koh Samui",
-    emoji: "🥥",
-    tagline: "Île chill",
+    slug: "koh-samui", country: "thailand",
+    name: "Koh Samui", emoji: "🥥", tagline: "Île chill",
     vibe: "Plages dorées, cocos, full moon",
     gradient: "from-gold to-coral",
     lat: 9.512, lng: 100.0136,
@@ -122,10 +221,8 @@ export const CITIES: City[] = [
     },
   },
   {
-    slug: "pattaya",
-    name: "Pattaya",
-    emoji: "🌅",
-    tagline: "Côte est festive",
+    slug: "pattaya", country: "thailand",
+    name: "Pattaya", emoji: "🌅", tagline: "Côte est festive",
     vibe: "Plages, nightlife, parcs d'attractions",
     gradient: "from-sunset to-lagoon",
     lat: 12.9236, lng: 100.8825,
@@ -143,6 +240,302 @@ export const CITIES: City[] = [
       apps: ["Bolt", "Grab", "Foodpanda", "Agoda"],
     },
   },
+
+  // ============ ALGÉRIE ============
+  {
+    slug: "alger", country: "algeria",
+    name: "Alger", emoji: "⚓", tagline: "Alger la blanche",
+    vibe: "Casbah UNESCO, baie magnifique, façades coloniales",
+    gradient: "from-teal to-lagoon",
+    lat: 36.7538, lng: 3.0588,
+    budgetPerDay: { backpacker: "3000 DZD", mid: "8000 DZD", comfort: "20000 DZD+" },
+    neighborhoods: [
+      { name: "Casbah", desc: "Vieille ville UNESCO, ruelles labyrinthe", emoji: "🕌" },
+      { name: "Bab El Oued", desc: "Populaire, vue mer, authentique", emoji: "🌊" },
+      { name: "Hydra / El Biar", desc: "Hauteurs chic, cafés, vue baie", emoji: "☕" },
+      { name: "Bab Ezzouar", desc: "Moderne, aéroport, malls", emoji: "🏙️" },
+    ],
+    practical: {
+      transport: "Métro propre et fiable. Yassir > taxi de rue. Tramway côtier.",
+      payment: "Cash roi (DZD). Carte Edahabia/CIB acceptée en hôtel. Pas de Visa/MC partout — prends du cash.",
+      internet: "SIM Mobilis/Djezzy/Ooredoo à l'aéroport (~1000 DZD avec data). 4G correcte.",
+      apps: ["Yassir", "Heetch", "TemTem", "Google Translate"],
+    },
+  },
+  {
+    slug: "oran", country: "algeria",
+    name: "Oran", emoji: "🎶", tagline: "Capitale du raï",
+    vibe: "Front de mer, Santa Cruz, ambiance ouest méditerranéen",
+    gradient: "from-coral to-gold",
+    lat: 35.6971, lng: -0.6308,
+    budgetPerDay: { backpacker: "2800 DZD", mid: "7000 DZD", comfort: "18000 DZD+" },
+    neighborhoods: [
+      { name: "Sidi El Houari", desc: "Vieille ville, charme andalou", emoji: "🏛️" },
+      { name: "Front de mer", desc: "Promenade Ibn Badis, cafés vue port", emoji: "⚓" },
+      { name: "Murdjadjo / Santa Cruz", desc: "Fort espagnol, vue panoramique", emoji: "🏰" },
+      { name: "Aïn El Türck", desc: "Plages à 15 km, ambiance balnéaire", emoji: "🏖️" },
+    ],
+    practical: {
+      transport: "Tramway moderne. Yassir abordable. Bus 30 DZD intra-ville.",
+      payment: "Cash partout. Quelques restos prennent CIB. Distrib BNA fiables.",
+      internet: "Bonne couverture 4G. Wifi correct dans cafés du centre.",
+      apps: ["Yassir", "TemTem", "Booking", "Maps.me"],
+    },
+  },
+  {
+    slug: "constantine", country: "algeria",
+    name: "Constantine", emoji: "🌉", tagline: "Ville des ponts",
+    vibe: "Gorges du Rhumel, ponts vertigineux, médersa",
+    gradient: "from-jungle to-teal",
+    lat: 36.365, lng: 6.6147,
+    budgetPerDay: { backpacker: "2500 DZD", mid: "6500 DZD", comfort: "15000 DZD+" },
+    neighborhoods: [
+      { name: "Vieille ville (Souika)", desc: "Ruelles ottomanes, marchés", emoji: "🕌" },
+      { name: "Sidi M'Cid", desc: "Quartier du célèbre pont suspendu", emoji: "🌉" },
+      { name: "Coudiat", desc: "Centre moderne, cafés, hôtels", emoji: "🏨" },
+    ],
+    practical: {
+      transport: "Téléphérique au-dessus des gorges (50 DZD, vue folle). Bus + petits taxis.",
+      payment: "Cash essentiellement. Distrib Société Générale Algérie fiables.",
+      internet: "4G ok au centre, faible dans les gorges.",
+      apps: ["Yassir", "Maps.me", "Google Translate"],
+    },
+  },
+  {
+    slug: "annaba", country: "algeria",
+    name: "Annaba", emoji: "🏖️", tagline: "Perle de l'Est",
+    vibe: "Plages, basilique Saint-Augustin, ruines d'Hippone",
+    gradient: "from-lagoon to-jungle",
+    lat: 36.9, lng: 7.7667,
+    budgetPerDay: { backpacker: "2500 DZD", mid: "6000 DZD", comfort: "15000 DZD+" },
+    neighborhoods: [
+      { name: "Cours de la Révolution", desc: "Cœur animé, ficus géants, terrasses", emoji: "🌳" },
+      { name: "Hippone", desc: "Site romain, basilique Saint-Augustin", emoji: "⛪" },
+      { name: "Seraïdi", desc: "Massif Edough, forêt et vue mer", emoji: "🌲" },
+      { name: "Plage de Chetaïbi", desc: "Crique sauvage à 1h", emoji: "🏖️" },
+    ],
+    practical: {
+      transport: "Yassir + petits taxis. Bus vers plages 50 DZD.",
+      payment: "Cash uniquement hors hôtels.",
+      internet: "4G correcte en ville.",
+      apps: ["Yassir", "Heetch", "Booking"],
+    },
+  },
+  {
+    slug: "tlemcen", country: "algeria",
+    name: "Tlemcen", emoji: "🕌", tagline: "Perle du Maghreb",
+    vibe: "Patrimoine andalou, mosquées, cascades d'El Ourit",
+    gradient: "from-gold to-coral",
+    lat: 34.8783, lng: -1.315,
+    budgetPerDay: { backpacker: "2300 DZD", mid: "5500 DZD", comfort: "13000 DZD+" },
+    neighborhoods: [
+      { name: "Centre / Grande Mosquée", desc: "Joyau almoravide du 11e", emoji: "🕌" },
+      { name: "Mansourah", desc: "Ruines mérinides, minaret seul", emoji: "🏛️" },
+      { name: "El Ourit", desc: "Cascades + téléphérique au plateau", emoji: "💧" },
+    ],
+    practical: {
+      transport: "Téléphérique Tlemcen ↔ plateau Lalla Setti (100 DZD).",
+      payment: "Cash exclusivement.",
+      internet: "4G ok mais coupures fréquentes en zone touristique.",
+      apps: ["Yassir", "Maps.me"],
+    },
+  },
+  {
+    slug: "ghardaia", country: "algeria",
+    name: "Ghardaïa", emoji: "🏜️", tagline: "Vallée du M'Zab",
+    vibe: "Architecture mozabite UNESCO, palmeraies, souk",
+    gradient: "from-sunset to-gold",
+    lat: 32.4906, lng: 3.6736,
+    budgetPerDay: { backpacker: "2500 DZD", mid: "6000 DZD", comfort: "14000 DZD+" },
+    neighborhoods: [
+      { name: "Vieille ville pentagonale", desc: "Maisons blanches/ocres en spirale", emoji: "🏘️" },
+      { name: "Souk de Ghardaïa", desc: "Tapis berbères, dattes Deglet Nour", emoji: "🛍️" },
+      { name: "Beni Isguen", desc: "Cité sainte, accès guidé requis", emoji: "🕌" },
+    ],
+    practical: {
+      transport: "Petits taxis 200 DZD intra-ville. Guide local recommandé.",
+      payment: "Cash uniquement. Pas d'ATM fiable, fais le plein à Alger.",
+      internet: "3G/4G ok, plus lent qu'au nord.",
+      apps: ["Maps.me", "Google Translate"],
+    },
+  },
+
+  // ============ MAROC (preview) ============
+  {
+    slug: "marrakech", country: "morocco",
+    name: "Marrakech", emoji: "🐪", tagline: "Ville rouge",
+    vibe: "Médina, souks, riads, Jemaa el-Fna",
+    gradient: "from-coral to-gold",
+    lat: 31.6295, lng: -7.9811,
+    budgetPerDay: { backpacker: "300 MAD", mid: "800 MAD", comfort: "2000 MAD+" },
+    neighborhoods: [
+      { name: "Médina", desc: "Souks, riads, Jemaa el-Fna", emoji: "🕌" },
+      { name: "Guéliz", desc: "Ville nouvelle, restos, cafés", emoji: "☕" },
+      { name: "Hivernage", desc: "Hôtels, calme, palmeraie", emoji: "🌴" },
+    ],
+    practical: {
+      transport: "Petit taxi avec compteur. Bus 4 DH.",
+      payment: "Cash roi. Cartes ok en hôtels riads chics.",
+      internet: "eSIM Inwi/Orange ok. 4G partout en ville.",
+      apps: ["inDrive", "Careem", "Glovo", "Booking"],
+    },
+  },
+  {
+    slug: "casablanca", country: "morocco",
+    name: "Casablanca", emoji: "🌊", tagline: "Capitale économique",
+    vibe: "Mosquée Hassan II, Corniche, Art déco",
+    gradient: "from-lagoon to-teal",
+    lat: 33.5731, lng: -7.5898,
+    budgetPerDay: { backpacker: "350 MAD", mid: "900 MAD", comfort: "2200 MAD+" },
+    neighborhoods: [
+      { name: "Maârif", desc: "Shopping, restos, vie nocturne", emoji: "🛍️" },
+      { name: "Corniche / Aïn Diab", desc: "Bord de mer, beach clubs", emoji: "🏖️" },
+      { name: "Centre-ville Art déco", desc: "Architecture années 30", emoji: "🏛️" },
+    ],
+    practical: {
+      transport: "Tramway efficace, petits taxis rouges.",
+      payment: "Cash + cartes en chaînes. ATM partout.",
+      internet: "Excellent 4G/5G.",
+      apps: ["inDrive", "Careem", "Glovo"],
+    },
+  },
+
+  // ============ TURQUIE (preview) ============
+  {
+    slug: "istanbul", country: "turkey",
+    name: "Istanbul", emoji: "🕌", tagline: "Pont entre les continents",
+    vibe: "Sainte-Sophie, Bosphore, bazars, ferries",
+    gradient: "from-sunset to-coral",
+    lat: 41.0082, lng: 28.9784,
+    budgetPerDay: { backpacker: "700 TL", mid: "1800 TL", comfort: "4500 TL+" },
+    neighborhoods: [
+      { name: "Sultanahmet", desc: "Hippodrome, monuments majeurs", emoji: "🕌" },
+      { name: "Beyoğlu / Karaköy", desc: "Galata, bars, restos branchés", emoji: "🎨" },
+      { name: "Kadıköy", desc: "Côté asiatique, marché, hipster", emoji: "🍜" },
+    ],
+    practical: {
+      transport: "Istanbulkart obligatoire (métro, bus, ferry). Bolt ok.",
+      payment: "Carte partout. Cash utile en marchés.",
+      internet: "eSIM Airalo dispo. 4G excellente.",
+      apps: ["BiTaksi", "Bolt", "Yemeksepeti", "Maps.me"],
+    },
+  },
+  {
+    slug: "cappadocia", country: "turkey",
+    name: "Cappadoce", emoji: "🎈", tagline: "Vallées de tuf",
+    vibe: "Montgolfières, cités souterraines, paysages lunaires",
+    gradient: "from-gold to-coral",
+    lat: 38.6431, lng: 34.8289,
+    budgetPerDay: { backpacker: "800 TL", mid: "2000 TL", comfort: "5000 TL+" },
+    neighborhoods: [
+      { name: "Göreme", desc: "Base touristique, hôtels troglos", emoji: "🏠" },
+      { name: "Üçhisar", desc: "Plus calme, vue château", emoji: "🏰" },
+    ],
+    practical: {
+      transport: "Voiture/scooter conseillé. Bus dolmuş entre villages.",
+      payment: "Cash + cartes acceptées dans hôtels.",
+      internet: "4G correcte dans Göreme.",
+      apps: ["Booking", "Maps.me"],
+    },
+  },
+
+  // ============ INDONÉSIE (preview) ============
+  {
+    slug: "bali", country: "indonesia",
+    name: "Bali", emoji: "🌺", tagline: "Île des dieux",
+    vibe: "Rizières, temples, surf, beach clubs",
+    gradient: "from-palm to-jungle",
+    lat: -8.4095, lng: 115.1889,
+    budgetPerDay: { backpacker: "400k IDR", mid: "1M IDR", comfort: "2.5M IDR+" },
+    neighborhoods: [
+      { name: "Canggu", desc: "Surf, brunch, digital nomads", emoji: "🏄" },
+      { name: "Ubud", desc: "Yoga, jungle, rizières", emoji: "🌾" },
+      { name: "Uluwatu", desc: "Falaises, sunset, beach clubs", emoji: "🌅" },
+    ],
+    practical: {
+      transport: "Scooter (50k IDR/j). Grab/Gojek ok. Évite taxis blueBird truqués.",
+      payment: "Cash + cartes en zones touristiques.",
+      internet: "eSIM Airalo. 4G correcte.",
+      apps: ["Gojek", "Grab", "Bolt", "Booking"],
+    },
+  },
+  {
+    slug: "jakarta", country: "indonesia",
+    name: "Jakarta", emoji: "🌃", tagline: "Mégalopole",
+    vibe: "Capitale tentaculaire, malls, vie nocturne",
+    gradient: "from-jungle to-teal",
+    lat: -6.2088, lng: 106.8456,
+    budgetPerDay: { backpacker: "350k IDR", mid: "900k IDR", comfort: "2M IDR+" },
+    neighborhoods: [
+      { name: "Menteng", desc: "Hôtels, ambassades, calme", emoji: "🏨" },
+      { name: "Kemang", desc: "Restos, bars, expats", emoji: "🍹" },
+    ],
+    practical: {
+      transport: "MRT moderne, Gojek/Grab obligatoires (trafic).",
+      payment: "Cartes + e-wallet Gopay/OVO.",
+      internet: "4G très bonne.",
+      apps: ["Gojek", "Grab", "Traveloka"],
+    },
+  },
+
+  // ============ VIETNAM (preview) ============
+  {
+    slug: "hanoi", country: "vietnam",
+    name: "Hanoï", emoji: "🍜", tagline: "Vieille capitale",
+    vibe: "Vieux quartier, pho, lac Hoan Kiem",
+    gradient: "from-jungle to-palm",
+    lat: 21.0285, lng: 105.8542,
+    budgetPerDay: { backpacker: "400k VND", mid: "1M VND", comfort: "2.5M VND+" },
+    neighborhoods: [
+      { name: "Vieux quartier", desc: "36 rues des corporations", emoji: "🏮" },
+      { name: "Tay Ho", desc: "Lac de l'Ouest, expats, calme", emoji: "🌊" },
+    ],
+    practical: {
+      transport: "Grab (moto + voiture). Marche pour le vieux quartier.",
+      payment: "Cash roi. Cartes en hôtels.",
+      internet: "Viettel 4G excellente et pas chère.",
+      apps: ["Grab", "Be", "Booking", "12Go Asia"],
+    },
+  },
+  {
+    slug: "ho-chi-minh", country: "vietnam",
+    name: "Hô-Chi-Minh", emoji: "🛵", tagline: "Saïgon vivante",
+    vibe: "Effervescence, scooters, gratte-ciels",
+    gradient: "from-coral to-sunset",
+    lat: 10.8231, lng: 106.6297,
+    budgetPerDay: { backpacker: "450k VND", mid: "1.2M VND", comfort: "3M VND+" },
+    neighborhoods: [
+      { name: "District 1", desc: "Centre, hôtels, restos", emoji: "🌆" },
+      { name: "District 3", desc: "Plus local, foodie", emoji: "🍲" },
+    ],
+    practical: {
+      transport: "Grab moto = vie sauvée vs trafic.",
+      payment: "Cash + cartes en chaînes.",
+      internet: "Viettel/Mobifone 4G top.",
+      apps: ["Grab", "Be", "ShopeeFood"],
+    },
+  },
+
+  // ============ ÉGYPTE (preview) ============
+  {
+    slug: "le-caire", country: "egypt",
+    name: "Le Caire", emoji: "🐫", tagline: "Mère du monde",
+    vibe: "Pyramides, Nil, bazars, musée",
+    gradient: "from-gold to-sunset",
+    lat: 30.0444, lng: 31.2357,
+    budgetPerDay: { backpacker: "500 EGP", mid: "1500 EGP", comfort: "4000 EGP+" },
+    neighborhoods: [
+      { name: "Zamalek", desc: "Île chic, expats, restos", emoji: "🌴" },
+      { name: "Vieux Caire", desc: "Coptes, citadelle, Khan el-Khalili", emoji: "🕌" },
+      { name: "Gizeh", desc: "Plateau des pyramides", emoji: "🔺" },
+    ],
+    practical: {
+      transport: "Uber > taxi blanc. Métro 5 EGP imbattable.",
+      payment: "Cash. ATM ok mais frais.",
+      internet: "Vodafone SIM ~200 EGP avec data.",
+      apps: ["Uber", "Careem", "Talabat", "Maps.me"],
+    },
+  },
 ];
 
 export type Category =
@@ -152,7 +545,7 @@ export const CATEGORIES: { id: Category; label: string; emoji: string }[] = [
   { id: "budget", label: "Petit budget", emoji: "💸" },
   { id: "food", label: "Food", emoji: "🍜" },
   { id: "transport", label: "Transport", emoji: "🛵" },
-  { id: "massage", label: "Massage", emoji: "💆" },
+  { id: "massage", label: "Bien-être", emoji: "💆" },
   { id: "activites", label: "Activités", emoji: "🏝️" },
   { id: "cafes", label: "Cafés", emoji: "☕" },
   { id: "shopping", label: "Shopping", emoji: "🛍️" },
@@ -162,7 +555,7 @@ export const CATEGORIES: { id: Category; label: string; emoji: string }[] = [
 export type Profile = "budget" | "foodie" | "chill" | "aventure" | "couple";
 
 export const PROFILES: { id: Profile; label: string; emoji: string; desc: string; cats: Category[] }[] = [
-  { id: "budget", label: "Petit budget", emoji: "💸", desc: "Maximum d'expériences, minimum de baht", cats: ["budget", "food", "transport"] },
+  { id: "budget", label: "Petit budget", emoji: "💸", desc: "Maximum d'expériences, minimum de dépense", cats: ["budget", "food", "transport"] },
   { id: "foodie", label: "Foodie", emoji: "🍜", desc: "Manger comme un local", cats: ["food", "cafes"] },
   { id: "chill", label: "Chill", emoji: "🧘", desc: "Massage, cafés, plages calmes", cats: ["massage", "cafes"] },
   { id: "aventure", label: "Aventure", emoji: "🏝️", desc: "Activités, îles, sensations", cats: ["activites"] },
@@ -173,7 +566,7 @@ export type Tag = "budget" | "local" | "safe" | "incontournable" | "trap";
 
 export const TAG_STYLES: Record<Tag, { label: string; color: string; emoji: string }> = {
   budget: { label: "Budget", color: "var(--color-palm)", emoji: "💸" },
-  local: { label: "Local", color: "var(--color-jungle)", emoji: "🇹🇭" },
+  local: { label: "Local", color: "var(--color-jungle)", emoji: "📍" },
   safe: { label: "Safe", color: "var(--color-lagoon)", emoji: "🛡️" },
   incontournable: { label: "Incontournable", color: "var(--color-coral)", emoji: "⭐" },
   trap: { label: "Tourist trap", color: "var(--color-destructive)", emoji: "⚠️" },
@@ -181,6 +574,7 @@ export const TAG_STYLES: Record<Tag, { label: string; color: string; emoji: stri
 
 export type Tip = {
   id: string;
+  country: string;
   city: string;
   category: Category;
   title: string;
@@ -193,52 +587,105 @@ export type Tip = {
 };
 
 export const TIPS: Tip[] = [
-  // Bangkok
-  { id: "bk1", city: "bangkok", category: "food", title: "Pad Thai légendaire de Thip Samai", area: "Phra Nakhon", price: "80–150฿", emoji: "🍜", rating: 4.7, tags: ["incontournable", "local"], localTip: "Viens avant 18h pour éviter 1h d'attente. Demande la version œuf enveloppé." },
-  { id: "bk2", city: "bangkok", category: "transport", title: "MRT + BTS plutôt que taxi", area: "Tout BKK", price: "16–60฿", emoji: "🚇", rating: 4.9, tags: ["budget", "safe"], localTip: "Rabbit Card pour le BTS, économise des heures dans le trafic." },
-  { id: "bk3", city: "bangkok", category: "massage", title: "Wat Pho - école royale de massage", area: "Old City", price: "480฿/h", emoji: "💆", rating: 4.6, tags: ["incontournable", "safe"], localTip: "Réserve à l'accueil, pas via les rabatteurs. Massage thaï traditionnel pur." },
-  { id: "bk4", city: "bangkok", category: "cafes", title: "Factory Coffee", area: "Phaya Thai", price: "120฿", emoji: "☕", rating: 4.5, tags: ["local"], localTip: "Champions baristas. Goûte le filtre de la semaine." },
-  { id: "bk5", city: "bangkok", category: "shopping", title: "Chatuchak Weekend Market", area: "Chatuchak", price: "Libre", emoji: "🛍️", rating: 4.7, tags: ["incontournable", "budget"], localTip: "Viens à 9h le samedi, négocie -30%, garde l'eau sur toi." },
-  { id: "bk6", city: "bangkok", category: "activites", title: "Tour en bateau sur les klongs", area: "Thonburi", price: "150฿", emoji: "🛶", rating: 4.4, tags: ["budget", "local"], localTip: "Bateau public depuis Tha Chang, dix fois moins cher que les tours touristiques." },
-  { id: "bk7", city: "bangkok", category: "budget", title: "Dorm à Khao San", area: "Banglamphu", price: "250฿/nuit", emoji: "🛏️", rating: 4.0, tags: ["budget"], localTip: "Évite le bruit en prenant une rue derrière, type Rambuttri." },
-  { id: "bk8", city: "bangkok", category: "securite", title: "Tuk-tuk à 20฿ – tour gemmes", area: "Old City", price: "—", emoji: "🛺", rating: 1.5, tags: ["trap"], localTip: "Classique arnaque : 20฿ pour 'voir la ville' = tournée de boutiques à commission. Refuse." },
+  // ============ THAÏLANDE ============
+  { id: "bk1", country: "thailand", city: "bangkok", category: "food", title: "Pad Thai légendaire de Thip Samai", area: "Phra Nakhon", price: "80–150฿", emoji: "🍜", rating: 4.7, tags: ["incontournable", "local"], localTip: "Viens avant 18h pour éviter 1h d'attente. Demande la version œuf enveloppé." },
+  { id: "bk2", country: "thailand", city: "bangkok", category: "transport", title: "MRT + BTS plutôt que taxi", area: "Tout BKK", price: "16–60฿", emoji: "🚇", rating: 4.9, tags: ["budget", "safe"], localTip: "Rabbit Card pour le BTS, économise des heures dans le trafic." },
+  { id: "bk3", country: "thailand", city: "bangkok", category: "massage", title: "Wat Pho - école royale de massage", area: "Old City", price: "480฿/h", emoji: "💆", rating: 4.6, tags: ["incontournable", "safe"], localTip: "Réserve à l'accueil, pas via les rabatteurs. Massage thaï traditionnel pur." },
+  { id: "bk4", country: "thailand", city: "bangkok", category: "cafes", title: "Factory Coffee", area: "Phaya Thai", price: "120฿", emoji: "☕", rating: 4.5, tags: ["local"], localTip: "Champions baristas. Goûte le filtre de la semaine." },
+  { id: "bk5", country: "thailand", city: "bangkok", category: "shopping", title: "Chatuchak Weekend Market", area: "Chatuchak", price: "Libre", emoji: "🛍️", rating: 4.7, tags: ["incontournable", "budget"], localTip: "Viens à 9h le samedi, négocie -30%, garde l'eau sur toi." },
+  { id: "bk6", country: "thailand", city: "bangkok", category: "activites", title: "Tour en bateau sur les klongs", area: "Thonburi", price: "150฿", emoji: "🛶", rating: 4.4, tags: ["budget", "local"], localTip: "Bateau public depuis Tha Chang, dix fois moins cher que les tours touristiques." },
+  { id: "bk7", country: "thailand", city: "bangkok", category: "budget", title: "Dorm à Khao San", area: "Banglamphu", price: "250฿/nuit", emoji: "🛏️", rating: 4.0, tags: ["budget"], localTip: "Évite le bruit en prenant une rue derrière, type Rambuttri." },
+  { id: "bk8", country: "thailand", city: "bangkok", category: "securite", title: "Tuk-tuk à 20฿ – tour gemmes", area: "Old City", price: "—", emoji: "🛺", rating: 1.5, tags: ["trap"], localTip: "Classique arnaque : 20฿ pour 'voir la ville' = tournée de boutiques à commission. Refuse." },
+  { id: "cm1", country: "thailand", city: "chiang-mai", category: "activites", title: "Sanctuaire éthique d'éléphants", area: "Mae Taeng", price: "2500฿", emoji: "🐘", rating: 4.9, tags: ["incontournable", "safe"], localTip: "Choisis un sanctuaire sans balade sur le dos. Elephant Nature Park = référence." },
+  { id: "cm2", country: "thailand", city: "chiang-mai", category: "food", title: "Khao Soi Khun Yai", area: "Old City", price: "60฿", emoji: "🍲", rating: 4.8, tags: ["local", "budget", "incontournable"], localTip: "Ouvre seulement le midi. Ferme dès rupture, viens avant 13h." },
+  { id: "cm3", country: "thailand", city: "chiang-mai", category: "cafes", title: "Graph Café", area: "Old City", price: "150฿", emoji: "☕", rating: 4.6, tags: ["local"], localTip: "Tout petit, ambiance speakeasy. Goûte le signature Graph One." },
+  { id: "cm4", country: "thailand", city: "chiang-mai", category: "massage", title: "Lila Thai Massage", area: "Old City", price: "300฿/h", emoji: "💆", rating: 4.7, tags: ["safe", "local"], localTip: "Massage par d'anciennes détenues réinsérées. Excellent et solidaire." },
+  { id: "cm5", country: "thailand", city: "chiang-mai", category: "budget", title: "Sunday Walking Street", area: "Tha Phae", price: "Libre", emoji: "🎨", rating: 4.6, tags: ["budget", "incontournable"], localTip: "Dîne pour 100฿, artisanat local, viens à 17h avant la foule." },
+  { id: "cm6", country: "thailand", city: "chiang-mai", category: "transport", title: "Songthaew rouge", area: "Tout CNX", price: "30฿", emoji: "🛻", rating: 4.4, tags: ["budget", "local"], localTip: "Fixe le prix avant. 30฿ intra muros, 50฿ pour Nimman." },
+  { id: "ph1", country: "thailand", city: "phuket", category: "activites", title: "Îles Phi Phi en speedboat", area: "Chalong Pier", price: "1500฿", emoji: "🚤", rating: 4.5, tags: ["incontournable"], localTip: "Pars à 7h pour éviter la foule à Maya Bay." },
+  { id: "ph2", country: "thailand", city: "phuket", category: "food", title: "Marché de Chillva", area: "Phuket Town", price: "100฿", emoji: "🌮", rating: 4.6, tags: ["local", "budget"], localTip: "Ouvert jeu-sam soir. Street food + concerts gratuits." },
+  { id: "ph3", country: "thailand", city: "phuket", category: "cafes", title: "Campus Coffee Roasters", area: "Phuket Town", price: "130฿", emoji: "☕", rating: 4.5, tags: ["local"], localTip: "Vieille shophouse rénovée, wifi rapide pour digital nomads." },
+  { id: "ph4", country: "thailand", city: "phuket", category: "securite", title: "Mafia taxi de Patong", area: "Patong", price: "—", emoji: "🚕", rating: 1.2, tags: ["trap"], localTip: "Refusent le compteur, 5x le prix. Prends Bolt à 100m de la zone touristique." },
+  { id: "ph5", country: "thailand", city: "phuket", category: "budget", title: "Freedom Beach", area: "Patong", price: "200฿ bateau", emoji: "🏝️", rating: 4.7, tags: ["budget", "safe"], localTip: "Accès bateau depuis Patong. Beaucoup plus calme que Patong." },
+  { id: "kr1", country: "thailand", city: "krabi", category: "activites", title: "4 îles en longtail boat", area: "Ao Nang", price: "400฿", emoji: "⛵", rating: 4.7, tags: ["incontournable", "budget"], localTip: "Préfère le longtail au speedboat: plus authentique, plus chill." },
+  { id: "kr2", country: "thailand", city: "krabi", category: "activites", title: "Escalade à Railay", area: "Railay Beach", price: "1000฿", emoji: "🧗", rating: 4.8, tags: ["incontournable", "safe"], localTip: "Real Rocks et King Climbers sont les écoles fiables." },
+  { id: "kr3", country: "thailand", city: "krabi", category: "food", title: "Krabi Night Market", area: "Krabi Town", price: "60฿", emoji: "🍢", rating: 4.5, tags: ["local", "budget"], localTip: "Vendredi-dimanche. Goûte le roti banane à la fin." },
+  { id: "kr4", country: "thailand", city: "krabi", category: "transport", title: "Ferry Krabi → Phi Phi", area: "Klong Jilad", price: "450฿", emoji: "⛴️", rating: 4.3, tags: ["safe"], localTip: "Achète sur place le jour J, moins cher qu'en ligne." },
+  { id: "ks1", country: "thailand", city: "koh-samui", category: "cafes", title: "Coco Tam's", area: "Bophut", price: "200฿", emoji: "🥥", rating: 4.6, tags: ["incontournable"], localTip: "Coussins sur la plage, sunset cocktails. Viens à 17h30." },
+  { id: "ks2", country: "thailand", city: "koh-samui", category: "activites", title: "Ang Thong Marine Park", area: "Nathon", price: "1800฿", emoji: "🐠", rating: 4.7, tags: ["incontournable"], localTip: "Kayak + snorkel dans 42 îles. Préfère un petit groupe." },
+  { id: "ks3", country: "thailand", city: "koh-samui", category: "food", title: "Fisherman's Village Night Market", area: "Bophut", price: "120฿", emoji: "🐟", rating: 4.6, tags: ["local"], localTip: "Vendredi soir. Fruits de mer grillés au poids." },
+  { id: "ks4", country: "thailand", city: "koh-samui", category: "massage", title: "Tamarind Springs Forest Spa", area: "Lamai", price: "1500฿", emoji: "🌿", rating: 4.8, tags: ["safe"], localTip: "Hammam à la vapeur dans la jungle. Réserve 2 jours avant." },
+  { id: "ks5", country: "thailand", city: "koh-samui", category: "securite", title: "Full Moon Party - règles", area: "Koh Phangan", price: "100฿ entrée", emoji: "🌕", rating: 4.0, tags: ["safe"], localTip: "Pas de pieds nus (verre cassé), garde un œil sur ton verre." },
+  { id: "pt1", country: "thailand", city: "pattaya", category: "activites", title: "Sanctuary of Truth", area: "Naklua", price: "500฿", emoji: "🛕", rating: 4.7, tags: ["incontournable"], localTip: "Temple en bois sculpté, hallucinant. Viens en fin d'après-midi (lumière)." },
+  { id: "pt2", country: "thailand", city: "pattaya", category: "activites", title: "Koh Larn (Coral Island)", area: "Bali Hai Pier", price: "30฿ ferry", emoji: "🏝️", rating: 4.5, tags: ["budget", "incontournable"], localTip: "Ferry public 30฿ aller-retour, évite les speedboats 'gratuits' (= scams)." },
+  { id: "pt3", country: "thailand", city: "pattaya", category: "food", title: "Lan Pho Naklua Market", area: "Naklua", price: "80฿", emoji: "🐟", rating: 4.6, tags: ["local", "budget"], localTip: "Marché aux poissons local le matin. Fruits de mer ultra frais." },
+  { id: "pt4", country: "thailand", city: "pattaya", category: "cafes", title: "Café des Amis", area: "Pratumnak", price: "180฿", emoji: "☕", rating: 4.7, tags: ["local"], localTip: "Café français caché dans la colline. Pâtisseries authentiques." },
+  { id: "pt5", country: "thailand", city: "pattaya", category: "transport", title: "Songthaew bleu (baht bus)", area: "Beach Rd / 2nd Rd", price: "10฿", emoji: "🛻", rating: 4.4, tags: ["budget", "local"], localTip: "Boucle Beach Rd ↔ 2nd Rd à 10฿. Ne demande PAS le prix, paie en descendant." },
+  { id: "pt6", country: "thailand", city: "pattaya", category: "securite", title: "Bars 'lady drink' & addition", area: "Walking Street", price: "—", emoji: "⚠️", rating: 1.5, tags: ["trap"], localTip: "Vérifie chaque consommation sur l'addition. Demande le menu prix avant." },
+  { id: "pt7", country: "thailand", city: "pattaya", category: "massage", title: "Let's Relax Spa", area: "Central Festival", price: "1200฿", emoji: "💆", rating: 4.8, tags: ["safe", "incontournable"], localTip: "Chaîne fiable, ambiance premium pour un prix moyen. Réserve la veille." },
 
-  // Chiang Mai
-  { id: "cm1", city: "chiang-mai", category: "activites", title: "Sanctuaire éthique d'éléphants", area: "Mae Taeng", price: "2500฿", emoji: "🐘", rating: 4.9, tags: ["incontournable", "safe"], localTip: "Choisis un sanctuaire sans balade sur le dos. Elephant Nature Park = référence." },
-  { id: "cm2", city: "chiang-mai", category: "food", title: "Khao Soi Khun Yai", area: "Old City", price: "60฿", emoji: "🍲", rating: 4.8, tags: ["local", "budget", "incontournable"], localTip: "Ouvre seulement le midi. Ferme dès rupture, viens avant 13h." },
-  { id: "cm3", city: "chiang-mai", category: "cafes", title: "Graph Café", area: "Old City", price: "150฿", emoji: "☕", rating: 4.6, tags: ["local"], localTip: "Tout petit, ambiance speakeasy. Goûte le signature Graph One." },
-  { id: "cm4", city: "chiang-mai", category: "massage", title: "Lila Thai Massage", area: "Old City", price: "300฿/h", emoji: "💆", rating: 4.7, tags: ["safe", "local"], localTip: "Massage par d'anciennes détenues réinsérées. Excellent et solidaire." },
-  { id: "cm5", city: "chiang-mai", category: "budget", title: "Sunday Walking Street", area: "Tha Phae", price: "Libre", emoji: "🎨", rating: 4.6, tags: ["budget", "incontournable"], localTip: "Dîne pour 100฿, artisanat local, viens à 17h avant la foule." },
-  { id: "cm6", city: "chiang-mai", category: "transport", title: "Songthaew rouge", area: "Tout CNX", price: "30฿", emoji: "🛻", rating: 4.4, tags: ["budget", "local"], localTip: "Fixe le prix avant. 30฿ intra muros, 50฿ pour Nimman." },
+  // ============ ALGÉRIE ============
+  { id: "dz-al1", country: "algeria", city: "alger", category: "activites", title: "Casbah d'Alger (UNESCO)", area: "Centre", price: "Gratuit", emoji: "🕌", rating: 4.8, tags: ["incontournable", "local"], localTip: "Prends un guide officiel via l'OPGI (~2000 DZD). Évite les rabatteurs au pied de la Casbah." },
+  { id: "dz-al2", country: "algeria", city: "alger", category: "food", title: "Restaurant La Pêcherie", area: "Port d'Alger", price: "2500 DZD", emoji: "🐟", rating: 4.7, tags: ["incontournable"], localTip: "Poisson grillé face au port. Viens à midi, réserve le week-end." },
+  { id: "dz-al3", country: "algeria", city: "alger", category: "cafes", title: "Pâtisserie Le Mauresque", area: "Hydra", price: "300 DZD", emoji: "🥐", rating: 4.6, tags: ["local"], localTip: "Pâtisseries orientales + viennoiseries. Le mille-feuille est culte." },
+  { id: "dz-al4", country: "algeria", city: "alger", category: "transport", title: "Métro d'Alger", area: "Tafourah ↔ El Harrach", price: "50 DZD", emoji: "🚇", rating: 4.5, tags: ["budget", "safe"], localTip: "Propre, fiable, climatisé. Achète une carte rechargeable aux guichets." },
+  { id: "dz-al5", country: "algeria", city: "alger", category: "activites", title: "Notre-Dame d'Afrique", area: "Bologhine", price: "Gratuit", emoji: "⛪", rating: 4.8, tags: ["incontournable"], localTip: "Téléphérique depuis Bab El Oued (50 DZD). Vue baie d'Alger spectaculaire." },
+  { id: "dz-al6", country: "algeria", city: "alger", category: "securite", title: "Change au marché noir", area: "Square Port Saïd", price: "—", emoji: "💵", rating: 2.5, tags: ["trap"], localTip: "Taux 2x meilleur qu'à la banque mais illégal. Risques d'arnaque/billets faux. Préfère bureau officiel en hôtel." },
+  { id: "dz-al7", country: "algeria", city: "alger", category: "transport", title: "Yassir (l'Uber local)", area: "Tout Alger", price: "250 DZD start", emoji: "🚗", rating: 4.7, tags: ["safe", "budget"], localTip: "Super-app : taxi, food, livraison. Compteur fiable, paiement cash ou carte." },
+  { id: "dz-al8", country: "algeria", city: "alger", category: "shopping", title: "Marché Ali Mellah", area: "Centre-ville", price: "Libre", emoji: "🛍️", rating: 4.4, tags: ["local", "budget"], localTip: "Épices, dattes, fruits secs. Négocie -20%, viens le matin." },
 
-  // Phuket
-  { id: "ph1", city: "phuket", category: "activites", title: "Îles Phi Phi en speedboat", area: "Chalong Pier", price: "1500฿", emoji: "🚤", rating: 4.5, tags: ["incontournable"], localTip: "Pars à 7h pour éviter la foule à Maya Bay." },
-  { id: "ph2", city: "phuket", category: "food", title: "Marché de Chillva", area: "Phuket Town", price: "100฿", emoji: "🌮", rating: 4.6, tags: ["local", "budget"], localTip: "Ouvert jeu-sam soir. Street food + concerts gratuits." },
-  { id: "ph3", city: "phuket", category: "cafes", title: "Campus Coffee Roasters", area: "Phuket Town", price: "130฿", emoji: "☕", rating: 4.5, tags: ["local"], localTip: "Vieille shophouse rénovée, wifi rapide pour digital nomads." },
-  { id: "ph4", city: "phuket", category: "securite", title: "Mafia taxi de Patong", area: "Patong", price: "—", emoji: "🚕", rating: 1.2, tags: ["trap"], localTip: "Refusent le compteur, 5x le prix. Prends Bolt à 100m de la zone touristique." },
-  { id: "ph5", city: "phuket", category: "budget", title: "Plage de Freedom Beach", area: "Patong", price: "200฿ bateau", emoji: "🏝️", rating: 4.7, tags: ["budget", "safe"], localTip: "Accès bateau depuis Patong. Beaucoup plus calme que Patong." },
+  { id: "dz-or1", country: "algeria", city: "oran", category: "activites", title: "Fort Santa Cruz", area: "Murdjadjo", price: "200 DZD", emoji: "🏰", rating: 4.7, tags: ["incontournable"], localTip: "Vue 360° sur Oran et la mer. Téléphérique depuis Sidi El Houari." },
+  { id: "dz-or2", country: "algeria", city: "oran", category: "food", title: "Calentica oranaise", area: "Sidi El Houari", price: "150 DZD", emoji: "🍲", rating: 4.6, tags: ["local", "budget", "incontournable"], localTip: "Spécialité à base de pois chiches, à manger debout au comptoir." },
+  { id: "dz-or3", country: "algeria", city: "oran", category: "cafes", title: "Le Cintra", area: "Front de mer", price: "250 DZD", emoji: "☕", rating: 4.5, tags: ["local"], localTip: "Café historique avec vue sur le port. Terrasse parfaite pour sunset." },
+  { id: "dz-or4", country: "algeria", city: "oran", category: "activites", title: "Plage des Andalouses", area: "30 km Ouest", price: "Gratuit", emoji: "🏖️", rating: 4.5, tags: ["safe"], localTip: "Plus belle plage des environs. Yassir 1500 DZD A/R." },
+  { id: "dz-or5", country: "algeria", city: "oran", category: "transport", title: "Tramway d'Oran", area: "Es Sénia ↔ Sidi Maârouf", price: "40 DZD", emoji: "🚊", rating: 4.6, tags: ["budget", "safe"], localTip: "Moderne, climatisé, dessert centre et université." },
 
-  // Krabi
-  { id: "kr1", city: "krabi", category: "activites", title: "4 îles en longtail boat", area: "Ao Nang", price: "400฿", emoji: "⛵", rating: 4.7, tags: ["incontournable", "budget"], localTip: "Préfère le longtail au speedboat: plus authentique, plus chill." },
-  { id: "kr2", city: "krabi", category: "activites", title: "Escalade à Railay", area: "Railay Beach", price: "1000฿", emoji: "🧗", rating: 4.8, tags: ["incontournable", "safe"], localTip: "Real Rocks et King Climbers sont les écoles fiables." },
-  { id: "kr3", city: "krabi", category: "food", title: "Krabi Night Market", area: "Krabi Town", price: "60฿", emoji: "🍢", rating: 4.5, tags: ["local", "budget"], localTip: "Vendredi-dimanche. Goûte le roti banane à la fin." },
-  { id: "kr4", city: "krabi", category: "transport", title: "Ferry Krabi → Phi Phi", area: "Klong Jilad", price: "450฿", emoji: "⛴️", rating: 4.3, tags: ["safe"], localTip: "Achète sur place le jour J, moins cher qu'en ligne." },
+  { id: "dz-co1", country: "algeria", city: "constantine", category: "activites", title: "Pont suspendu Sidi M'Cid", area: "Centre", price: "Gratuit", emoji: "🌉", rating: 4.9, tags: ["incontournable"], localTip: "175m au-dessus du Rhumel. Vertige garanti. Lumière magique au coucher du soleil." },
+  { id: "dz-co2", country: "algeria", city: "constantine", category: "activites", title: "Téléphérique des gorges", area: "Centre ↔ Tatache", price: "50 DZD", emoji: "🚠", rating: 4.8, tags: ["budget", "incontournable"], localTip: "5 min de traversée au-dessus des gorges. À faire absolument." },
+  { id: "dz-co3", country: "algeria", city: "constantine", category: "food", title: "Chakhchoukha Constantinoise", area: "Souika", price: "600 DZD", emoji: "🍛", rating: 4.7, tags: ["local", "incontournable"], localTip: "Plat emblématique : galette émiettée + sauce d'agneau. Restaurant El Khaïma." },
+  { id: "dz-co4", country: "algeria", city: "constantine", category: "activites", title: "Palais Ahmed Bey", area: "Vieille ville", price: "200 DZD", emoji: "🏛️", rating: 4.6, tags: ["safe"], localTip: "Beau musée ottoman, jardins intérieurs. 1h de visite." },
 
-  // Koh Samui
-  { id: "ks1", city: "koh-samui", category: "cafes", title: "Coco Tam's", area: "Bophut", price: "200฿", emoji: "🥥", rating: 4.6, tags: ["incontournable"], localTip: "Coussins sur la plage, sunset cocktails. Viens à 17h30." },
-  { id: "ks2", city: "koh-samui", category: "activites", title: "Ang Thong Marine Park", area: "Nathon", price: "1800฿", emoji: "🐠", rating: 4.7, tags: ["incontournable"], localTip: "Kayak + snorkel dans 42 îles. Préfère un petit groupe." },
-  { id: "ks3", city: "koh-samui", category: "food", title: "Fisherman's Village Night Market", area: "Bophut", price: "120฿", emoji: "🐟", rating: 4.6, tags: ["local"], localTip: "Vendredi soir. Fruits de mer grillés au poids." },
-  { id: "ks4", city: "koh-samui", category: "massage", title: "Tamarind Springs Forest Spa", area: "Lamai", price: "1500฿", emoji: "🌿", rating: 4.8, tags: ["safe"], localTip: "Hammam à la vapeur dans la jungle. Réserve 2 jours avant." },
-  { id: "ks5", city: "koh-samui", category: "securite", title: "Full Moon Party - règles", area: "Koh Phangan", price: "100฿ entrée", emoji: "🌕", rating: 4.0, tags: ["safe"], localTip: "Pas de pieds nus (verre cassé), garde un œil sur ton verre." },
+  { id: "dz-an1", country: "algeria", city: "annaba", category: "activites", title: "Basilique Saint-Augustin", area: "Hippone", price: "200 DZD", emoji: "⛪", rating: 4.7, tags: ["incontournable"], localTip: "Vue panoramique sur Annaba. Visite guidée 30 min." },
+  { id: "dz-an2", country: "algeria", city: "annaba", category: "activites", title: "Plage de Chetaïbi", area: "60 km Nord", price: "Gratuit", emoji: "🏖️", rating: 4.8, tags: ["incontournable", "safe"], localTip: "Petite crique paradisiaque. Loue un grand-taxi pour la journée (~6000 DZD)." },
+  { id: "dz-an3", country: "algeria", city: "annaba", category: "food", title: "Brick à la viande", area: "Cours de la Révolution", price: "250 DZD", emoji: "🥟", rating: 4.6, tags: ["local", "budget"], localTip: "Spécialité bônoise. Goûte ceux du resto El Bahdja." },
+  { id: "dz-an4", country: "algeria", city: "annaba", category: "cafes", title: "Café des Sports", area: "Cours de la Révolution", price: "150 DZD", emoji: "☕", rating: 4.4, tags: ["local"], localTip: "Terrasse sous les ficus géants, ambiance vivante en soirée." },
 
-  // Pattaya
-  { id: "pt1", city: "pattaya", category: "activites", title: "Sanctuary of Truth", area: "Naklua", price: "500฿", emoji: "🛕", rating: 4.7, tags: ["incontournable"], localTip: "Temple en bois sculpté, hallucinant. Viens en fin d'après-midi (lumière)." },
-  { id: "pt2", city: "pattaya", category: "activites", title: "Koh Larn (Coral Island)", area: "Bali Hai Pier", price: "30฿ ferry", emoji: "🏝️", rating: 4.5, tags: ["budget", "incontournable"], localTip: "Ferry public 30฿ aller-retour, évite les speedboats 'gratuits' (= scams)." },
-  { id: "pt3", city: "pattaya", category: "food", title: "Lan Pho Naklua Market", area: "Naklua", price: "80฿", emoji: "🐟", rating: 4.6, tags: ["local", "budget"], localTip: "Marché aux poissons local le matin. Fruits de mer ultra frais." },
-  { id: "pt4", city: "pattaya", category: "cafes", title: "Café des Amis", area: "Pratumnak", price: "180฿", emoji: "☕", rating: 4.7, tags: ["local"], localTip: "Café français caché dans la colline. Pâtisseries authentiques." },
-  { id: "pt5", city: "pattaya", category: "transport", title: "Songthaew bleu (baht bus)", area: "Beach Rd / 2nd Rd", price: "10฿", emoji: "🛻", rating: 4.4, tags: ["budget", "local"], localTip: "Boucle Beach Rd ↔ 2nd Rd à 10฿. Ne demande PAS le prix, paie en descendant." },
-  { id: "pt6", city: "pattaya", category: "securite", title: "Bars 'lady drink' & addition", area: "Walking Street", price: "—", emoji: "⚠️", rating: 1.5, tags: ["trap"], localTip: "Vérifie chaque consommation sur l'addition. Demande le menu prix avant." },
-  { id: "pt7", city: "pattaya", category: "massage", title: "Let's Relax Spa", area: "Central Festival", price: "1200฿", emoji: "💆", rating: 4.8, tags: ["safe", "incontournable"], localTip: "Chaîne fiable, ambiance premium pour un prix moyen. Réserve la veille." },
+  { id: "dz-tl1", country: "algeria", city: "tlemcen", category: "activites", title: "Grande Mosquée almoravide", area: "Centre", price: "Gratuit", emoji: "🕌", rating: 4.9, tags: ["incontournable"], localTip: "11e siècle, lustre en bois d'origine. Respect tenue (couvert)." },
+  { id: "dz-tl2", country: "algeria", city: "tlemcen", category: "activites", title: "Cascades d'El Ourit", area: "10 km Est", price: "100 DZD", emoji: "💧", rating: 4.7, tags: ["incontournable"], localTip: "Téléphérique + sentiers. Magnifique au printemps." },
+  { id: "dz-tl3", country: "algeria", city: "tlemcen", category: "food", title: "Couscous au berkoukes", area: "Médina", price: "500 DZD", emoji: "🍲", rating: 4.6, tags: ["local"], localTip: "Spécialité tlemcenienne aux gros grains. Resto Dar Sbitar." },
+
+  { id: "dz-gh1", country: "algeria", city: "ghardaia", category: "activites", title: "Visite guidée vieille ville", area: "Centre pentagonal", price: "1500 DZD", emoji: "🏘️", rating: 4.9, tags: ["incontournable"], localTip: "Guide officiel obligatoire pour Beni Isguen. Réserve via Office du tourisme." },
+  { id: "dz-gh2", country: "algeria", city: "ghardaia", category: "shopping", title: "Souk aux tapis", area: "Place du marché", price: "Libre", emoji: "🧶", rating: 4.7, tags: ["incontournable"], localTip: "Tapis berbères authentiques. Négocie 30-40%. Demande certificat d'origine." },
+  { id: "dz-gh3", country: "algeria", city: "ghardaia", category: "food", title: "Tajine de chameau", area: "Palmeraie", price: "800 DZD", emoji: "🍖", rating: 4.5, tags: ["local"], localTip: "Spécialité saharienne. Restaurant La Rose des Sables." },
+
+  // ============ MAROC (preview) ============
+  { id: "ma-mr1", country: "morocco", city: "marrakech", category: "activites", title: "Place Jemaa el-Fna", area: "Médina", price: "Gratuit", emoji: "🎭", rating: 4.7, tags: ["incontournable"], localTip: "Magique le soir avec les conteurs et stands. Évite les photos avec animaux." },
+  { id: "ma-mr2", country: "morocco", city: "marrakech", category: "food", title: "Tagine du jour au souk", area: "Médina", price: "60 MAD", emoji: "🍲", rating: 4.5, tags: ["local", "budget"], localTip: "Cherche les petits restos sans menu en français." },
+  { id: "ma-mr3", country: "morocco", city: "marrakech", category: "securite", title: "Faux guides à la médina", area: "Médina", price: "—", emoji: "⚠️", rating: 1.8, tags: ["trap"], localTip: "Refuse poliment. Si tu acceptes, fixe le prix avant et tiens-le." },
+  { id: "ma-ca1", country: "morocco", city: "casablanca", category: "activites", title: "Mosquée Hassan II", area: "Bord de mer", price: "140 MAD", emoji: "🕌", rating: 4.9, tags: ["incontournable", "safe"], localTip: "Visite guidée 1h (en français). Photos autorisées à l'extérieur." },
+
+  // ============ TURQUIE (preview) ============
+  { id: "tr-is1", country: "turkey", city: "istanbul", category: "activites", title: "Sainte-Sophie + Mosquée Bleue", area: "Sultanahmet", price: "Gratuit", emoji: "🕌", rating: 4.9, tags: ["incontournable"], localTip: "Tôt le matin pour éviter la foule. Tenue couverte." },
+  { id: "tr-is2", country: "turkey", city: "istanbul", category: "transport", title: "Ferry sur le Bosphore", area: "Eminönü", price: "30 TL", emoji: "⛴️", rating: 4.8, tags: ["budget", "incontournable"], localTip: "Ligne publique Istanbulkart, 5x moins cher que les tours touristiques." },
+  { id: "tr-is3", country: "turkey", city: "istanbul", category: "food", title: "Balık ekmek (sandwich poisson)", area: "Galata Bridge", price: "100 TL", emoji: "🐟", rating: 4.6, tags: ["local", "budget", "incontournable"], localTip: "Bateaux-cuisines sous le pont. Poisson grillé minute." },
+  { id: "tr-ca1", country: "turkey", city: "cappadocia", category: "activites", title: "Montgolfière au lever du soleil", area: "Göreme", price: "180 €", emoji: "🎈", rating: 4.9, tags: ["incontournable"], localTip: "Réserve 1 mois avant. Vérifie la licence TURSAB de l'opérateur." },
+
+  // ============ INDONÉSIE (preview) ============
+  { id: "id-ba1", country: "indonesia", city: "bali", category: "activites", title: "Tegallalang Rice Terraces", area: "Ubud", price: "25k IDR", emoji: "🌾", rating: 4.6, tags: ["incontournable"], localTip: "Viens à 8h, donations multiples le long du parcours (~10k chacune)." },
+  { id: "id-ba2", country: "indonesia", city: "bali", category: "activites", title: "Temple Uluwatu + Kecak Dance", area: "Uluwatu", price: "150k IDR", emoji: "🛕", rating: 4.8, tags: ["incontournable"], localTip: "Réserve la dance au coucher du soleil. Garde tes lunettes, les singes volent." },
+  { id: "id-ba3", country: "indonesia", city: "bali", category: "securite", title: "Scooter sans casque/permis", area: "Tout Bali", price: "—", emoji: "🛵", rating: 1.5, tags: ["trap"], localTip: "Contrôles fréquents, amende 300k IDR. Permis international obligatoire." },
+  { id: "id-ja1", country: "indonesia", city: "jakarta", category: "food", title: "Sate Khas Senayan", area: "Plusieurs", price: "80k IDR", emoji: "🍢", rating: 4.5, tags: ["local", "safe"], localTip: "Chaîne réputée pour sate authentique. Parfait premier resto." },
+
+  // ============ VIETNAM (preview) ============
+  { id: "vn-hn1", country: "vietnam", city: "hanoi", category: "food", title: "Pho Bo Gia Truyen", area: "Vieux quartier", price: "65k VND", emoji: "🍜", rating: 4.9, tags: ["incontournable", "local", "budget"], localTip: "Pho de bœuf légendaire. File debout = ça vaut le coup." },
+  { id: "vn-hn2", country: "vietnam", city: "hanoi", category: "activites", title: "Baie d'Halong (depuis Hanoi)", area: "3h route", price: "1.5M VND", emoji: "⛵", rating: 4.8, tags: ["incontournable"], localTip: "Préfère croisière 2j/1n. Évite les méga-bateaux." },
+  { id: "vn-hc1", country: "vietnam", city: "ho-chi-minh", category: "transport", title: "Grab Bike", area: "Tout HCM", price: "20k VND", emoji: "🛵", rating: 4.7, tags: ["budget", "safe"], localTip: "Le seul moyen pratique dans le trafic. Casque fourni." },
+  { id: "vn-hc2", country: "vietnam", city: "ho-chi-minh", category: "food", title: "Banh mi Huynh Hoa", area: "District 3", price: "65k VND", emoji: "🥖", rating: 4.8, tags: ["local", "incontournable"], localTip: "Le meilleur banh mi de la ville. File rapide." },
+
+  // ============ ÉGYPTE (preview) ============
+  { id: "eg-ca1", country: "egypt", city: "le-caire", category: "activites", title: "Pyramides de Gizeh", area: "Gizeh", price: "540 EGP", emoji: "🔺", rating: 4.8, tags: ["incontournable"], localTip: "Arrive à 8h. Refuse les promenades chameaux non négociées d'avance." },
+  { id: "eg-ca2", country: "egypt", city: "le-caire", category: "activites", title: "Khan el-Khalili", area: "Vieux Caire", price: "Libre", emoji: "🛍️", rating: 4.6, tags: ["incontournable", "local"], localTip: "Marché ottoman. Négocie 50% du prix annoncé." },
+  { id: "eg-ca3", country: "egypt", city: "le-caire", category: "securite", title: "Bakchich systématique", area: "Partout", price: "—", emoji: "💵", rating: 2.5, tags: ["trap"], localTip: "Demandé pour tout. Garde plein de petits billets (5-10 EGP)." },
 ];
 
 export type UsefulApp = {
@@ -246,22 +693,56 @@ export type UsefulApp = {
   emoji: string;
   desc: string;
   category?: string;
+  country: string; // "thailand" | "algeria" | "global" | etc.
 };
 
 export const USEFUL_APPS: UsefulApp[] = [
-  { name: "Grab", emoji: "🚖", desc: "Taxi, scooter & livraison food. Le Uber d'Asie. Pratique partout.", category: "Transport" },
-  { name: "LINE MAN", emoji: "🛵", desc: "Concurrent direct de Grab, souvent moins cher (taxi, food, courses). 100% local thaï.", category: "Transport" },
-  { name: "Bolt", emoji: "⚡", desc: "Alternative à Grab, souvent moins cher à Bangkok & Phuket.", category: "Transport" },
-  { name: "Agoda", emoji: "🏨", desc: "Réservation hôtels, leader local avec meilleurs prix Asie.", category: "Hébergement" },
-  { name: "12Go Asia", emoji: "🚌", desc: "Trains, bus, ferries, vols intérieurs en 1 appli.", category: "Transport" },
-  { name: "TAGTHAi", emoji: "🎫", desc: "Pass officiel pour temples, transports et attractions thaïs.", category: "Tourisme" },
-  { name: "Line", emoji: "💬", desc: "WhatsApp local. Indispensable pour réservations & contacts.", category: "Communication" },
-  { name: "Google Translate", emoji: "🌐", desc: "Mode caméra pour menus en thaï. Pack offline à télécharger.", category: "Traduction" },
-  { name: "Airalo", emoji: "📶", desc: "eSIM data en 2 minutes. 7 jours / 5GB pour ~10€.", category: "Connectivité" },
-  { name: "Foodpanda", emoji: "🐼", desc: "Livraison food alternative à Grab Food.", category: "Food" },
-  { name: "XE Currency", emoji: "💱", desc: "Conversion baht en temps réel, offline.", category: "Argent" },
-  { name: "Maps.me", emoji: "🗺️", desc: "Cartes offline détaillées, sentiers de rando inclus.", category: "Navigation" },
-  { name: "Wise", emoji: "💳", desc: "Carte sans frais pour retirer en baht et payer.", category: "Argent" },
+  // Thaïlande
+  { name: "Grab", emoji: "🚖", desc: "Taxi, scooter & livraison food. Le Uber d'Asie. Pratique partout.", category: "Transport", country: "thailand" },
+  { name: "LINE MAN", emoji: "🛵", desc: "Concurrent direct de Grab, souvent moins cher (taxi, food, courses). 100% local thaï.", category: "Transport", country: "thailand" },
+  { name: "Bolt", emoji: "⚡", desc: "Alternative à Grab, souvent moins cher à Bangkok & Phuket.", category: "Transport", country: "thailand" },
+  { name: "Agoda", emoji: "🏨", desc: "Réservation hôtels, leader local avec meilleurs prix Asie.", category: "Hébergement", country: "thailand" },
+  { name: "12Go Asia", emoji: "🚌", desc: "Trains, bus, ferries, vols intérieurs en 1 appli.", category: "Transport", country: "thailand" },
+  { name: "TAGTHAi", emoji: "🎫", desc: "Pass officiel pour temples, transports et attractions thaïs.", category: "Tourisme", country: "thailand" },
+  { name: "Line", emoji: "💬", desc: "WhatsApp local. Indispensable pour réservations & contacts.", category: "Communication", country: "thailand" },
+  { name: "Foodpanda", emoji: "🐼", desc: "Livraison food alternative à Grab Food.", category: "Food", country: "thailand" },
+
+  // Algérie
+  { name: "Yassir", emoji: "🚗", desc: "Super-app algérienne : taxi, livraison food, courses. Indispensable.", category: "Transport", country: "algeria" },
+  { name: "Heetch", emoji: "🚕", desc: "VTC francophone, présent à Alger et Oran.", category: "Transport", country: "algeria" },
+  { name: "TemTem", emoji: "📦", desc: "Livraison food + courses, fort à Alger.", category: "Food", country: "algeria" },
+  { name: "Booking", emoji: "🏨", desc: "Pour hôtels Algérie, Airbnb très peu présent.", category: "Hébergement", country: "algeria" },
+  { name: "Algérie Poste", emoji: "📮", desc: "App pour carte Edahabia (paiement local).", category: "Argent", country: "algeria" },
+  { name: "Mobilis / Djezzy", emoji: "📶", desc: "SIM à l'aéroport (~1000 DZD), pas d'eSIM. Apporte ton passeport.", category: "Connectivité", country: "algeria" },
+  { name: "Tassili Airlines", emoji: "✈️", desc: "Pour vols intérieurs (Tamanrasset, Djanet).", category: "Transport", country: "algeria" },
+
+  // Maroc
+  { name: "inDrive", emoji: "🚗", desc: "VTC où tu proposes ton prix. Très populaire au Maroc.", category: "Transport", country: "morocco" },
+  { name: "Careem", emoji: "🚕", desc: "VTC arabe (filiale Uber).", category: "Transport", country: "morocco" },
+  { name: "Glovo", emoji: "🛵", desc: "Livraison food principale au Maroc.", category: "Food", country: "morocco" },
+
+  // Turquie
+  { name: "BiTaksi", emoji: "🚖", desc: "Taxis officiels Istanbul, compteur garanti.", category: "Transport", country: "turkey" },
+  { name: "Yemeksepeti", emoji: "🍽️", desc: "Livraison food n°1 en Turquie.", category: "Food", country: "turkey" },
+
+  // Indonésie
+  { name: "Gojek", emoji: "🛵", desc: "Super-app indonésienne : moto, food, paiement.", category: "Transport", country: "indonesia" },
+
+  // Vietnam
+  { name: "Be", emoji: "🛺", desc: "Alternative locale à Grab au Vietnam.", category: "Transport", country: "vietnam" },
+  { name: "ShopeeFood", emoji: "🍜", desc: "Livraison food très utilisée à HCM.", category: "Food", country: "vietnam" },
+
+  // Égypte
+  { name: "Uber Égypte", emoji: "🚗", desc: "Fonctionne bien au Caire et Alexandrie.", category: "Transport", country: "egypt" },
+  { name: "Talabat", emoji: "🥘", desc: "Livraison food n°1 au Moyen-Orient.", category: "Food", country: "egypt" },
+
+  // Global (utile partout)
+  { name: "Google Translate", emoji: "🌐", desc: "Mode caméra pour menus. Télécharge le pack hors-ligne.", category: "Traduction", country: "global" },
+  { name: "Airalo", emoji: "📶", desc: "eSIM data partout dans le monde en 2 minutes (sauf Algérie).", category: "Connectivité", country: "global" },
+  { name: "XE Currency", emoji: "💱", desc: "Conversion devises en temps réel, offline.", category: "Argent", country: "global" },
+  { name: "Maps.me", emoji: "🗺️", desc: "Cartes offline détaillées, sentiers inclus.", category: "Navigation", country: "global" },
+  { name: "Wise", emoji: "💳", desc: "Carte sans frais pour retirer et payer (limité en Algérie).", category: "Argent", country: "global" },
+  { name: "Booking", emoji: "🏨", desc: "Réservation hôtels, fonctionne quasi-partout.", category: "Hébergement", country: "global" },
 ];
 
 export type Challenge = {
@@ -270,21 +751,27 @@ export type Challenge = {
   desc: string;
   emoji: string;
   points: number;
+  country?: string; // si vide = global
 };
 
 export const CHALLENGES: Challenge[] = [
-  { id: "c1", title: "Goûte 5 street foods", desc: "Pad thai, som tam, mango sticky rice, satay, khao soi.", emoji: "🍜", points: 50 },
-  { id: "c2", title: "Apprends 10 mots de thaï", desc: "Sawasdee, khop khun, aroy, mai phet, chai...", emoji: "🗣️", points: 30 },
-  { id: "c3", title: "Visite 3 temples", desc: "Wat Pho, Wat Arun, Doi Suthep ou autres.", emoji: "🛕", points: 40 },
-  { id: "c4", title: "Prends un tuk-tuk (négocié)", desc: "Fixe le prix avant. Expérience obligatoire.", emoji: "🛺", points: 20 },
-  { id: "c5", title: "Massage thaï traditionnel", desc: "Pas un spa, le vrai massage avec étirements.", emoji: "💆", points: 30 },
-  { id: "c6", title: "Sunset sur une plage", desc: "Phuket, Krabi, Samui... choisis ton spot.", emoji: "🌅", points: 25 },
-  { id: "c7", title: "Marché de nuit", desc: "Chatuchak, Chillva, Krabi NM, Fisherman's Village.", emoji: "🌃", points: 25 },
-  { id: "c8", title: "Cours de cuisine thaï", desc: "Apprends 4 plats traditionnels.", emoji: "👨‍🍳", points: 60 },
-  { id: "c9", title: "Évite une arnaque classique", desc: "Tuk-tuk 20฿, gemmes, Grand Palace 'fermé'.", emoji: "🛡️", points: 35 },
-  { id: "c10", title: "Transport local (songthaew)", desc: "Prends un songthaew ou un bus de quartier.", emoji: "🛻", points: 20 },
-  { id: "c11", title: "Réserve un massage spa", desc: "1h dans un vrai spa, pas un attrape-touriste.", emoji: "🌿", points: 30 },
-  { id: "c12", title: "Île en longtail boat", desc: "Phi Phi, Railay, Ang Thong ou autre.", emoji: "⛵", points: 45 },
+  // Génériques
+  { id: "c-g1", title: "Apprends 10 mots locaux", desc: "Bonjour, merci, oui, non, bon, combien...", emoji: "🗣️", points: 30 },
+  { id: "c-g2", title: "Goûte 5 street foods", desc: "5 plats différents au marché ou stand de rue.", emoji: "🍜", points: 50 },
+  { id: "c-g3", title: "Évite une arnaque classique", desc: "Refuse poliment et reste calme.", emoji: "🛡️", points: 35 },
+  { id: "c-g4", title: "Transport 100% local", desc: "Bus, métro ou minibus, comme un local.", emoji: "🚌", points: 20 },
+  { id: "c-g5", title: "Marché de nuit / souk", desc: "Visite et achète quelque chose en négociant.", emoji: "🌃", points: 25 },
+  { id: "c-g6", title: "Sunset sur un spot iconique", desc: "Choisis un point de vue mythique.", emoji: "🌅", points: 25 },
+  // Thaïlande
+  { id: "c-th1", country: "thailand", title: "Visite 3 temples thaïs", desc: "Wat Pho, Wat Arun, Doi Suthep...", emoji: "🛕", points: 40 },
+  { id: "c-th2", country: "thailand", title: "Massage thaï traditionnel", desc: "Le vrai avec étirements, pas un spa.", emoji: "💆", points: 30 },
+  { id: "c-th3", country: "thailand", title: "Île en longtail boat", desc: "Phi Phi, Railay, Ang Thong...", emoji: "⛵", points: 45 },
+  { id: "c-th4", country: "thailand", title: "Cours de cuisine thaï", desc: "Apprends 4 plats traditionnels.", emoji: "👨‍🍳", points: 60 },
+  // Algérie
+  { id: "c-dz1", country: "algeria", title: "Visite la Casbah avec un guide", desc: "Patrimoine UNESCO, ne te perds pas seul.", emoji: "🕌", points: 40 },
+  { id: "c-dz2", country: "algeria", title: "Goûte la chakhchoukha", desc: "Plat constantinois emblématique.", emoji: "🍛", points: 30 },
+  { id: "c-dz3", country: "algeria", title: "Téléphérique d'Alger ou Constantine", desc: "Vues inoubliables sur la baie ou les gorges.", emoji: "🚠", points: 25 },
+  { id: "c-dz4", country: "algeria", title: "Sahara : nuit sous les étoiles", desc: "Tamanrasset, Djanet ou Timimoun.", emoji: "🏜️", points: 80 },
 ];
 
 export type Badge = {
@@ -292,21 +779,22 @@ export type Badge = {
   title: string;
   desc: string;
   emoji: string;
-  threshold: number; // points needed
+  threshold: number;
   color: string;
 };
 
 export const BADGES: Badge[] = [
-  { id: "b1", title: "Sawasdee", desc: "Premier pas en Thaïlande", emoji: "🙏", threshold: 20, color: "var(--color-gold)" },
-  { id: "b2", title: "Foodie thaï", desc: "Tu as goûté la vraie cuisine", emoji: "🍜", threshold: 80, color: "var(--color-coral)" },
+  { id: "b1", title: "Premier pas", desc: "Tu as commencé ton voyage", emoji: "👣", threshold: 20, color: "var(--color-gold)" },
+  { id: "b2", title: "Foodie", desc: "Tu manges comme un local", emoji: "🍜", threshold: 80, color: "var(--color-coral)" },
   { id: "b3", title: "Voyageur malin", desc: "Tu évites les pièges comme un pro", emoji: "🦊", threshold: 130, color: "var(--color-palm)" },
-  { id: "b4", title: "Explorateur d'îles", desc: "L'eau turquoise n'a plus de secret", emoji: "🏝️", threshold: 200, color: "var(--color-lagoon)" },
-  { id: "b5", title: "Esprit zen", desc: "Massage & temples maîtrisés", emoji: "🧘", threshold: 280, color: "var(--color-jungle)" },
-  { id: "b6", title: "Maître ThaiTips", desc: "Tu connais la Thaïlande mieux que ton voisin", emoji: "👑", threshold: 380, color: "var(--color-sunset)" },
+  { id: "b4", title: "Explorateur", desc: "Tu sors des sentiers battus", emoji: "🧭", threshold: 200, color: "var(--color-lagoon)" },
+  { id: "b5", title: "Esprit zen", desc: "Cultures et traditions maîtrisées", emoji: "🧘", threshold: 280, color: "var(--color-jungle)" },
+  { id: "b6", title: "Maître TripTips", desc: "Tu connais le monde mieux que ton voisin", emoji: "👑", threshold: 380, color: "var(--color-sunset)" },
 ];
 
 export type SafetyTip = {
   id: string;
+  country: string;
   title: string;
   desc: string;
   emoji: string;
@@ -314,27 +802,99 @@ export type SafetyTip = {
 };
 
 export const SAFETY_TIPS: SafetyTip[] = [
-  { id: "s1", title: "Arnaque du tuk-tuk à 20฿", desc: "Si on te propose un tour de la ville à 20฿, c'est une tournée de boutiques à commission. Refuse.", emoji: "🛺", level: "warn" },
-  { id: "s2", title: "Grand Palace fermé... non.", desc: "On te dira qu'il est fermé pour t'emmener ailleurs. Vérifie toi-même à l'entrée officielle.", emoji: "🏯", level: "warn" },
-  { id: "s3", title: "Scooter & caution passeport", desc: "Ne laisse JAMAIS ton passeport. Une copie suffit. Filme l'état du scooter avant.", emoji: "🛵", level: "danger" },
-  { id: "s4", title: "Taxi avec compteur (meter)", desc: "Exige le compteur. Sinon descends. À l'aéroport, file aux taxis officiels en bas.", emoji: "🚕", level: "info" },
-  { id: "s5", title: "Eau du robinet = non", desc: "Bois en bouteille ou filtrée. Glaçons en restaurant = ok (industriels).", emoji: "💧", level: "info" },
-  { id: "s6", title: "ATM frais cachés", desc: "220฿ par retrait par les banques thaïes. Préfère Wise, Revolut ou changer du cash.", emoji: "🏧", level: "warn" },
-  { id: "s7", title: "Lèse-majesté", desc: "Ne critique JAMAIS la famille royale. Loi très stricte, jusqu'à 15 ans de prison.", emoji: "👑", level: "danger" },
-  { id: "s8", title: "Méduses & oursins", desc: "Mai-octobre côte est. Vinaigre dans pharmacie, ne pisse pas dessus (mythe).", emoji: "🪼", level: "warn" },
+  // Thaïlande
+  { id: "s-th1", country: "thailand", title: "Arnaque du tuk-tuk à 20฿", desc: "Tour de la ville à 20฿ = tournée de boutiques à commission. Refuse.", emoji: "🛺", level: "warn" },
+  { id: "s-th2", country: "thailand", title: "Grand Palace fermé... non.", desc: "On te dira qu'il est fermé pour t'emmener ailleurs. Vérifie toi-même à l'entrée officielle.", emoji: "🏯", level: "warn" },
+  { id: "s-th3", country: "thailand", title: "Scooter & caution passeport", desc: "Ne laisse JAMAIS ton passeport. Une copie suffit. Filme l'état du scooter avant.", emoji: "🛵", level: "danger" },
+  { id: "s-th4", country: "thailand", title: "Taxi avec compteur (meter)", desc: "Exige le compteur. Sinon descends. À l'aéroport, file aux taxis officiels en bas.", emoji: "🚕", level: "info" },
+  { id: "s-th5", country: "thailand", title: "Eau du robinet = non", desc: "Bois en bouteille ou filtrée. Glaçons en restaurant = ok (industriels).", emoji: "💧", level: "info" },
+  { id: "s-th6", country: "thailand", title: "Lèse-majesté", desc: "Ne critique JAMAIS la famille royale. Loi très stricte, jusqu'à 15 ans de prison.", emoji: "👑", level: "danger" },
+
+  // Algérie
+  { id: "s-dz1", country: "algeria", title: "Change : marché noir vs banque", desc: "Le taux noir (Square Port Saïd) est 2x meilleur mais illégal et risqué (faux billets). Préfère bureaux officiels en hôtel.", emoji: "💵", level: "warn" },
+  { id: "s-dz2", country: "algeria", title: "Faux taxis à l'aéroport", desc: "Prends les taxis officiels jaunes à la sortie ou commande un Yassir. Négocie le prix AVANT (~2500 DZD vers centre Alger).", emoji: "🚕", level: "warn" },
+  { id: "s-dz3", country: "algeria", title: "Photos zones militaires/aéroport", desc: "Strictement interdites. Caserne, frontières, ports, ministères. Risque de garde-à-vue.", emoji: "📸", level: "danger" },
+  { id: "s-dz4", country: "algeria", title: "Sud algérien : autorisation requise", desc: "Pour Tamanrasset, Djanet, Tassili : escorte/permission obligatoire. Passe par une agence locale agréée.", emoji: "🏜️", level: "danger" },
+  { id: "s-dz5", country: "algeria", title: "Eau du robinet = bouteille", desc: "Bois eau Saïda, Lalla Khadidja, Ifri. Évite glaçons hors restos chics.", emoji: "💧", level: "info" },
+  { id: "s-dz6", country: "algeria", title: "Ramadan : respect indispensable", desc: "Ne mange/bois/fume PAS en public la journée. Restos touristiques restent ouverts en arrière-salle.", emoji: "🌙", level: "warn" },
+  { id: "s-dz7", country: "algeria", title: "Carte bancaire étrangère limitée", desc: "Visa/MC fonctionne UNIQUEMENT dans grands hôtels & rares restos chics. Prends beaucoup de cash (EUR à changer sur place).", emoji: "💳", level: "warn" },
+  { id: "s-dz8", country: "algeria", title: "Casbah d'Alger : guide recommandé", desc: "Vols à l'arraché possibles si tu te perds. Prends un guide officiel OPGI, sois prudent avec ton téléphone.", emoji: "🚨", level: "warn" },
+  { id: "s-dz9", country: "algeria", title: "Religion : pas de prosélytisme", desc: "Évangélisation interdite par loi. Discrétion sur les sujets religieux/politiques.", emoji: "⚖️", level: "info" },
+
+  // Maroc
+  { id: "s-ma1", country: "morocco", title: "Faux guides à la médina", desc: "Refuse poliment ou prends un guide officiel à l'office du tourisme.", emoji: "🧭", level: "warn" },
+  { id: "s-ma2", country: "morocco", title: "Photos avec animaux à Jemaa el-Fna", desc: "Pieuvres, serpents, singes : prix grimpe vite. Demande le prix avant ou refuse.", emoji: "🐍", level: "warn" },
+
+  // Turquie
+  { id: "s-tr1", country: "turkey", title: "Bars à arnaque (raki bars)", desc: "Strip-bars qui ajoutent des consos hors de prix. Évite les invitations dans la rue.", emoji: "🍷", level: "danger" },
+  { id: "s-tr2", country: "turkey", title: "Cireur qui laisse tomber sa brosse", desc: "Tu la ramasses, il insiste pour te cirer = paiement forcé. Refuse direct.", emoji: "👞", level: "warn" },
+
+  // Indonésie
+  { id: "s-id1", country: "indonesia", title: "Scooter : permis international", desc: "Sans = amende police 300k IDR + assurance nulle si accident.", emoji: "🛵", level: "danger" },
+  { id: "s-id2", country: "indonesia", title: "Singes à Uluwatu et Ubud", desc: "Volent lunettes, casquettes, téléphones. Garde tout serré.", emoji: "🐒", level: "warn" },
+
+  // Vietnam
+  { id: "s-vn1", country: "vietnam", title: "Trafic à HCM/Hanoi", desc: "Traverse lentement, sans courir. Les scooters t'évitent si tu es prévisible.", emoji: "🛵", level: "warn" },
+
+  // Égypte
+  { id: "s-eg1", country: "egypt", title: "Bakchich systématique", desc: "Demandé partout (toilettes, photos, infos). Garde des billets de 5-10 EGP.", emoji: "💵", level: "info" },
+  { id: "s-eg2", country: "egypt", title: "Chameaux et chevaux à Gizeh", desc: "Prix annoncé bas, ils refusent de te faire descendre sans bakchich. Négocie A/R avant.", emoji: "🐫", level: "warn" },
 ];
 
-export type ChecklistItem = { id: string; label: string; cat: string };
+export type ChecklistItem = { id: string; country: string; label: string; cat: string };
 export const CHECKLIST: ChecklistItem[] = [
-  { id: "ck1", label: "Acheter une eSIM (Airalo)", cat: "Connectivité" },
-  { id: "ck2", label: "Installer Grab + LINE MAN + Bolt", cat: "Transport" },
-  { id: "ck3", label: "Installer Agoda + 12Go", cat: "Réservations" },
-  { id: "ck4", label: "Télécharger Google Translate (pack thaï offline)", cat: "Traduction" },
-  { id: "ck5", label: "Carte sans frais (Wise / Revolut)", cat: "Argent" },
-  { id: "ck6", label: "Photocopie du passeport (location scooter)", cat: "Papiers" },
-  { id: "ck7", label: "Permis de conduire international", cat: "Papiers" },
-  { id: "ck8", label: "Assurance voyage (scooter inclus)", cat: "Sécurité" },
-  { id: "ck9", label: "Adaptateur prise (type A/B/C)", cat: "Équipement" },
-  { id: "ck10", label: "Tenue couvrante pour les temples", cat: "Équipement" },
-  { id: "ck11", label: "Remplir le TDAC (Thailand Digital Arrival Card)", cat: "Papiers" },
+  // Thaïlande
+  { id: "ck-th1", country: "thailand", label: "Acheter une eSIM (Airalo)", cat: "Connectivité" },
+  { id: "ck-th2", country: "thailand", label: "Installer Grab + LINE MAN + Bolt", cat: "Transport" },
+  { id: "ck-th3", country: "thailand", label: "Installer Agoda + 12Go", cat: "Réservations" },
+  { id: "ck-th4", country: "thailand", label: "Télécharger Google Translate (pack thaï offline)", cat: "Traduction" },
+  { id: "ck-th5", country: "thailand", label: "Carte sans frais (Wise / Revolut)", cat: "Argent" },
+  { id: "ck-th6", country: "thailand", label: "Photocopie du passeport (location scooter)", cat: "Papiers" },
+  { id: "ck-th7", country: "thailand", label: "Permis de conduire international", cat: "Papiers" },
+  { id: "ck-th8", country: "thailand", label: "Assurance voyage (scooter inclus)", cat: "Sécurité" },
+  { id: "ck-th9", country: "thailand", label: "Adaptateur prise (type A/B/C)", cat: "Équipement" },
+  { id: "ck-th10", country: "thailand", label: "Tenue couvrante pour les temples", cat: "Équipement" },
+  { id: "ck-th11", country: "thailand", label: "Remplir le TDAC (arrival card)", cat: "Papiers" },
+
+  // Algérie
+  { id: "ck-dz1", country: "algeria", label: "Visa Algérie (~3 semaines délai)", cat: "Papiers" },
+  { id: "ck-dz2", country: "algeria", label: "Passeport valide 6 mois mini", cat: "Papiers" },
+  { id: "ck-dz3", country: "algeria", label: "Réserver hôtel (justificatif visa)", cat: "Papiers" },
+  { id: "ck-dz4", country: "algeria", label: "Prévoir CASH EUR (à changer sur place)", cat: "Argent" },
+  { id: "ck-dz5", country: "algeria", label: "Installer Yassir + Heetch", cat: "Transport" },
+  { id: "ck-dz6", country: "algeria", label: "Maps.me + cartes offline", cat: "Navigation" },
+  { id: "ck-dz7", country: "algeria", label: "Photocopies passeport + visa", cat: "Papiers" },
+  { id: "ck-dz8", country: "algeria", label: "Adaptateur type C/E (220V)", cat: "Équipement" },
+  { id: "ck-dz9", country: "algeria", label: "Tenue couvrante (mosquées + zones rurales)", cat: "Équipement" },
+  { id: "ck-dz10", country: "algeria", label: "Autorisation Sud si Sahara", cat: "Papiers" },
+  { id: "ck-dz11", country: "algeria", label: "Assurance voyage incluant Algérie", cat: "Sécurité" },
+  { id: "ck-dz12", country: "algeria", label: "Numéros utiles : Ambassade + 17 (police)", cat: "Sécurité" },
+
+  // Maroc
+  { id: "ck-ma1", country: "morocco", label: "eSIM Inwi/Orange ou SIM locale", cat: "Connectivité" },
+  { id: "ck-ma2", country: "morocco", label: "Installer inDrive + Careem", cat: "Transport" },
+  { id: "ck-ma3", country: "morocco", label: "Cash MAD (change à l'arrivée)", cat: "Argent" },
+  { id: "ck-ma4", country: "morocco", label: "Carte sans frais (Wise/Revolut)", cat: "Argent" },
+  { id: "ck-ma5", country: "morocco", label: "Tenue couvrante (médina, mosquées)", cat: "Équipement" },
+
+  // Turquie
+  { id: "ck-tr1", country: "turkey", label: "eSIM Airalo (Turkcell perf)", cat: "Connectivité" },
+  { id: "ck-tr2", country: "turkey", label: "Istanbulkart à l'aéroport", cat: "Transport" },
+  { id: "ck-tr3", country: "turkey", label: "Installer BiTaksi", cat: "Transport" },
+
+  // Indonésie
+  { id: "ck-id1", country: "indonesia", label: "VOA / e-VOA en ligne", cat: "Papiers" },
+  { id: "ck-id2", country: "indonesia", label: "Permis international (scooter)", cat: "Papiers" },
+  { id: "ck-id3", country: "indonesia", label: "Installer Gojek + Grab", cat: "Transport" },
+  { id: "ck-id4", country: "indonesia", label: "eSIM Airalo", cat: "Connectivité" },
+
+  // Vietnam
+  { id: "ck-vn1", country: "vietnam", label: "e-visa Vietnam (3 jours délai)", cat: "Papiers" },
+  { id: "ck-vn2", country: "vietnam", label: "Installer Grab + Be", cat: "Transport" },
+  { id: "ck-vn3", country: "vietnam", label: "SIM Viettel à l'aéroport", cat: "Connectivité" },
+
+  // Égypte
+  { id: "ck-eg1", country: "egypt", label: "Visa à l'arrivée (25 USD cash)", cat: "Papiers" },
+  { id: "ck-eg2", country: "egypt", label: "Installer Uber", cat: "Transport" },
+  { id: "ck-eg3", country: "egypt", label: "Petits billets EGP (bakchich)", cat: "Argent" },
 ];

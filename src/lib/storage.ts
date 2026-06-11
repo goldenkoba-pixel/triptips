@@ -48,3 +48,6 @@ export function useProfile() {
 export function useSelectedCity() {
   return useLocalState<string | null>("thaitips:city", null);
 }
+export function useSelectedCountry() {
+  return useLocalState<string>("thaitips:country", "thailand");
+}
