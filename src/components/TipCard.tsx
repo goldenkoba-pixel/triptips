@@ -6,8 +6,6 @@ import { useSavedTips } from "@/lib/storage";
 
 export function TipCard({
   tip,
-  countrySlug,
-  citySlug,
 }: {
   tip: Tip;
   countrySlug?: string;
@@ -16,7 +14,6 @@ export function TipCard({
   const [saved, setSaved] = useSavedTips();
   const isSaved = saved.includes(tip.id);
   const cat = CATEGORIES.find((c) => c.id === tip.category);
-  const [showReviews, setShowReviews] = useState(false);
 
   return (
     <article className="overflow-hidden rounded-3xl border border-border bg-card shadow-[0_2px_18px_-12px_rgba(0,0,0,0.15)] transition-transform active:scale-[0.99]">
