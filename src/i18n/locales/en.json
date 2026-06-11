@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "home": "Home",
+    "explore": "Explore",
+    "laws": "Laws",
+    "safety": "Scams",
+    "trip": "Trip"
+  },
+  "common": {
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "close": "Close",
+    "send": "Send",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "search": "Search",
+    "all": "All",
+    "viewMore": "View more",
+    "viewAll": "View all",
+    "added": "Added",
+    "removed": "Removed",
+    "untranslated": "Auto-translated",
+    "translating": "Translating…"
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page you're looking for doesn't exist or has moved.",
+    "backHome": "Back to home",
+    "pageFailed": "This page failed to load",
+    "pageFailedDetail": "Something went wrong on our side. You can retry or go back home.",
+    "home": "Home"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signInTitle": "Sign in",
+    "signInSubtitle": "Sign in to leave reviews and report scams.",
+    "withGoogle": "Continue with Google",
+    "withApple": "Continue with Apple",
+    "needLogin": "Sign in to contribute",
+    "myAccount": "My account",
+    "admin": "Admin",
+    "signedInAs": "Signed in as",
+    "anonymousProfile": "Profile"
+  },
+  "lang": {
+    "label": "Language",
+    "fr": "Français",
+    "en": "English"
+  },
+  "reviews": {
+    "title": "Traveler reviews",
+    "leaveReview": "Write a review",
+    "yourRating": "Your rating",
+    "yourComment": "Your comment (optional)",
+    "submit": "Post review",
+    "noneYet": "No reviews yet. Be the first!",
+    "average": "{{rating}}/5 · {{count}} reviews",
+    "count_one": "{{count}} review",
+    "count_other": "{{count}} reviews",
+    "edit": "Edit my review",
+    "delete": "Delete",
+    "submitted": "Review posted!",
+    "deleted": "Review deleted",
+    "error": "Could not post your review",
+    "tooLong": "500 characters max"
+  },
+  "scams": {
+    "communityTitle": "🚨 Community reports",
+    "noneYet": "No approved reports yet.",
+    "reportButton": "Report a scam",
+    "reportTitle": "Report a scam",
+    "fieldTitle": "Short title",
+    "fieldDescription": "Detailed description",
+    "fieldSeverity": "Severity",
+    "severityLow": "Low",
+    "severityMed": "Medium",
+    "severityHigh": "High",
+    "submitReport": "Send report",
+    "submitted": "Thanks! Your report is awaiting moderation.",
+    "pending": "Pending moderation",
+    "iAlsoExperienced": "Me too",
+    "upvotes_one": "{{count}} vote",
+    "upvotes_other": "{{count}} votes",
+    "reportedBy": "by {{name}}",
+    "error": "Failed to send report"
+  },
+  "admin": {
+    "title": "Moderation",
+    "pendingReports": "Pending reports",
+    "approve": "Approve",
+    "reject": "Reject",
+    "noPending": "No pending reports.",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "footer": {
+    "tagline": "The fun app to travel smart"
+  }
+}
