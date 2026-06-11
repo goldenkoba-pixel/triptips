@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "explore": "Explore",
+    "laws": "Lois",
+    "safety": "Arnaques",
+    "trip": "Voyage"
+  },
+  "common": {
+    "back": "Retour",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "loading": "Chargement…",
+    "error": "Une erreur est survenue",
+    "retry": "Réessayer",
+    "close": "Fermer",
+    "send": "Envoyer",
+    "confirm": "Confirmer",
+    "yes": "Oui",
+    "no": "Non",
+    "search": "Rechercher",
+    "all": "Tous",
+    "viewMore": "Voir plus",
+    "viewAll": "Tout voir",
+    "added": "Ajouté",
+    "removed": "Retiré",
+    "untranslated": "Traduction auto",
+    "translating": "Traduction en cours…"
+  },
+  "errors": {
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "La page que tu cherches n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil",
+    "pageFailed": "Cette page n'a pas pu se charger",
+    "pageFailedDetail": "Une erreur est survenue de notre côté. Tu peux réessayer ou revenir à l'accueil.",
+    "home": "Accueil"
+  },
+  "auth": {
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "signInTitle": "Connexion",
+    "signInSubtitle": "Connecte-toi pour donner ton avis et signaler des arnaques.",
+    "withGoogle": "Continuer avec Google",
+    "withApple": "Continuer avec Apple",
+    "needLogin": "Connecte-toi pour participer",
+    "myAccount": "Mon compte",
+    "admin": "Admin",
+    "signedInAs": "Connecté en tant que",
+    "anonymousProfile": "Profil"
+  },
+  "lang": {
+    "label": "Langue",
+    "fr": "Français",
+    "en": "English"
+  },
+  "reviews": {
+    "title": "Avis voyageurs",
+    "leaveReview": "Laisser un avis",
+    "yourRating": "Ta note",
+    "yourComment": "Ton commentaire (optionnel)",
+    "submit": "Publier l'avis",
+    "noneYet": "Aucun avis pour le moment. Sois le premier !",
+    "average": "{{rating}}/5 · {{count}} avis",
+    "count_one": "{{count}} avis",
+    "count_other": "{{count}} avis",
+    "edit": "Modifier mon avis",
+    "delete": "Supprimer",
+    "submitted": "Avis publié !",
+    "deleted": "Avis supprimé",
+    "error": "Impossible de publier ton avis",
+    "tooLong": "500 caractères max"
+  },
+  "scams": {
+    "communityTitle": "🚨 Signalements de la communauté",
+    "noneYet": "Aucun signalement validé pour le moment.",
+    "reportButton": "Signaler une arnaque",
+    "reportTitle": "Signaler une arnaque",
+    "fieldTitle": "Titre court",
+    "fieldDescription": "Description détaillée",
+    "fieldSeverity": "Gravité",
+    "severityLow": "Faible",
+    "severityMed": "Moyenne",
+    "severityHigh": "Élevée",
+    "submitReport": "Envoyer le signalement",
+    "submitted": "Merci ! Ton signalement est en attente de validation.",
+    "pending": "En attente de validation",
+    "iAlsoExperienced": "Moi aussi",
+    "upvotes_one": "{{count}} vote",
+    "upvotes_other": "{{count}} votes",
+    "reportedBy": "par {{name}}",
+    "error": "Erreur lors de l'envoi"
+  },
+  "admin": {
+    "title": "Modération",
+    "pendingReports": "Signalements en attente",
+    "approve": "Valider",
+    "reject": "Rejeter",
+    "noPending": "Aucun signalement en attente.",
+    "approved": "Validé",
+    "rejected": "Rejeté"
+  },
+  "footer": {
+    "tagline": "L'appli ludique pour voyager malin"
+  }
+}
