@@ -83,7 +83,7 @@ export type UsefulApp = {
   name: string;
   emoji: string;
   desc: string;
-  category: string;
+  category?: string;
 };
 
 export const USEFUL_APPS: UsefulApp[] = [
