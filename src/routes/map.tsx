@@ -1,14 +1,16 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppShell } from "@/components/AppShell";
-import { CITIES, TIPS } from "@/lib/thai-data";
+import { CITIES, COUNTRIES, TIPS } from "@/lib/thai-data";
+import { useSelectedCountry } from "@/lib/storage";
+import { Chip, Scroller } from "./explore";
 
 export const Route = createFileRoute("/map")({
   head: () => ({
     meta: [
-      { title: "Carte — ThaiTips" },
-      { name: "description", content: "Carte interactive de la Thaïlande avec les villes et bons plans." },
+      { title: "Carte — TripTips" },
+      { name: "description", content: "Carte interactive par pays avec les villes et bons plans." },
     ],
   }),
   component: MapPage,
@@ -54,49 +56,64 @@ function loadGoogleMaps(): Promise<void> {
 }
 
 function MapPage() {
+  const [country, setCountry] = useSelectedCountry();
+  const currentCountry = COUNTRIES.find((c) => c.slug === country) ?? COUNTRIES[0];
+  const cities = CITIES.filter((c) => c.country === country);
+
   const mapRef = useRef<HTMLDivElement>(null);
-  const [selected, setSelected] = useState<string>(CITIES[0].slug);
+  const mapInstanceRef = useRef<any>(null);
+  const markersRef = useRef<any[]>([]);
+  const [selected, setSelected] = useState<string>(cities[0]?.slug ?? "");
   const [error, setError] = useState<string | null>(null);
-  const navigate = useNavigate();
+
+  // Reset selected city when country changes
+  useEffect(() => {
+    if (cities[0]) setSelected(cities[0].slug);
+  }, [country]);
 
   useEffect(() => {
     let cancelled = false;
-    let mapInstance: any = null;
-    const markers: any[] = [];
 
     loadGoogleMaps()
       .then(() => {
         if (cancelled || !mapRef.current || !window.google) return;
         const { google } = window;
-        mapInstance = new google.maps.Map(mapRef.current, {
-          center: { lat: 13.5, lng: 101 },
-          zoom: 6,
-          disableDefaultUI: true,
-          zoomControl: true,
-          gestureHandling: "greedy",
-          styles: [
-            { elementType: "geometry", stylers: [{ color: "#f5efe4" }] },
-            { elementType: "labels.text.fill", stylers: [{ color: "#5b4636" }] },
-            { elementType: "labels.text.stroke", stylers: [{ color: "#fdfaf3" }] },
-            { featureType: "water", elementType: "geometry", stylers: [{ color: "#a6d8e0" }] },
-            { featureType: "landscape.natural", elementType: "geometry", stylers: [{ color: "#e9e0c8" }] },
-            { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#cfe3c6" }] },
-            { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
-            { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#f6c89f" }] },
-            { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#d6c5a7" }] },
-            { featureType: "transit", stylers: [{ visibility: "off" }] },
-          ],
-        });
 
-        CITIES.forEach((city) => {
+        // Clear previous markers
+        markersRef.current.forEach((m) => m.setMap(null));
+        markersRef.current = [];
+
+        if (!mapInstanceRef.current) {
+          mapInstanceRef.current = new google.maps.Map(mapRef.current, {
+            center: { lat: currentCountry.lat, lng: currentCountry.lng },
+            zoom: currentCountry.zoom,
+            disableDefaultUI: true,
+            zoomControl: true,
+            gestureHandling: "greedy",
+            styles: [
+              { elementType: "geometry", stylers: [{ color: "#f5efe4" }] },
+              { elementType: "labels.text.fill", stylers: [{ color: "#5b4636" }] },
+              { elementType: "labels.text.stroke", stylers: [{ color: "#fdfaf3" }] },
+              { featureType: "water", elementType: "geometry", stylers: [{ color: "#a6d8e0" }] },
+              { featureType: "landscape.natural", elementType: "geometry", stylers: [{ color: "#e9e0c8" }] },
+              { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#cfe3c6" }] },
+              { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
+              { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#f6c89f" }] },
+              { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#d6c5a7" }] },
+              { featureType: "transit", stylers: [{ visibility: "off" }] },
+            ],
+          });
+        } else {
+          mapInstanceRef.current.setCenter({ lat: currentCountry.lat, lng: currentCountry.lng });
+          mapInstanceRef.current.setZoom(currentCountry.zoom);
+        }
+
+        cities.forEach((city) => {
           const marker = new google.maps.Marker({
             position: { lat: city.lat, lng: city.lng },
-            map: mapInstance,
+            map: mapInstanceRef.current,
             title: city.name,
-            label: {
-              text: city.emoji,
-              fontSize: "20px",
-            },
+            label: { text: city.emoji, fontSize: "20px" },
             icon: {
               path: google.maps.SymbolPath.CIRCLE,
               scale: 18,
@@ -119,11 +136,11 @@ function MapPage() {
 
           marker.addListener("click", () => {
             setSelected(city.slug);
-            info.open({ map: mapInstance, anchor: marker });
-            mapInstance.panTo({ lat: city.lat, lng: city.lng });
+            info.open({ map: mapInstanceRef.current, anchor: marker });
+            mapInstanceRef.current.panTo({ lat: city.lat, lng: city.lng });
           });
 
-          markers.push(marker);
+          markersRef.current.push(marker);
         });
       })
       .catch((e) => {
@@ -132,42 +149,40 @@ function MapPage() {
 
     return () => {
       cancelled = true;
-      markers.forEach((m) => m.setMap(null));
     };
-  }, []);
+  }, [country]);
 
-  const selectedCity = CITIES.find((c) => c.slug === selected) ?? CITIES[0];
-  const tipCount = TIPS.filter((t) => t.city === selectedCity.slug).length;
+  const selectedCity = cities.find((c) => c.slug === selected) ?? cities[0];
+  const tipCount = selectedCity ? TIPS.filter((t) => t.city === selectedCity.slug).length : 0;
 
   return (
     <AppShell>
       <header
         className="relative overflow-hidden rounded-b-[2rem] px-5 pb-5 pt-10 text-white"
-        style={{
-          background: "linear-gradient(135deg, var(--color-lagoon), var(--color-teal))",
-        }}
+        style={{ background: "linear-gradient(135deg, var(--color-lagoon), var(--color-teal))" }}
       >
-        <Link
-          to="/"
-          className="relative inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1.5 text-xs font-semibold backdrop-blur"
-        >
+        <Link to="/" className="relative inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1.5 text-xs font-semibold backdrop-blur">
           <ArrowLeft className="h-3.5 w-3.5" /> Accueil
         </Link>
         <div className="relative mt-3 flex items-center gap-3">
           <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/20 text-2xl">🗺️</div>
           <div>
-            <h1 className="text-2xl font-black leading-tight">Carte Thaïlande</h1>
-            <p className="text-xs opacity-90">Touche une ville pour découvrir ses bons plans</p>
+            <h1 className="text-2xl font-black leading-tight">Carte {currentCountry.name}</h1>
+            <p className="text-xs opacity-90">{currentCountry.flag} Touche une ville pour ses bons plans</p>
           </div>
         </div>
       </header>
 
       <div className="px-5 pt-4">
-        <div
-          ref={mapRef}
-          className="overflow-hidden rounded-3xl border border-border bg-secondary shadow-sm"
-          style={{ height: 380 }}
-        >
+        <Scroller>
+          {COUNTRIES.map((c) => (
+            <Chip key={c.slug} label={`${c.flag} ${c.name}`} active={country === c.slug} onClick={() => setCountry(c.slug)} />
+          ))}
+        </Scroller>
+      </div>
+
+      <div className="px-5 pt-3">
+        <div ref={mapRef} className="overflow-hidden rounded-3xl border border-border bg-secondary shadow-sm" style={{ height: 380 }}>
           {error && (
             <div className="grid h-full place-items-center p-6 text-center">
               <div>
@@ -179,47 +194,49 @@ function MapPage() {
         </div>
       </div>
 
-      <div className="px-5 pt-3">
-        <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {CITIES.map((c) => {
-            const active = c.slug === selected;
-            return (
-              <button
-                key={c.slug}
-                onClick={() => setSelected(c.slug)}
-                className="shrink-0 rounded-full border-2 px-3 py-1.5 text-xs font-bold transition-all"
-                style={{
-                  borderColor: active ? "var(--color-coral)" : "var(--color-border)",
-                  background: active ? "var(--color-coral)" : "var(--color-card)",
-                  color: active ? "var(--color-coral-foreground)" : "var(--color-foreground)",
-                }}
-              >
-                {c.emoji} {c.name}
-              </button>
-            );
-          })}
+      {cities.length > 0 && (
+        <div className="px-5 pt-3">
+          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {cities.map((c) => {
+              const active = c.slug === selected;
+              return (
+                <button
+                  key={c.slug}
+                  onClick={() => setSelected(c.slug)}
+                  className="shrink-0 rounded-full border-2 px-3 py-1.5 text-xs font-bold transition-all"
+                  style={{
+                    borderColor: active ? "var(--color-coral)" : "var(--color-border)",
+                    background: active ? "var(--color-coral)" : "var(--color-card)",
+                    color: active ? "var(--color-coral-foreground)" : "var(--color-foreground)",
+                  }}
+                >
+                  {c.emoji} {c.name}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
-      <section className="px-5 pt-4">
-        <Link
-          to="/city/$slug"
-          params={{ slug: selectedCity.slug }}
-          className={`flex items-center gap-3 rounded-3xl border border-border bg-gradient-to-br ${selectedCity.gradient} p-4 text-white shadow-sm transition-transform active:scale-[0.98]`}
-        >
-          <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/20 text-3xl">
-            {selectedCity.emoji}
-          </div>
-          <div className="min-w-0 flex-1">
-            <h3 className="truncate text-base font-black">{selectedCity.name}</h3>
-            <p className="truncate text-xs opacity-90">{selectedCity.vibe}</p>
-            <p className="mt-0.5 text-[11px] font-bold opacity-95">
-              {tipCount} bon{tipCount > 1 ? "s" : ""} plan{tipCount > 1 ? "s" : ""} · {selectedCity.budgetPerDay.mid}/j
-            </p>
-          </div>
-          <ChevronRight className="h-5 w-5" />
-        </Link>
-      </section>
+      {selectedCity && (
+        <section className="px-5 pt-4">
+          <Link
+            to="/city/$slug"
+            params={{ slug: selectedCity.slug }}
+            className={`flex items-center gap-3 rounded-3xl border border-border bg-gradient-to-br ${selectedCity.gradient} p-4 text-white shadow-sm transition-transform active:scale-[0.98]`}
+          >
+            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/20 text-3xl">{selectedCity.emoji}</div>
+            <div className="min-w-0 flex-1">
+              <h3 className="truncate text-base font-black">{selectedCity.name}</h3>
+              <p className="truncate text-xs opacity-90">{selectedCity.vibe}</p>
+              <p className="mt-0.5 text-[11px] font-bold opacity-95">
+                {tipCount} bon{tipCount > 1 ? "s" : ""} plan{tipCount > 1 ? "s" : ""} · {selectedCity.budgetPerDay.mid}/j
+              </p>
+            </div>
+            <ChevronRight className="h-5 w-5" />
+          </Link>
+        </section>
+      )}
     </AppShell>
   );
 }
