@@ -5,6 +5,8 @@ export type City = {
   tagline: string;
   vibe: string;
   gradient: string;
+  lat: number;
+  lng: number;
   budgetPerDay: { backpacker: string; mid: string; comfort: string };
   neighborhoods: { name: string; desc: string; emoji: string }[];
   practical: { transport: string; payment: string; internet: string; apps: string[] };
