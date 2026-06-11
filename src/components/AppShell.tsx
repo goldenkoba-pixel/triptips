@@ -24,7 +24,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         </Link>
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
-          <UserMenu />
         </div>
       </div>
       <main className="flex-1 pb-24">{children}</main>
