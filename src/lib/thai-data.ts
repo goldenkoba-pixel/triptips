@@ -399,6 +399,60 @@ export const CITIES: City[] = [
       apps: ["inDrive", "Careem", "Glovo"],
     },
   },
+  {
+    slug: "fes", country: "morocco",
+    name: "Fès", emoji: "🕌", tagline: "Capitale spirituelle",
+    vibe: "Plus grande médina piétonne au monde, tanneries",
+    gradient: "from-gold to-coral",
+    lat: 34.0181, lng: -5.0078,
+    budgetPerDay: { backpacker: "280 MAD", mid: "750 MAD", comfort: "1800 MAD+" },
+    neighborhoods: [
+      { name: "Fès el-Bali", desc: "Médina UNESCO, dédale 9000 ruelles", emoji: "🌀" },
+      { name: "Ville nouvelle", desc: "Cafés, restos modernes", emoji: "☕" },
+    ],
+    practical: {
+      transport: "Petit taxi rouge avec compteur. Médina = à pied.",
+      payment: "Cash. Cartes en riads haut de gamme.",
+      internet: "4G correcte. eSIM Inwi recommandée.",
+      apps: ["Careem", "inDrive", "Maps.me"],
+    },
+  },
+  {
+    slug: "chefchaouen", country: "morocco",
+    name: "Chefchaouen", emoji: "💙", tagline: "Perle bleue du Rif",
+    vibe: "Ruelles bleues, montagne, ambiance hippie",
+    gradient: "from-lagoon to-teal",
+    lat: 35.1715, lng: -5.2696,
+    budgetPerDay: { backpacker: "250 MAD", mid: "650 MAD", comfort: "1500 MAD+" },
+    neighborhoods: [
+      { name: "Médina bleue", desc: "Place Outa el Hammam, photos", emoji: "📸" },
+      { name: "Ras El Maa", desc: "Cascade et lavoir traditionnel", emoji: "💧" },
+    ],
+    practical: {
+      transport: "Tout à pied. Grand taxi pour rejoindre Tanger.",
+      payment: "Cash uniquement dans la médina.",
+      internet: "4G ok mais réseau parfois faible.",
+      apps: ["Maps.me", "Booking"],
+    },
+  },
+  {
+    slug: "essaouira", country: "morocco",
+    name: "Essaouira", emoji: "🌬️", tagline: "Cité des alizés",
+    vibe: "Port de pêche, remparts, surf, gnaoua",
+    gradient: "from-lagoon to-coral",
+    lat: 31.5085, lng: -9.7595,
+    budgetPerDay: { backpacker: "280 MAD", mid: "700 MAD", comfort: "1700 MAD+" },
+    neighborhoods: [
+      { name: "Médina fortifiée", desc: "Souks, galeries d'art, riads", emoji: "🏰" },
+      { name: "Plage / Port", desc: "Kitesurf, poissons grillés", emoji: "🐟" },
+    ],
+    practical: {
+      transport: "Tout à pied. CTM/Supratours depuis Marrakech (3h).",
+      payment: "Cash + cartes en restos touristiques.",
+      internet: "4G correcte.",
+      apps: ["CTM", "Booking", "Maps.me"],
+    },
+  },
 
   // ============ TURQUIE (preview) ============
   {
