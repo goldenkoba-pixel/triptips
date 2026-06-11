@@ -1482,6 +1482,36 @@ export const SAFETY_TIPS: SafetyTip[] = [
   { id: "s-eg8", country: "egypt", title: "Croisière Nil : choisis 5* sérieux", desc: "Bateaux discount = hygiène limite. Préfère Movenpick, Sonesta, Oberoi.", emoji: "🛳️", level: "info" },
   { id: "s-eg9", country: "egypt", title: "Eau robinet : non, glaçons non", desc: "Bois Baraka, Nestlé Pure. Brossage dents en bouteille aussi au Caire.", emoji: "💧", level: "info" },
 
+
+  // Tunisie
+  { id: "s-tn1", country: "tunisia", title: "Faux guides à la médina de Tunis", desc: "Refuse les rabatteurs qui te 'montrent le chemin' = boutiques à commission. Garde Google Maps.", emoji: "🧭", level: "warn" },
+  { id: "s-tn2", country: "tunisia", title: "Taxis sans compteur", desc: "Exige le compteur (taximètre). Sinon refuse. Tarif majoré la nuit (+50% officiel).", emoji: "🚕", level: "warn" },
+  { id: "s-tn3", country: "tunisia", title: "Photos de zones sensibles", desc: "Ministères, ambassades, casernes : interdit. À éviter aussi près des frontières libyennes.", emoji: "📸", level: "danger" },
+  { id: "s-tn4", country: "tunisia", title: "Désert : agence agréée obligatoire", desc: "Pour le Sud (Douz, Tozeur, Ksar Ghilane), passe par une agence locale. Ne pars jamais seul en 4x4.", emoji: "🏜️", level: "warn" },
+  { id: "s-tn5", country: "tunisia", title: "Eau du robinet = bouteille", desc: "Évite, surtout en été. Marques locales : Safia, Aïn Garci.", emoji: "💧", level: "info" },
+
+  // Inde
+  { id: "s-in1", country: "india", title: "Arnaque du faux office du tourisme", desc: "Faux 'Government Tourist Office' à Delhi pour vendre des tours hors de prix. Va uniquement chez India Tourism (Janpath).", emoji: "🏢", level: "warn" },
+  { id: "s-in2", country: "india", title: "Tuk-tuk : compteur ou prix avant", desc: "Refuse 'compteur cassé'. Fixe le prix AVANT ou utilise Uber/Ola.", emoji: "🛺", level: "warn" },
+  { id: "s-in3", country: "india", title: "Delhi belly : prévention essentielle", desc: "Eau bouteille capsulée uniquement. Pas de glaçons sauf hôtel chic. Probiotiques avant départ.", emoji: "🤢", level: "warn" },
+  { id: "s-in4", country: "india", title: "Femmes seules : vigilance", desc: "Tenue couvrante. Évite trains de nuit en compartiment mixte. Wagon métro réservé femmes (Delhi).", emoji: "⚠️", level: "warn" },
+  { id: "s-in5", country: "india", title: "Trains : réserve via IRCTC, pas via rabatteurs", desc: "Faux agents à la gare 'le train est annulé' = tour overpriced. Va au comptoir Foreign Tourist.", emoji: "🚆", level: "warn" },
+  { id: "s-in6", country: "india", title: "Drogues à Goa = piège policier", desc: "Vendeurs souvent liés à la police locale. Amende énorme ou prison.", emoji: "🚬", level: "danger" },
+  { id: "s-in7", country: "india", title: "Vaches sacrées et temples", desc: "Ne touche jamais une vache. Chaussures retirées dans tout temple, cuir parfois interdit.", emoji: "🐄", level: "info" },
+
+  // Sénégal
+  { id: "s-sn1", country: "senegal", title: "Faux guides 'amis de la France'", desc: "À Dakar et Saint-Louis, refuse poliment ('non merci, ça va'). Insistance fréquente mais sans danger.", emoji: "🧭", level: "info" },
+  { id: "s-sn2", country: "senegal", title: "Cars rapides : exotique mais bondé", desc: "Pittoresque mais risqué (vitesse, pickpockets). Préfère Yango/taxi pour les longues distances.", emoji: "🚐", level: "warn" },
+  { id: "s-sn3", country: "senegal", title: "Paludisme : prophylaxie recommandée", desc: "Consulte avant départ. Anti-moustiques DEET 30%+ obligatoire le soir.", emoji: "🦟", level: "warn" },
+  { id: "s-sn4", country: "senegal", title: "Eau du robinet = bouteille", desc: "Bois Kirène ou Cristaline locale. Évite glaçons hors hôtels.", emoji: "💧", level: "info" },
+  { id: "s-sn5", country: "senegal", title: "Photos de personnes : demande avant", desc: "Surtout marabouts, femmes voilées. 'Photo, s'il te plaît ?' avec sourire.", emoji: "📸", level: "info" },
+
+  // Espagne
+  { id: "s-es1", country: "spain", title: "Pickpockets à Barcelone (Rambla, métro L3)", desc: "Spécialistes ultra rapides. Sac devant toi, téléphone JAMAIS sur la table en terrasse.", emoji: "🎒", level: "warn" },
+  { id: "s-es2", country: "spain", title: "Faux pétitions / faux sourds", desc: "Distraction pour piquer ton portefeuille. Ignore et continue.", emoji: "📋", level: "warn" },
+  { id: "s-es3", country: "spain", title: "Distributeur : carte avalée 'arnaque'", desc: "Si carte coincée, n'écoute personne qui 'aide'. Bloque immédiatement via ton app banque.", emoji: "💳", level: "warn" },
+  { id: "s-es4", country: "spain", title: "Restos touristiques 'menu del día' piégés", desc: "Près de la Sagrada Família/Sol : addition gonflée. Vérifie carte affichée + prix avant.", emoji: "🍽️", level: "info" },
+  { id: "s-es5", country: "spain", title: "Plages : objets jamais sans surveillance", desc: "Vols éclair pendant la baignade. Sacoche étanche dans l'eau ou laisse tout à l'hôtel.", emoji: "🏖️", level: "warn" },
 ];
 
 export type ChecklistItem = { id: string; country: string; label: string; cat: string };
