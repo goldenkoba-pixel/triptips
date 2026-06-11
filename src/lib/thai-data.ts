@@ -1817,7 +1817,7 @@ export const LAWS: Law[] = [
   { id: "law-in5", country: "india", emoji: "📸", title: "Photos militaires/aéroport/pont interdites", level: "critique", category: "Photo",
     description: "Bases militaires, aéroports, ponts stratégiques, frontières (Pakistan, Chine). Drones quasi systématiquement interdits sans permis.",
     penalty: "Confiscation matériel, arrestation possible" },
-  { id: "law-eg-in6", country: "india", emoji: "🍺", title: "Alcool : règles selon l'État", level: "important", category: "Alcool",
+  { id: "law-in6", country: "india", emoji: "🍺", title: "Alcool : règles selon l'État", level: "important", category: "Alcool",
     description: "Gujarat, Bihar, Nagaland, Mizoram, Lakshadweep = totalement sec (dry states). Permis touristique requis au Gujarat.",
     tip: "Vérifie l'âge légal local (18-25 selon État)." },
 
