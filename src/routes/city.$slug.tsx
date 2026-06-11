@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { TipCard } from "@/components/TipCard";
 import { Chip, Scroller } from "./explore";
-import { CATEGORIES, CITIES, TIPS, type Category } from "@/lib/thai-data";
+import { CATEGORIES, CITIES, TIPS, type Category, type City } from "@/lib/thai-data";
 
 export const Route = createFileRoute("/city/$slug")({
   head: ({ params }) => {
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/city/$slug")({
 });
 
 function CityPage() {
-  const { city } = Route.useLoaderData();
+  const { city } = Route.useLoaderData() as { city: City };
   const [cat, setCat] = useState<Category | "all">("all");
   const tips = TIPS.filter((t) => t.city === city.slug && (cat === "all" || t.category === cat));
 
