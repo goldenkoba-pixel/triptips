@@ -327,7 +327,7 @@ export const SAFETY_TIPS: SafetyTip[] = [
 export type ChecklistItem = { id: string; label: string; cat: string };
 export const CHECKLIST: ChecklistItem[] = [
   { id: "ck1", label: "Acheter une eSIM (Airalo)", cat: "Connectivité" },
-  { id: "ck2", label: "Installer Grab + Bolt", cat: "Transport" },
+  { id: "ck2", label: "Installer Grab + LINE MAN + Bolt", cat: "Transport" },
   { id: "ck3", label: "Installer Agoda + 12Go", cat: "Réservations" },
   { id: "ck4", label: "Télécharger Google Translate (pack thaï offline)", cat: "Traduction" },
   { id: "ck5", label: "Carte sans frais (Wise / Revolut)", cat: "Argent" },
