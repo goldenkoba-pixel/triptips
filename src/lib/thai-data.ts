@@ -335,4 +335,5 @@ export const CHECKLIST: ChecklistItem[] = [
   { id: "ck8", label: "Assurance voyage (scooter inclus)", cat: "Sécurité" },
   { id: "ck9", label: "Adaptateur prise (type A/B/C)", cat: "Équipement" },
   { id: "ck10", label: "Tenue couvrante pour les temples", cat: "Équipement" },
+  { id: "ck11", label: "Remplir le TDAC (Thailand Digital Arrival Card)", cat: "Papiers" },
 ];
