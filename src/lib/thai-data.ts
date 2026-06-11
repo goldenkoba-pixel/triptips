@@ -492,6 +492,63 @@ export const CITIES: City[] = [
       apps: ["Booking", "Maps.me"],
     },
   },
+  {
+    slug: "antalya", country: "turkey",
+    name: "Antalya", emoji: "🏖️", tagline: "Riviera turque",
+    vibe: "Plages, vieille ville Kaleiçi, ruines lyciennes",
+    gradient: "from-lagoon to-teal",
+    lat: 36.8969, lng: 30.7133,
+    budgetPerDay: { backpacker: "650 TL", mid: "1700 TL", comfort: "4000 TL+" },
+    neighborhoods: [
+      { name: "Kaleiçi", desc: "Vieille ville ottomane, port", emoji: "⛵" },
+      { name: "Konyaaltı", desc: "Grande plage, palmiers", emoji: "🌴" },
+      { name: "Lara", desc: "Hôtels resorts, plage de sable", emoji: "🏨" },
+    ],
+    practical: {
+      transport: "Tramway centre + bus. BiTaksi pour la nuit.",
+      payment: "Cartes partout. Cash en bazars.",
+      internet: "4G excellente.",
+      apps: ["BiTaksi", "Bolt", "Yemeksepeti"],
+    },
+  },
+  {
+    slug: "izmir", country: "turkey",
+    name: "Izmir", emoji: "🌊", tagline: "Perle égéenne",
+    vibe: "Côte égéenne, Éphèse, ambiance détendue",
+    gradient: "from-lagoon to-coral",
+    lat: 38.4237, lng: 27.1428,
+    budgetPerDay: { backpacker: "600 TL", mid: "1600 TL", comfort: "3800 TL+" },
+    neighborhoods: [
+      { name: "Alsancak", desc: "Bars, restos, front de mer", emoji: "🍷" },
+      { name: "Konak", desc: "Tour horloge, bazar Kemeraltı", emoji: "🕰️" },
+    ],
+    practical: {
+      transport: "Métro + ferry baie. Bolt facile.",
+      payment: "Cartes partout.",
+      internet: "4G top.",
+      apps: ["Bolt", "BiTaksi", "Yemeksepeti"],
+    },
+  },
+  {
+    slug: "bodrum", country: "turkey",
+    name: "Bodrum", emoji: "⛵", tagline: "Saint-Tropez turc",
+    vibe: "Marinas, beach clubs, villages blancs",
+    gradient: "from-sunset to-coral",
+    lat: 37.0344, lng: 27.4305,
+    budgetPerDay: { backpacker: "700 TL", mid: "2000 TL", comfort: "5500 TL+" },
+    neighborhoods: [
+      { name: "Bodrum centre", desc: "Château, port, vie nocturne", emoji: "🏰" },
+      { name: "Yalıkavak", desc: "Marina chic, beach clubs", emoji: "🛥️" },
+    ],
+    practical: {
+      transport: "Dolmuş entre villages. Voiture conseillée.",
+      payment: "Cartes partout.",
+      internet: "4G correcte.",
+      apps: ["Bolt", "Booking"],
+    },
+  },
+
+
 
   // ============ INDONÉSIE (preview) ============
   {
