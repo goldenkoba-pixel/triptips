@@ -2,33 +2,36 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { TipCard } from "@/components/TipCard";
-import { CATEGORIES, CITIES, PROFILES, TIPS, type Category } from "@/lib/thai-data";
-import { useProfile, useSelectedCity } from "@/lib/storage";
+import { CATEGORIES, CITIES, COUNTRIES, PROFILES, TIPS, type Category } from "@/lib/thai-data";
+import { useProfile, useSelectedCity, useSelectedCountry } from "@/lib/storage";
 
 export const Route = createFileRoute("/explore")({
   head: () => ({
     meta: [
-      { title: "Explorer — ThaiTips" },
-      { name: "description", content: "Explore tous les bons plans Thaïlande par catégorie et par ville." },
+      { title: "Explorer — TripTips" },
+      { name: "description", content: "Explore les bons plans par pays, ville et catégorie." },
     ],
   }),
   component: Explore,
 });
 
 function Explore() {
+  const [country, setCountry] = useSelectedCountry();
   const [savedCity] = useSelectedCity();
   const [profile] = useProfile();
   const [city, setCity] = useState<string | "all">(savedCity ?? "all");
   const [cat, setCat] = useState<Category | "all">("all");
 
+  const currentCountry = COUNTRIES.find((c) => c.slug === country) ?? COUNTRIES[0];
+  const countryCities = CITIES.filter((c) => c.country === country);
   const profileObj = PROFILES.find((p) => p.id === profile);
 
   const filtered = TIPS.filter((t) => {
+    if (t.country !== country) return false;
     if (city !== "all" && t.city !== city) return false;
     if (cat !== "all" && t.category !== cat) return false;
     return true;
   }).sort((a, b) => {
-    // priorité au profil
     if (profileObj) {
       const aMatch = profileObj.cats.includes(a.category) ? 1 : 0;
       const bMatch = profileObj.cats.includes(b.category) ? 1 : 0;
@@ -42,16 +45,28 @@ function Explore() {
       <header className="px-5 pb-4 pt-10">
         <h1 className="text-2xl font-black">Explorer</h1>
         <p className="text-sm text-muted-foreground">
-          {profileObj
-            ? `Triés pour profil ${profileObj.emoji} ${profileObj.label.toLowerCase()}.`
-            : "Filtre par ville et envie du moment."}
+          {currentCountry.flag} {currentCountry.name}
+          {profileObj && ` · profil ${profileObj.emoji} ${profileObj.label.toLowerCase()}`}
         </p>
       </header>
 
       <div className="space-y-3 px-5">
         <Scroller>
-          <Chip label="🇹🇭 Toutes" active={city === "all"} onClick={() => setCity("all")} />
-          {CITIES.map((c) => (
+          {COUNTRIES.map((c) => (
+            <Chip
+              key={c.slug}
+              label={`${c.flag} ${c.name}`}
+              active={country === c.slug}
+              onClick={() => {
+                setCountry(c.slug);
+                setCity("all");
+              }}
+            />
+          ))}
+        </Scroller>
+        <Scroller>
+          <Chip label="✨ Toutes villes" active={city === "all"} onClick={() => setCity("all")} />
+          {countryCities.map((c) => (
             <Chip key={c.slug} label={`${c.emoji} ${c.name}`} active={city === c.slug} onClick={() => setCity(c.slug)} />
           ))}
         </Scroller>
@@ -72,7 +87,7 @@ function Explore() {
         ))}
         {filtered.length === 0 && (
           <div className="rounded-3xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-            Pas encore de plan pour ces filtres 🌴
+            Pas encore de plan pour ces filtres. Élargis ta recherche ou change de pays 🌍
           </div>
         )}
       </section>
