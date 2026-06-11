@@ -11,7 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { initI18n } from "@/i18n/config";
+import { initI18n, detectClientLanguage } from "@/i18n/config";
 
 // Initialize i18n on module load (runs both on server and client)
 initI18n();
@@ -82,9 +82,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#ff7a5c" },
-      { title: "ThaiTips — Bons plans Thaïlande" },
+      { title: "TripTip — Bons plans Thaïlande" },
       { name: "description", content: "L'appli ludique pour trouver les meilleurs bons plans en Thaïlande." },
-      { property: "og:title", content: "ThaiTips" },
+      { property: "og:title", content: "TripTip" },
       { property: "og:description", content: "Bons plans, anti-arnaques et défis voyageurs en Thaïlande." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

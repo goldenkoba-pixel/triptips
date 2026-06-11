@@ -12,7 +12,7 @@ export const Route = createFileRoute("/city/$slug")({
     const city = CITIES.find((c) => c.slug === params.slug);
     return {
       meta: [
-        { title: city ? `${city.name} — ThaiTips` : "Ville — ThaiTips" },
+        { title: city ? `${city.name} — TripTip` : "Ville — TripTip" },
         { name: "description", content: city?.vibe ?? "Bons plans Thaïlande." },
       ],
     };
