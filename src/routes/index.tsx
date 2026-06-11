@@ -1,61 +1,102 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Sparkles, ChevronRight, ArrowRight } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
-import { CITIES, PROFILES, type Profile } from "@/lib/thai-data";
-import { useProfile, useSelectedCity } from "@/lib/storage";
+import { CITIES, COUNTRIES, PROFILES, type Profile } from "@/lib/thai-data";
+import { useProfile, useSelectedCity, useSelectedCountry } from "@/lib/storage";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ThaiTips — Bons plans Thaïlande" },
-      { name: "description", content: "Trouve les meilleurs bons plans en Thaïlande : food, transport, massage, activités. Simple, fun, local." },
-      { property: "og:title", content: "ThaiTips — Bons plans Thaïlande" },
-      { property: "og:description", content: "L'appli ludique pour voyager malin en Thaïlande." },
+      { title: "TripTips — Bons plans voyage" },
+      { name: "description", content: "L'app voyage fun et utile : Thaïlande, Algérie, Maroc, Turquie… Bons plans, anti-arnaques et conseils locaux." },
+      { property: "og:title", content: "TripTips — Bons plans voyage" },
+      { property: "og:description", content: "Voyage malin partout dans le monde. Bons plans, anti-arnaques, apps utiles." },
     ],
   }),
   component: Home,
 });
 
 function Home() {
+  const [country, setCountry] = useSelectedCountry();
   const [city, setCity] = useSelectedCity();
   const [profile, setProfile] = useProfile();
   const navigate = useNavigate();
 
+  const currentCountry = COUNTRIES.find((c) => c.slug === country) ?? COUNTRIES[0];
+  const countryCities = CITIES.filter((c) => c.country === country);
+
   const goExplore = () => {
-    if (city) navigate({ to: "/city/$slug", params: { slug: city } });
-    else navigate({ to: "/explore" });
+    if (city && countryCities.find((c) => c.slug === city)) {
+      navigate({ to: "/city/$slug", params: { slug: city } });
+    } else {
+      navigate({ to: "/explore" });
+    }
+  };
+
+  const handleCountry = (slug: string) => {
+    setCountry(slug);
+    setCity(null);
   };
 
   return (
     <AppShell>
       <header
-        className="relative overflow-hidden rounded-b-[2.5rem] px-5 pb-8 pt-12 text-white"
-        style={{
-          background:
-            "linear-gradient(135deg, var(--color-coral) 0%, var(--color-sunset) 50%, var(--color-gold) 100%)",
-        }}
+        className={`relative overflow-hidden rounded-b-[2.5rem] px-5 pb-8 pt-12 text-white bg-gradient-to-br ${currentCountry.gradient}`}
       >
         <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" aria-hidden />
         <div className="absolute -bottom-12 -left-6 h-32 w-32 rounded-full bg-white/10 blur-2xl" aria-hidden />
         <div className="relative">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-[11px] font-semibold backdrop-blur">
-            <Sparkles className="h-3.5 w-3.5" /> Sawasdee krap !
+            <Sparkles className="h-3.5 w-3.5" /> Hello voyageur !
           </span>
           <h1 className="mt-3 text-3xl font-black leading-tight">
-            ThaiTips
+            TripTips
             <span className="block text-base font-medium opacity-90">
-              Tes bons plans en Thaïlande 🇹🇭
+              {currentCountry.flag} {currentCountry.tagline}
             </span>
           </h1>
           <p className="mt-2 max-w-xs text-sm opacity-90">
-            Choisis ta ville, ton style, et découvre les meilleurs spots testés par les locaux.
+            Choisis ton pays, ta ville, ton style — et découvre les vrais bons plans.
           </p>
         </div>
       </header>
 
       <section className="px-5 pt-6">
+        <h2 className="mb-3 text-lg font-bold">1. Ton pays</h2>
+        <div className="-mx-5 flex gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {COUNTRIES.map((c) => {
+            const active = country === c.slug;
+            return (
+              <button
+                key={c.slug}
+                onClick={() => handleCountry(c.slug)}
+                className="relative shrink-0 rounded-2xl border-2 px-3.5 py-2.5 text-left transition-all"
+                style={{
+                  borderColor: active ? "var(--color-coral)" : "var(--color-border)",
+                  background: active ? "color-mix(in oklab, var(--color-coral) 10%, var(--color-card))" : "var(--color-card)",
+                }}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl">{c.flag}</span>
+                  <div>
+                    <p className="text-sm font-bold leading-tight">{c.name}</p>
+                    <p className="text-[10px] text-muted-foreground">{c.currency.split(" ")[0]}</p>
+                  </div>
+                </div>
+                {c.preview && (
+                  <span className="absolute -right-1 -top-1 rounded-full bg-gold px-1.5 py-0.5 text-[8px] font-bold text-gold-foreground" style={{ background: "var(--color-gold)", color: "var(--color-gold-foreground)" }}>
+                    beta
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="px-5 pt-6">
         <div className="mb-3 flex items-end justify-between">
-          <h2 className="text-lg font-bold">1. Ta ville</h2>
+          <h2 className="text-lg font-bold">2. Ta ville</h2>
           {city && (
             <button onClick={() => setCity(null)} className="text-xs font-semibold text-muted-foreground">
               Réinitialiser
@@ -63,7 +104,10 @@ function Home() {
           )}
         </div>
         <div className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {CITIES.map((c) => {
+          {countryCities.length === 0 && (
+            <p className="text-xs text-muted-foreground">Aucune ville pour ce pays pour le moment.</p>
+          )}
+          {countryCities.map((c) => {
             const active = city === c.slug;
             return (
               <button
@@ -90,7 +134,7 @@ function Home() {
       </section>
 
       <section className="px-5 pt-6">
-        <h2 className="mb-3 text-lg font-bold">2. Ton profil</h2>
+        <h2 className="mb-3 text-lg font-bold">3. Ton profil</h2>
         <div className="grid grid-cols-2 gap-2.5">
           {PROFILES.map((p) => {
             const active = profile === p.id;
@@ -124,7 +168,7 @@ function Home() {
         >
           Voir mes bons plans <ArrowRight className="h-5 w-5" />
         </button>
-        {!city && (
+        {!city && countryCities.length > 0 && (
           <p className="mt-2 text-center text-[11px] text-muted-foreground">
             Astuce : choisis une ville pour des plans plus ciblés.
           </p>
@@ -134,9 +178,11 @@ function Home() {
       <section className="px-5 pt-7">
         <h2 className="mb-3 text-lg font-bold">Raccourcis</h2>
         <div className="grid grid-cols-2 gap-3">
-          <ShortcutCard to="/map" emoji="🗺️" title="Carte interactive" desc="Toutes les villes" tint="lagoon" />
-          <ShortcutCard to="/tdac" emoji="🛂" title="TDAC" desc="Obligatoire à l'arrivée" tint="coral" />
-          <ShortcutCard to="/apps" emoji="📲" title="Apps utiles" desc="Grab, 12Go, TAGTHAi…" tint="palm" />
+          <ShortcutCard to="/map" emoji="🗺️" title="Carte" desc={`${currentCountry.name} interactive`} tint="lagoon" />
+          {country === "thailand" && (
+            <ShortcutCard to="/tdac" emoji="🛂" title="TDAC" desc="Obligatoire à l'arrivée" tint="coral" />
+          )}
+          <ShortcutCard to="/apps" emoji="📲" title="Apps utiles" desc={`Pour ${currentCountry.name}`} tint="palm" />
           <ShortcutCard to="/challenges" emoji="🏆" title="Défis & badges" desc="Gagne des trophées" tint="gold" />
         </div>
       </section>
