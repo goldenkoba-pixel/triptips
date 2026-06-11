@@ -82,9 +82,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#ff7a5c" },
-      { title: "TripTip — Bons plans Thaïlande" },
+      { title: "TripTips — Bons plans Thaïlande" },
       { name: "description", content: "L'appli ludique pour trouver les meilleurs bons plans en Thaïlande." },
-      { property: "og:title", content: "TripTip" },
+      { property: "og:title", content: "TripTips" },
       { property: "og:description", content: "Bons plans, anti-arnaques et défis voyageurs en Thaïlande." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -123,6 +123,10 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => {
+    detectClientLanguage();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

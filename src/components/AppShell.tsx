@@ -21,7 +21,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-background">
       <div className="sticky top-0 z-40 flex items-center justify-between gap-2 bg-background/80 px-4 pb-2 pt-3 backdrop-blur-lg">
         <Link to="/" className="text-base font-extrabold tracking-tight" style={{ color: "var(--color-coral)" }}>
-          TripTip 🌴
+          TripTips 🌴
         </Link>
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
