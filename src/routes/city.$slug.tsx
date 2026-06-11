@@ -3,6 +3,7 @@ import { ArrowLeft, Wallet, Wifi, CreditCard, Bus } from "lucide-react";
 import { useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { TipCard } from "@/components/TipCard";
+import { ScamReportsSection } from "@/components/ScamReportsSection";
 import { Chip, Scroller } from "./explore";
 import { CATEGORIES, CITIES, TIPS, type Category, type City } from "@/lib/thai-data";
 
@@ -143,13 +144,17 @@ function CityPage() {
 
       <section className="space-y-4 px-5 pt-4">
         {tips.map((t) => (
-          <TipCard key={t.id} tip={t} />
+          <TipCard key={t.id} tip={t} countrySlug={city.country} citySlug={city.slug} />
         ))}
         {tips.length === 0 && (
           <div className="rounded-3xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
             Pas encore de plans dans cette catégorie 🌴
           </div>
         )}
+      </section>
+
+      <section className="px-5 pt-8">
+        <ScamReportsSection countrySlug={city.country} citySlug={city.slug} />
       </section>
     </AppShell>
   );
