@@ -154,9 +154,6 @@ function CityPage() {
         )}
       </section>
 
-      <section className="px-5 pt-8">
-        <ScamReportsSection countrySlug={city.country} citySlug={city.slug} />
-      </section>
     </AppShell>
   );
 }
