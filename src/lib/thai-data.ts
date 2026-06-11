@@ -230,6 +230,15 @@ export const TIPS: Tip[] = [
   { id: "ks3", city: "koh-samui", category: "food", title: "Fisherman's Village Night Market", area: "Bophut", price: "120฿", emoji: "🐟", rating: 4.6, tags: ["local"], localTip: "Vendredi soir. Fruits de mer grillés au poids." },
   { id: "ks4", city: "koh-samui", category: "massage", title: "Tamarind Springs Forest Spa", area: "Lamai", price: "1500฿", emoji: "🌿", rating: 4.8, tags: ["safe"], localTip: "Hammam à la vapeur dans la jungle. Réserve 2 jours avant." },
   { id: "ks5", city: "koh-samui", category: "securite", title: "Full Moon Party - règles", area: "Koh Phangan", price: "100฿ entrée", emoji: "🌕", rating: 4.0, tags: ["safe"], localTip: "Pas de pieds nus (verre cassé), garde un œil sur ton verre." },
+
+  // Pattaya
+  { id: "pt1", city: "pattaya", category: "activites", title: "Sanctuary of Truth", area: "Naklua", price: "500฿", emoji: "🛕", rating: 4.7, tags: ["incontournable"], localTip: "Temple en bois sculpté, hallucinant. Viens en fin d'après-midi (lumière)." },
+  { id: "pt2", city: "pattaya", category: "activites", title: "Koh Larn (Coral Island)", area: "Bali Hai Pier", price: "30฿ ferry", emoji: "🏝️", rating: 4.5, tags: ["budget", "incontournable"], localTip: "Ferry public 30฿ aller-retour, évite les speedboats 'gratuits' (= scams)." },
+  { id: "pt3", city: "pattaya", category: "food", title: "Lan Pho Naklua Market", area: "Naklua", price: "80฿", emoji: "🐟", rating: 4.6, tags: ["local", "budget"], localTip: "Marché aux poissons local le matin. Fruits de mer ultra frais." },
+  { id: "pt4", city: "pattaya", category: "cafes", title: "Café des Amis", area: "Pratumnak", price: "180฿", emoji: "☕", rating: 4.7, tags: ["local"], localTip: "Café français caché dans la colline. Pâtisseries authentiques." },
+  { id: "pt5", city: "pattaya", category: "transport", title: "Songthaew bleu (baht bus)", area: "Beach Rd / 2nd Rd", price: "10฿", emoji: "🛻", rating: 4.4, tags: ["budget", "local"], localTip: "Boucle Beach Rd ↔ 2nd Rd à 10฿. Ne demande PAS le prix, paie en descendant." },
+  { id: "pt6", city: "pattaya", category: "securite", title: "Bars 'lady drink' & addition", area: "Walking Street", price: "—", emoji: "⚠️", rating: 1.5, tags: ["trap"], localTip: "Vérifie chaque consommation sur l'addition. Demande le menu prix avant." },
+  { id: "pt7", city: "pattaya", category: "massage", title: "Let's Relax Spa", area: "Central Festival", price: "1200฿", emoji: "💆", rating: 4.8, tags: ["safe", "incontournable"], localTip: "Chaîne fiable, ambiance premium pour un prix moyen. Réserve la veille." },
 ];
 
 export type UsefulApp = {
