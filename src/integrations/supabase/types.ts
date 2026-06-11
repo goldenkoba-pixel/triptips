@@ -14,16 +14,197 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      reviews: {
+        Row: {
+          city_slug: string | null
+          comment: string | null
+          country_slug: string
+          created_at: string
+          id: string
+          rating: number
+          tip_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          city_slug?: string | null
+          comment?: string | null
+          country_slug: string
+          created_at?: string
+          id?: string
+          rating: number
+          tip_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          city_slug?: string | null
+          comment?: string | null
+          country_slug?: string
+          created_at?: string
+          id?: string
+          rating?: number
+          tip_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      scam_reports: {
+        Row: {
+          city_slug: string | null
+          country_slug: string
+          created_at: string
+          description: string
+          id: string
+          severity: string
+          status: string
+          title: string
+          updated_at: string
+          upvotes_count: number
+          user_id: string
+        }
+        Insert: {
+          city_slug?: string | null
+          country_slug: string
+          created_at?: string
+          description: string
+          id?: string
+          severity?: string
+          status?: string
+          title: string
+          updated_at?: string
+          upvotes_count?: number
+          user_id: string
+        }
+        Update: {
+          city_slug?: string | null
+          country_slug?: string
+          created_at?: string
+          description?: string
+          id?: string
+          severity?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          upvotes_count?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      scam_upvotes: {
+        Row: {
+          created_at: string
+          id: string
+          scam_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          scam_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          scam_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scam_upvotes_scam_id_fkey"
+            columns: ["scam_id"]
+            isOneToOne: false
+            referencedRelation: "scam_reports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      translations_cache: {
+        Row: {
+          created_at: string
+          id: string
+          source_hash: string
+          target_lang: string
+          translated_text: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          source_hash: string
+          target_lang: string
+          translated_text: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          source_hash?: string
+          target_lang?: string
+          translated_text?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +331,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
