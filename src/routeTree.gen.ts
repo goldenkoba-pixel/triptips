@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TripRouteImport } from './routes/trip'
+import { Route as TdacRouteImport } from './routes/tdac'
 import { Route as SafetyRouteImport } from './routes/safety'
+import { Route as MapRouteImport } from './routes/map'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as ChallengesRouteImport } from './routes/challenges'
 import { Route as AppsRouteImport } from './routes/apps'
@@ -22,9 +24,19 @@ const TripRoute = TripRouteImport.update({
   path: '/trip',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TdacRoute = TdacRouteImport.update({
+  id: '/tdac',
+  path: '/tdac',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SafetyRoute = SafetyRouteImport.update({
   id: '/safety',
   path: '/safety',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExploreRoute = ExploreRouteImport.update({
@@ -58,7 +70,9 @@ export interface FileRoutesByFullPath {
   '/apps': typeof AppsRoute
   '/challenges': typeof ChallengesRoute
   '/explore': typeof ExploreRoute
+  '/map': typeof MapRoute
   '/safety': typeof SafetyRoute
+  '/tdac': typeof TdacRoute
   '/trip': typeof TripRoute
   '/city/$slug': typeof CitySlugRoute
 }
@@ -67,7 +81,9 @@ export interface FileRoutesByTo {
   '/apps': typeof AppsRoute
   '/challenges': typeof ChallengesRoute
   '/explore': typeof ExploreRoute
+  '/map': typeof MapRoute
   '/safety': typeof SafetyRoute
+  '/tdac': typeof TdacRoute
   '/trip': typeof TripRoute
   '/city/$slug': typeof CitySlugRoute
 }
@@ -77,7 +93,9 @@ export interface FileRoutesById {
   '/apps': typeof AppsRoute
   '/challenges': typeof ChallengesRoute
   '/explore': typeof ExploreRoute
+  '/map': typeof MapRoute
   '/safety': typeof SafetyRoute
+  '/tdac': typeof TdacRoute
   '/trip': typeof TripRoute
   '/city/$slug': typeof CitySlugRoute
 }
@@ -88,7 +106,9 @@ export interface FileRouteTypes {
     | '/apps'
     | '/challenges'
     | '/explore'
+    | '/map'
     | '/safety'
+    | '/tdac'
     | '/trip'
     | '/city/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -97,7 +117,9 @@ export interface FileRouteTypes {
     | '/apps'
     | '/challenges'
     | '/explore'
+    | '/map'
     | '/safety'
+    | '/tdac'
     | '/trip'
     | '/city/$slug'
   id:
@@ -106,7 +128,9 @@ export interface FileRouteTypes {
     | '/apps'
     | '/challenges'
     | '/explore'
+    | '/map'
     | '/safety'
+    | '/tdac'
     | '/trip'
     | '/city/$slug'
   fileRoutesById: FileRoutesById
@@ -116,7 +140,9 @@ export interface RootRouteChildren {
   AppsRoute: typeof AppsRoute
   ChallengesRoute: typeof ChallengesRoute
   ExploreRoute: typeof ExploreRoute
+  MapRoute: typeof MapRoute
   SafetyRoute: typeof SafetyRoute
+  TdacRoute: typeof TdacRoute
   TripRoute: typeof TripRoute
   CitySlugRoute: typeof CitySlugRoute
 }
@@ -130,11 +156,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TripRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tdac': {
+      id: '/tdac'
+      path: '/tdac'
+      fullPath: '/tdac'
+      preLoaderRoute: typeof TdacRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/safety': {
       id: '/safety'
       path: '/safety'
       fullPath: '/safety'
       preLoaderRoute: typeof SafetyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explore': {
@@ -180,7 +220,9 @@ const rootRouteChildren: RootRouteChildren = {
   AppsRoute: AppsRoute,
   ChallengesRoute: ChallengesRoute,
   ExploreRoute: ExploreRoute,
+  MapRoute: MapRoute,
   SafetyRoute: SafetyRoute,
+  TdacRoute: TdacRoute,
   TripRoute: TripRoute,
   CitySlugRoute: CitySlugRoute,
 }

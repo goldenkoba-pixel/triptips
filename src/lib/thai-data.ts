@@ -5,6 +5,8 @@ export type City = {
   tagline: string;
   vibe: string;
   gradient: string;
+  lat: number;
+  lng: number;
   budgetPerDay: { backpacker: string; mid: string; comfort: string };
   neighborhoods: { name: string; desc: string; emoji: string }[];
   practical: { transport: string; payment: string; internet: string; apps: string[] };
@@ -18,6 +20,7 @@ export const CITIES: City[] = [
     tagline: "Capitale frénétique",
     vibe: "Street food, marchés de nuit, temples dorés",
     gradient: "from-coral to-sunset",
+    lat: 13.7563, lng: 100.5018,
     budgetPerDay: { backpacker: "700฿", mid: "1800฿", comfort: "4000฿+" },
     neighborhoods: [
       { name: "Banglamphu / Khao San", desc: "Backpacker, bars, street food", emoji: "🎒" },
@@ -39,6 +42,7 @@ export const CITIES: City[] = [
     tagline: "Cœur du Nord",
     vibe: "Montagnes, temples, cafés cool",
     gradient: "from-palm to-teal",
+    lat: 18.7883, lng: 98.9853,
     budgetPerDay: { backpacker: "550฿", mid: "1400฿", comfort: "3000฿+" },
     neighborhoods: [
       { name: "Old City", desc: "Temples, guesthouses, marché du dimanche", emoji: "🏯" },
@@ -59,6 +63,7 @@ export const CITIES: City[] = [
     tagline: "Île reine",
     vibe: "Plages, beach clubs, snorkeling",
     gradient: "from-teal to-accent",
+    lat: 7.8804, lng: 98.3923,
     budgetPerDay: { backpacker: "900฿", mid: "2500฿", comfort: "6000฿+" },
     neighborhoods: [
       { name: "Phuket Town", desc: "Vieille ville, street art, authentique", emoji: "🎨" },
@@ -80,6 +85,7 @@ export const CITIES: City[] = [
     tagline: "Karsts & lagons",
     vibe: "Bateaux longue-queue, falaises, Railay",
     gradient: "from-accent to-palm",
+    lat: 8.0863, lng: 98.9063,
     budgetPerDay: { backpacker: "700฿", mid: "1900฿", comfort: "4500฿+" },
     neighborhoods: [
       { name: "Ao Nang", desc: "Base touristique, restos, plage", emoji: "🏝️" },
@@ -100,6 +106,7 @@ export const CITIES: City[] = [
     tagline: "Île chill",
     vibe: "Plages dorées, cocos, full moon",
     gradient: "from-gold to-coral",
+    lat: 9.512, lng: 100.0136,
     budgetPerDay: { backpacker: "900฿", mid: "2200฿", comfort: "5500฿+" },
     neighborhoods: [
       { name: "Bophut / Fisherman's Village", desc: "Charmant, restos, marché vendredi", emoji: "🐟" },
@@ -112,6 +119,28 @@ export const CITIES: City[] = [
       payment: "Cartes courantes. Cash pour marchés.",
       internet: "AIS bon. Coworking à Bophut.",
       apps: ["Bolt", "12Go Asia", "Airalo"],
+    },
+  },
+  {
+    slug: "pattaya",
+    name: "Pattaya",
+    emoji: "🌅",
+    tagline: "Côte est festive",
+    vibe: "Plages, nightlife, parcs d'attractions",
+    gradient: "from-sunset to-lagoon",
+    lat: 12.9236, lng: 100.8825,
+    budgetPerDay: { backpacker: "800฿", mid: "2000฿", comfort: "5000฿+" },
+    neighborhoods: [
+      { name: "Jomtien", desc: "Plage longue, plus calme, familles", emoji: "🏖️" },
+      { name: "Pattaya Beach Road", desc: "Animation centrale, restos, vie nocturne", emoji: "🌃" },
+      { name: "Naklua", desc: "Authentique, marchés de poisson, locaux", emoji: "🐟" },
+      { name: "Pratumnak Hill", desc: "Calme, vues, Big Buddha", emoji: "🛕" },
+    ],
+    practical: {
+      transport: "Songthaew bleu 10฿ sur Beach Rd ↔ 2nd Rd (boucle). Bolt ok.",
+      payment: "Cash dans la rue, cartes en mall (Central Festival, Terminal 21).",
+      internet: "AIS / True Move très bons. 4G partout.",
+      apps: ["Bolt", "Grab", "Foodpanda", "Agoda"],
     },
   },
 ];
@@ -201,6 +230,15 @@ export const TIPS: Tip[] = [
   { id: "ks3", city: "koh-samui", category: "food", title: "Fisherman's Village Night Market", area: "Bophut", price: "120฿", emoji: "🐟", rating: 4.6, tags: ["local"], localTip: "Vendredi soir. Fruits de mer grillés au poids." },
   { id: "ks4", city: "koh-samui", category: "massage", title: "Tamarind Springs Forest Spa", area: "Lamai", price: "1500฿", emoji: "🌿", rating: 4.8, tags: ["safe"], localTip: "Hammam à la vapeur dans la jungle. Réserve 2 jours avant." },
   { id: "ks5", city: "koh-samui", category: "securite", title: "Full Moon Party - règles", area: "Koh Phangan", price: "100฿ entrée", emoji: "🌕", rating: 4.0, tags: ["safe"], localTip: "Pas de pieds nus (verre cassé), garde un œil sur ton verre." },
+
+  // Pattaya
+  { id: "pt1", city: "pattaya", category: "activites", title: "Sanctuary of Truth", area: "Naklua", price: "500฿", emoji: "🛕", rating: 4.7, tags: ["incontournable"], localTip: "Temple en bois sculpté, hallucinant. Viens en fin d'après-midi (lumière)." },
+  { id: "pt2", city: "pattaya", category: "activites", title: "Koh Larn (Coral Island)", area: "Bali Hai Pier", price: "30฿ ferry", emoji: "🏝️", rating: 4.5, tags: ["budget", "incontournable"], localTip: "Ferry public 30฿ aller-retour, évite les speedboats 'gratuits' (= scams)." },
+  { id: "pt3", city: "pattaya", category: "food", title: "Lan Pho Naklua Market", area: "Naklua", price: "80฿", emoji: "🐟", rating: 4.6, tags: ["local", "budget"], localTip: "Marché aux poissons local le matin. Fruits de mer ultra frais." },
+  { id: "pt4", city: "pattaya", category: "cafes", title: "Café des Amis", area: "Pratumnak", price: "180฿", emoji: "☕", rating: 4.7, tags: ["local"], localTip: "Café français caché dans la colline. Pâtisseries authentiques." },
+  { id: "pt5", city: "pattaya", category: "transport", title: "Songthaew bleu (baht bus)", area: "Beach Rd / 2nd Rd", price: "10฿", emoji: "🛻", rating: 4.4, tags: ["budget", "local"], localTip: "Boucle Beach Rd ↔ 2nd Rd à 10฿. Ne demande PAS le prix, paie en descendant." },
+  { id: "pt6", city: "pattaya", category: "securite", title: "Bars 'lady drink' & addition", area: "Walking Street", price: "—", emoji: "⚠️", rating: 1.5, tags: ["trap"], localTip: "Vérifie chaque consommation sur l'addition. Demande le menu prix avant." },
+  { id: "pt7", city: "pattaya", category: "massage", title: "Let's Relax Spa", area: "Central Festival", price: "1200฿", emoji: "💆", rating: 4.8, tags: ["safe", "incontournable"], localTip: "Chaîne fiable, ambiance premium pour un prix moyen. Réserve la veille." },
 ];
 
 export type UsefulApp = {
@@ -297,4 +335,5 @@ export const CHECKLIST: ChecklistItem[] = [
   { id: "ck8", label: "Assurance voyage (scooter inclus)", cat: "Sécurité" },
   { id: "ck9", label: "Adaptateur prise (type A/B/C)", cat: "Équipement" },
   { id: "ck10", label: "Tenue couvrante pour les temples", cat: "Équipement" },
+  { id: "ck11", label: "Remplir le TDAC (Thailand Digital Arrival Card)", cat: "Papiers" },
 ];

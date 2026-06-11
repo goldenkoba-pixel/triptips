@@ -134,10 +134,10 @@ function Home() {
       <section className="px-5 pt-7">
         <h2 className="mb-3 text-lg font-bold">Raccourcis</h2>
         <div className="grid grid-cols-2 gap-3">
-          <ShortcutCard to="/apps" emoji="📲" title="Apps utiles" desc="Grab, 12Go, TAGTHAi…" tint="lagoon" />
+          <ShortcutCard to="/map" emoji="🗺️" title="Carte interactive" desc="Toutes les villes" tint="lagoon" />
+          <ShortcutCard to="/tdac" emoji="🛂" title="TDAC" desc="Obligatoire à l'arrivée" tint="coral" />
+          <ShortcutCard to="/apps" emoji="📲" title="Apps utiles" desc="Grab, 12Go, TAGTHAi…" tint="palm" />
           <ShortcutCard to="/challenges" emoji="🏆" title="Défis & badges" desc="Gagne des trophées" tint="gold" />
-          <ShortcutCard to="/safety" emoji="🛡️" title="Anti-arnaques" desc="Évite les pièges" tint="coral" />
-          <ShortcutCard to="/trip" emoji="❤️" title="Mon voyage" desc="Favoris & checklist" tint="palm" />
         </div>
       </section>
     </AppShell>
