@@ -1,13 +1,13 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Compass, Home, Trophy, Shield, Heart } from "lucide-react";
+import { Compass, Home, Shield, Heart, Scale } from "lucide-react";
 import type { ReactNode } from "react";
 
 const TABS = [
   { to: "/", label: "Accueil", icon: Home },
   { to: "/explore", label: "Explore", icon: Compass },
-  { to: "/challenges", label: "Défis", icon: Trophy },
-  { to: "/safety", label: "Anti-arnaques", icon: Shield },
-  { to: "/trip", label: "Mon voyage", icon: Heart },
+  { to: "/laws", label: "Lois", icon: Scale },
+  { to: "/safety", label: "Arnaques", icon: Shield },
+  { to: "/trip", label: "Voyage", icon: Heart },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
