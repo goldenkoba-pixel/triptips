@@ -1,10 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Bookmark, MapPin, MessageCircle, Star } from "lucide-react";
-import { useState } from "react";
+import { Bookmark, MapPin, Star } from "lucide-react";
 import type { Tip } from "@/lib/thai-data";
 import { CATEGORIES, TAG_STYLES } from "@/lib/thai-data";
 import { useSavedTips } from "@/lib/storage";
-import { ReviewsSection } from "./ReviewsSection";
 
 export function TipCard({
   tip,
