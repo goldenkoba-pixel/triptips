@@ -20,6 +20,7 @@ export const CITIES: City[] = [
     tagline: "Capitale frénétique",
     vibe: "Street food, marchés de nuit, temples dorés",
     gradient: "from-coral to-sunset",
+    lat: 13.7563, lng: 100.5018,
     budgetPerDay: { backpacker: "700฿", mid: "1800฿", comfort: "4000฿+" },
     neighborhoods: [
       { name: "Banglamphu / Khao San", desc: "Backpacker, bars, street food", emoji: "🎒" },
@@ -41,6 +42,7 @@ export const CITIES: City[] = [
     tagline: "Cœur du Nord",
     vibe: "Montagnes, temples, cafés cool",
     gradient: "from-palm to-teal",
+    lat: 18.7883, lng: 98.9853,
     budgetPerDay: { backpacker: "550฿", mid: "1400฿", comfort: "3000฿+" },
     neighborhoods: [
       { name: "Old City", desc: "Temples, guesthouses, marché du dimanche", emoji: "🏯" },
@@ -61,6 +63,7 @@ export const CITIES: City[] = [
     tagline: "Île reine",
     vibe: "Plages, beach clubs, snorkeling",
     gradient: "from-teal to-accent",
+    lat: 7.8804, lng: 98.3923,
     budgetPerDay: { backpacker: "900฿", mid: "2500฿", comfort: "6000฿+" },
     neighborhoods: [
       { name: "Phuket Town", desc: "Vieille ville, street art, authentique", emoji: "🎨" },
@@ -82,6 +85,7 @@ export const CITIES: City[] = [
     tagline: "Karsts & lagons",
     vibe: "Bateaux longue-queue, falaises, Railay",
     gradient: "from-accent to-palm",
+    lat: 8.0863, lng: 98.9063,
     budgetPerDay: { backpacker: "700฿", mid: "1900฿", comfort: "4500฿+" },
     neighborhoods: [
       { name: "Ao Nang", desc: "Base touristique, restos, plage", emoji: "🏝️" },
@@ -102,6 +106,7 @@ export const CITIES: City[] = [
     tagline: "Île chill",
     vibe: "Plages dorées, cocos, full moon",
     gradient: "from-gold to-coral",
+    lat: 9.512, lng: 100.0136,
     budgetPerDay: { backpacker: "900฿", mid: "2200฿", comfort: "5500฿+" },
     neighborhoods: [
       { name: "Bophut / Fisherman's Village", desc: "Charmant, restos, marché vendredi", emoji: "🐟" },
@@ -114,6 +119,28 @@ export const CITIES: City[] = [
       payment: "Cartes courantes. Cash pour marchés.",
       internet: "AIS bon. Coworking à Bophut.",
       apps: ["Bolt", "12Go Asia", "Airalo"],
+    },
+  },
+  {
+    slug: "pattaya",
+    name: "Pattaya",
+    emoji: "🌅",
+    tagline: "Côte est festive",
+    vibe: "Plages, nightlife, parcs d'attractions",
+    gradient: "from-sunset to-lagoon",
+    lat: 12.9236, lng: 100.8825,
+    budgetPerDay: { backpacker: "800฿", mid: "2000฿", comfort: "5000฿+" },
+    neighborhoods: [
+      { name: "Jomtien", desc: "Plage longue, plus calme, familles", emoji: "🏖️" },
+      { name: "Pattaya Beach Road", desc: "Animation centrale, restos, vie nocturne", emoji: "🌃" },
+      { name: "Naklua", desc: "Authentique, marchés de poisson, locaux", emoji: "🐟" },
+      { name: "Pratumnak Hill", desc: "Calme, vues, Big Buddha", emoji: "🛕" },
+    ],
+    practical: {
+      transport: "Songthaew bleu 10฿ sur Beach Rd ↔ 2nd Rd (boucle). Bolt ok.",
+      payment: "Cash dans la rue, cartes en mall (Central Festival, Terminal 21).",
+      internet: "AIS / True Move très bons. 4G partout.",
+      apps: ["Bolt", "Grab", "Foodpanda", "Agoda"],
     },
   },
 ];
