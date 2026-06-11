@@ -944,6 +944,63 @@ export const TIPS: Tip[] = [
   { id: "eg-ca1", country: "egypt", city: "le-caire", category: "activites", title: "Pyramides de Gizeh", area: "Gizeh", price: "540 EGP", emoji: "🔺", rating: 4.8, tags: ["incontournable"], localTip: "Arrive à 8h. Refuse les promenades chameaux non négociées d'avance." },
   { id: "eg-ca2", country: "egypt", city: "le-caire", category: "activites", title: "Khan el-Khalili", area: "Vieux Caire", price: "Libre", emoji: "🛍️", rating: 4.6, tags: ["incontournable", "local"], localTip: "Marché ottoman. Négocie 50% du prix annoncé." },
   { id: "eg-ca3", country: "egypt", city: "le-caire", category: "securite", title: "Bakchich systématique", area: "Partout", price: "—", emoji: "💵", rating: 2.5, tags: ["trap"], localTip: "Demandé pour tout. Garde plein de petits billets (5-10 EGP)." },
+
+  // ============ MAROC : enrichissement ============
+  { id: "ma-mk1", country: "morocco", city: "marrakech", category: "food", title: "Café Clock - Tanjia", area: "Médina", price: "120 MAD", emoji: "🍲", rating: 4.7, tags: ["local", "safe"], localTip: "Tanjia (ragoût d'agneau cuit 6h) version moderne. Concerts gnaoua le jeudi." },
+  { id: "ma-mk2", country: "morocco", city: "marrakech", category: "cafes", title: "Jardin Majorelle + YSL", area: "Guéliz", price: "240 MAD", emoji: "🌿", rating: 4.8, tags: ["incontournable"], localTip: "Réserve en ligne pour skip la queue. Vas-y à 9h ouverture." },
+  { id: "ma-mk3", country: "morocco", city: "marrakech", category: "massage", title: "Hammam Mouassine", area: "Médina", price: "200 MAD", emoji: "💆", rating: 4.6, tags: ["local", "safe"], localTip: "Vrai hammam de quartier, propre, prix locaux. Pas un spa touristique." },
+  { id: "ma-mk4", country: "morocco", city: "marrakech", category: "securite", title: "Faux guides à Jemaa el-Fna", area: "Médina", price: "—", emoji: "🧭", rating: 1.5, tags: ["trap"], localTip: "Refuse poliment 'la la, choukran'. Prends un guide officiel à l'office de tourisme." },
+  { id: "ma-mk5", country: "morocco", city: "marrakech", category: "shopping", title: "Souk Semmarine", area: "Médina", price: "Libre", emoji: "🛍️", rating: 4.5, tags: ["incontournable"], localTip: "Négocie -60% du premier prix. Pars si refus, ils te rappellent souvent." },
+  { id: "ma-cs1", country: "morocco", city: "casablanca", category: "activites", title: "Mosquée Hassan II", area: "Corniche", price: "140 MAD", emoji: "🕌", rating: 4.9, tags: ["incontournable"], localTip: "Seule mosquée du Maroc ouverte aux non-musulmans. Visite guidée obligatoire." },
+  { id: "ma-cs2", country: "morocco", city: "casablanca", category: "food", title: "Marché Central poissons", area: "Centre", price: "100 MAD", emoji: "🐟", rating: 4.6, tags: ["local", "budget"], localTip: "Choisis ton poisson, cuit en face. Le midi uniquement, ultra frais." },
+  { id: "ma-fs1", country: "morocco", city: "fes", category: "shopping", title: "Tanneries Chouara", area: "Fès el-Bali", price: "20 MAD bouquet menthe", emoji: "🐐", rating: 4.7, tags: ["incontournable", "local"], localTip: "Vue depuis terrasses des marchands de cuir. Menthe pour l'odeur. Aucune obligation d'achat." },
+  { id: "ma-fs2", country: "morocco", city: "fes", category: "food", title: "Café Clock - chameau burger", area: "Médina", price: "120 MAD", emoji: "🐪", rating: 4.5, tags: ["local"], localTip: "Curieux mais bon. Ateliers calligraphie aussi." },
+  { id: "ma-cf1", country: "morocco", city: "chefchaouen", category: "activites", title: "Cascades d'Akchour", area: "30 min route", price: "150 MAD taxi", emoji: "💧", rating: 4.8, tags: ["incontournable"], localTip: "Randonnée 2h aller. Pars tôt, prends bouteilles d'eau." },
+  { id: "ma-cf2", country: "morocco", city: "chefchaouen", category: "cafes", title: "Place Outa el Hammam", area: "Médina", price: "20 MAD thé", emoji: "🫖", rating: 4.6, tags: ["local"], localTip: "Thé à la menthe au coucher du soleil. La place s'anime." },
+  { id: "ma-es1", country: "morocco", city: "essaouira", category: "food", title: "Poissons grillés du port", area: "Port", price: "100 MAD", emoji: "🐟", rating: 4.7, tags: ["local", "incontournable"], localTip: "Choisis ton poisson au marché, grillé devant toi. Vérifie le prix au kilo AVANT." },
+  { id: "ma-es2", country: "morocco", city: "essaouira", category: "activites", title: "Kitesurf à Sidi Kaouki", area: "20 min", price: "400 MAD/h", emoji: "🪁", rating: 4.6, tags: ["incontournable"], localTip: "Vent constant toute l'année. Écoles fiables le long de la plage." },
+
+  // ============ TURQUIE : enrichissement ============
+  { id: "tr-is1", country: "turkey", city: "istanbul", category: "food", title: "Karaköy Güllüoğlu (baklava)", area: "Karaköy", price: "60 TL", emoji: "🥮", rating: 4.9, tags: ["incontournable", "local"], localTip: "LE baklava de référence depuis 1820. Demande le 'fıstıklı' (pistache)." },
+  { id: "tr-is2", country: "turkey", city: "istanbul", category: "activites", title: "Ferry Bosphore aller-retour", area: "Eminönü → Anadolu", price: "30 TL", emoji: "⛴️", rating: 4.8, tags: ["budget", "incontournable"], localTip: "Pas besoin de tour cher. Ferry public Istanbulkart, vue Bosphore identique." },
+  { id: "tr-is3", country: "turkey", city: "istanbul", category: "cafes", title: "Mandabatmaz (café turc)", area: "Beyoğlu", price: "40 TL", emoji: "☕", rating: 4.7, tags: ["local"], localTip: "Café turc cult depuis 1967. Boutique minuscule, debout dans la rue." },
+  { id: "tr-is4", country: "turkey", city: "istanbul", category: "securite", title: "Bar trap à Taksim", area: "Istiklal", price: "—", emoji: "🍷", rating: 1.0, tags: ["trap"], localTip: "Un 'pote' t'invite dans un bar, addition à 500€. Refuse TOUTE invitation rue." },
+  { id: "tr-is5", country: "turkey", city: "istanbul", category: "massage", title: "Hamam Cağaloğlu", area: "Sultanahmet", price: "1500 TL", emoji: "🛁", rating: 4.6, tags: ["incontournable"], localTip: "Hammam de 1741 toujours en activité. Demande gommage + savonnage." },
+  { id: "tr-cp1", country: "turkey", city: "cappadocia", category: "activites", title: "Vol en montgolfière", area: "Göreme", price: "200 €", emoji: "🎈", rating: 4.9, tags: ["incontournable"], localTip: "Réserve compagnies certifiées TC SHGM (Royal Balloon, Butterfly). Lever du soleil obligatoire." },
+  { id: "tr-cp2", country: "turkey", city: "cappadocia", category: "activites", title: "Vallée de l'Amour à pied", area: "Göreme → Uçhisar", price: "Gratuit", emoji: "🥾", rating: 4.7, tags: ["budget", "local"], localTip: "2h randonnée gratuite. Maps.me offline avant." },
+  { id: "tr-an1", country: "turkey", city: "antalya", category: "activites", title: "Olympos + Chimères", area: "1h30 route", price: "500 TL tour", emoji: "🔥", rating: 4.7, tags: ["incontournable"], localTip: "Flammes naturelles éternelles + plage paradisiaque. Évite l'été 14h-17h." },
+  { id: "tr-bd1", country: "turkey", city: "bodrum", category: "activites", title: "Tour en goélette (Blue Cruise)", area: "Port", price: "1200 TL", emoji: "⛵", rating: 4.8, tags: ["incontournable"], localTip: "Inclut déjeuner + 4 baignades. Préfère petits bateaux <15 pax." },
+
+  // ============ INDONÉSIE : enrichissement ============
+  { id: "id-bl1", country: "indonesia", city: "bali", category: "food", title: "Warung Babi Guling Ibu Oka", area: "Ubud", price: "60k IDR", emoji: "🐖", rating: 4.7, tags: ["incontournable", "local"], localTip: "Cochon de lait balinais. Midi seulement, fini vers 14h." },
+  { id: "id-bl2", country: "indonesia", city: "bali", category: "activites", title: "Lever du soleil Mont Batur", area: "Kintamani", price: "500k IDR", emoji: "🌋volc", rating: 4.7, tags: ["incontournable"], localTip: "Départ 2h du mat. Choisis guide officiel HPPGB, refuse les rabatteurs." },
+  { id: "id-bl3", country: "indonesia", city: "bali", category: "securite", title: "Drogues à Kuta", area: "Kuta", price: "—", emoji: "🚬", rating: 1.0, tags: ["trap"], localTip: "Le 'dealer' est souvent un indic. Peine de mort possible. ZÉRO." },
+  { id: "id-bl4", country: "indonesia", city: "bali", category: "cafes", title: "Clear Café", area: "Ubud", price: "80k IDR", emoji: "🥗", rating: 4.6, tags: ["safe"], localTip: "Healthy bali style. Vue rizières. Prix touriste mais qualité top." },
+  { id: "id-bl5", country: "indonesia", city: "bali", category: "shopping", title: "Marché de Ubud", area: "Ubud", price: "Libre", emoji: "🛍️", rating: 4.3, tags: ["local"], localTip: "Négocie -70% du premier prix. Vendeurs très insistants au matin." },
+  { id: "id-ja2", country: "indonesia", city: "jakarta", category: "activites", title: "Kota Tua (vieille Batavia)", area: "Kota", price: "Libre", emoji: "🏛️", rating: 4.4, tags: ["incontournable"], localTip: "Quartier colonial. Le weekend, ambiance familiale et vélos colorés." },
+  { id: "id-yk1", country: "indonesia", city: "yogyakarta", category: "activites", title: "Lever du soleil Borobudur", area: "1h route", price: "550k IDR", emoji: "🛕", rating: 4.9, tags: ["incontournable"], localTip: "Réserve via Manohara hotel pour entrée 4h30. Inoubliable." },
+  { id: "id-yk2", country: "indonesia", city: "yogyakarta", category: "food", title: "Gudeg Yu Djum", area: "Wijilan", price: "30k IDR", emoji: "🍛", rating: 4.6, tags: ["local", "budget"], localTip: "Spécialité de Yogya : jacquier sucré-salé. La référence depuis 1950." },
+  { id: "id-lb1", country: "indonesia", city: "lombok", category: "activites", title: "Gili Trawangan snorkel", area: "Bateau Bangsal", price: "350k IDR", emoji: "🐢", rating: 4.8, tags: ["incontournable"], localTip: "Tortues garanties au point sud. Évite les boats agressifs vers poissons." },
+
+  // ============ VIETNAM : enrichissement ============
+  { id: "vn-hn3", country: "vietnam", city: "hanoi", category: "food", title: "Bun Cha Huong Lien (Obama)", area: "Vieux quartier", price: "85k VND", emoji: "🍝", rating: 4.7, tags: ["local"], localTip: "Resto où Obama est venu en 2016. Bun cha + nem cua bể." },
+  { id: "vn-hn4", country: "vietnam", city: "hanoi", category: "cafes", title: "Egg coffee - Giang Café", area: "Vieux quartier", price: "35k VND", emoji: "☕", rating: 4.8, tags: ["incontournable", "local"], localTip: "L'inventeur du café à l'œuf en 1946. Étrange mais sublime." },
+  { id: "vn-hn5", country: "vietnam", city: "hanoi", category: "securite", title: "Train Street", area: "Vieux quartier", price: "—", emoji: "🚂", rating: 3.0, tags: ["safe"], localTip: "Officiellement fermé. Accès via cafés autorisés uniquement, prix consommation." },
+  { id: "vn-hc3", country: "vietnam", city: "ho-chi-minh", category: "activites", title: "Tunnels de Cu Chi", area: "2h route", price: "400k VND", emoji: "🪖", rating: 4.6, tags: ["incontournable"], localTip: "Préfère agence Sinh Tourist (officielle). Évite le tir AK47 (cher et bruyant)." },
+  { id: "vn-hc4", country: "vietnam", city: "ho-chi-minh", category: "food", title: "Marché Ben Thanh - food court", area: "District 1", price: "100k VND", emoji: "🍜", rating: 4.3, tags: ["local"], localTip: "Le matin pour le shopping. Le soir, marché de nuit + street food." },
+  { id: "vn-ha1", country: "vietnam", city: "hoi-an", category: "shopping", title: "Tailleur sur mesure", area: "Vieille ville", price: "100 €", emoji: "🧵", rating: 4.7, tags: ["incontournable", "local"], localTip: "Yaly Couture ou A Dong Silk. Costume sur mesure en 24h. Compare 2-3 boutiques." },
+  { id: "vn-ha2", country: "vietnam", city: "hoi-an", category: "activites", title: "Lanternes flottantes nuit", area: "Rivière Thu Bon", price: "30k VND", emoji: "🏮", rating: 4.8, tags: ["incontournable"], localTip: "Vieille ville magique à la tombée du jour. Évite les samedis bondés." },
+  { id: "vn-dn1", country: "vietnam", city: "da-nang", category: "activites", title: "Golden Bridge - Ba Na Hills", area: "1h téléphérique", price: "900k VND", emoji: "🌉", rating: 4.6, tags: ["incontournable"], localTip: "Très touristique mais photo iconique. Pars tôt." },
+
+  // ============ ÉGYPTE : enrichissement ============
+  { id: "eg-ca4", country: "egypt", city: "le-caire", category: "activites", title: "Musée égyptien du Caire (GEM)", area: "Gizeh", price: "1200 EGP", emoji: "🏛️", rating: 4.9, tags: ["incontournable"], localTip: "Nouveau Grand Egyptian Museum ouvert. Réserve en ligne, 4h minimum." },
+  { id: "eg-ca5", country: "egypt", city: "le-caire", category: "food", title: "Koshary Abou Tarek", area: "Centre", price: "60 EGP", emoji: "🍝", rating: 4.7, tags: ["incontournable", "local", "budget"], localTip: "LE plat national : riz + lentilles + pâtes + sauce tomate. 4 étages, viens tôt." },
+  { id: "eg-ca6", country: "egypt", city: "le-caire", category: "transport", title: "Métro du Caire (ligne 3)", area: "Tout le Caire", price: "8 EGP", emoji: "🚇", rating: 4.6, tags: ["budget", "safe"], localTip: "Wagon réservé aux femmes au milieu. 1000x mieux que le trafic." },
+  { id: "eg-lx1", country: "egypt", city: "louxor", category: "activites", title: "Vallée des Rois en vélo", area: "Rive Ouest", price: "60 EGP vélo + 600 EGP entrée", emoji: "🚲", rating: 4.8, tags: ["incontournable", "budget"], localTip: "Loue un vélo à Luxor, traverse en bac, pédale. Visite tombeau Toutankhamon en supplément." },
+  { id: "eg-lx2", country: "egypt", city: "louxor", category: "activites", title: "Felouque sur le Nil au coucher", area: "Corniche", price: "300 EGP/h", emoji: "⛵", rating: 4.7, tags: ["incontournable"], localTip: "Fixe prix + durée AVANT. Évite les bateaux à moteur, prends une vraie felouque." },
+  { id: "eg-hu1", country: "egypt", city: "hurghada", category: "activites", title: "Snorkel récif Giftun", area: "Bateau jour", price: "600 EGP", emoji: "🐠", rating: 4.6, tags: ["incontournable"], localTip: "Choisis petit bateau (<20 pax). Récifs intacts, mille couleurs." },
+  { id: "eg-al1", country: "egypt", city: "alexandrie", category: "activites", title: "Bibliotheca Alexandrina", area: "Corniche", price: "70 EGP", emoji: "📚", rating: 4.7, tags: ["incontournable"], localTip: "Architecture moderne sublime, hommage à la bibliothèque antique. Musée inclus." },
+
 ];
 
 export type UsefulApp = {
@@ -1001,6 +1058,35 @@ export const USEFUL_APPS: UsefulApp[] = [
   { name: "Maps.me", emoji: "🗺️", desc: "Cartes offline détaillées, sentiers inclus.", category: "Navigation", country: "global" },
   { name: "Wise", emoji: "💳", desc: "Carte sans frais pour retirer et payer (limité en Algérie).", category: "Argent", country: "global" },
   { name: "Booking", emoji: "🏨", desc: "Réservation hôtels, fonctionne quasi-partout.", category: "Hébergement", country: "global" },
+
+  // Maroc - enrichissement
+  { name: "ONCF", emoji: "🚆", desc: "App train Maroc : Casablanca, Marrakech, Tanger. TGV Al Boraq.", category: "Transport", country: "morocco" },
+  { name: "CTM", emoji: "🚌", desc: "Compagnie bus longue distance. Réserve à l'avance.", category: "Transport", country: "morocco" },
+  { name: "Roznama", emoji: "📅", desc: "Calendrier prières + jours fériés religieux marocains.", category: "Religion", country: "morocco" },
+
+  // Turquie - enrichissement
+  { name: "İBB CepTrafik", emoji: "🚦", desc: "Trafic Istanbul en temps réel + caméras ponts.", category: "Transport", country: "turkey" },
+  { name: "Getir", emoji: "🛒", desc: "Livraison courses 10 min, inventeur du concept.", category: "Food", country: "turkey" },
+  { name: "Trendyol", emoji: "🛍️", desc: "Amazon turc. Livraison rapide même à l'hôtel.", category: "Shopping", country: "turkey" },
+  { name: "Türkiye Hava Durumu", emoji: "🌤️", desc: "Météo officielle MGM, fiable pour la Cappadoce (vols ballon).", category: "Météo", country: "turkey" },
+
+  // Indonésie - enrichissement
+  { name: "Traveloka", emoji: "✈️", desc: "Vols, hôtels, ferries inter-îles. Plus exhaustif que Booking en Indo.", category: "Transport", country: "indonesia" },
+  { name: "PeduliLindungi", emoji: "🛡️", desc: "App santé requise dans certains lieux publics.", category: "Sécurité", country: "indonesia" },
+  { name: "OVO", emoji: "💳", desc: "Paiement mobile partout en Indonésie. Crée un compte avec passeport.", category: "Argent", country: "indonesia" },
+
+  // Vietnam - enrichissement
+  { name: "Vietnam Airlines", emoji: "✈️", desc: "Vols intérieurs Hanoi-HCM-Da Nang. Compagnie nationale.", category: "Transport", country: "vietnam" },
+  { name: "Baemin", emoji: "🥢", desc: "Livraison food coréenne, populaire HCM/Hanoi.", category: "Food", country: "vietnam" },
+  { name: "Vietnam Weather", emoji: "🌧️", desc: "Saison mousson varie nord/sud. Vérifie avant départ.", category: "Météo", country: "vietnam" },
+  { name: "MoMo", emoji: "💰", desc: "Paiement mobile et QR Vietnam. Marche avec passeport.", category: "Argent", country: "vietnam" },
+
+  // Égypte - enrichissement
+  { name: "Careem", emoji: "🚕", desc: "VTC fiable au Caire et Alexandrie. Évite faux taxis.", category: "Transport", country: "egypt" },
+  { name: "InDriver", emoji: "🚗", desc: "Proposes ton prix, marche bien au Caire.", category: "Transport", country: "egypt" },
+  { name: "Egyptair", emoji: "✈️", desc: "Vols domestiques Caire-Louxor-Hurghada-Sharm.", category: "Transport", country: "egypt" },
+  { name: "Vodafone Cash", emoji: "📱", desc: "Paiement mobile + transferts. Carte SIM Vodafone à l'aéroport.", category: "Argent", country: "egypt" },
+
 ];
 
 export type Challenge = {
@@ -1097,6 +1183,49 @@ export const SAFETY_TIPS: SafetyTip[] = [
   // Égypte
   { id: "s-eg1", country: "egypt", title: "Bakchich systématique", desc: "Demandé partout (toilettes, photos, infos). Garde des billets de 5-10 EGP.", emoji: "💵", level: "info" },
   { id: "s-eg2", country: "egypt", title: "Chameaux et chevaux à Gizeh", desc: "Prix annoncé bas, ils refusent de te faire descendre sans bakchich. Négocie A/R avant.", emoji: "🐫", level: "warn" },
+
+  // Maroc - enrichissement
+  { id: "s-ma3", country: "morocco", title: "Vol à l'arraché en scooter (Marrakech)", desc: "Garde ton sac côté trottoir. Téléphone JAMAIS en main au feu rouge.", emoji: "🛵", level: "warn" },
+  { id: "s-ma4", country: "morocco", title: "'Suivez-moi je vous montre' = arnaque", desc: "Quelqu'un t'oriente, te conduit en boutique. Demande bakchich après. Refuse direct.", emoji: "🧭", level: "warn" },
+  { id: "s-ma5", country: "morocco", title: "Taxi sans compteur = +200%", desc: "Petit taxi rouge : exige le compteur (3-5 km = 20-30 MAD). Sinon descends.", emoji: "🚕", level: "warn" },
+  { id: "s-ma6", country: "morocco", title: "Cannabis dans le Rif = piège", desc: "Vendeurs souvent liés à la police. Risque arrestation + amende lourde.", emoji: "🚬", level: "danger" },
+  { id: "s-ma7", country: "morocco", title: "Hammams pour touristes vs locaux", desc: "Hammam local = 30 MAD vs spa hôtel = 600 MAD. Demande à ton riad pour un vrai.", emoji: "🛁", level: "info" },
+  { id: "s-ma8", country: "morocco", title: "Henné noir = brûlures graves", desc: "Henné naturel orange/marron OK. Le noir contient PPD, peut brûler la peau.", emoji: "🤚", level: "danger" },
+  { id: "s-ma9", country: "morocco", title: "Eau du robinet = bouteille", desc: "Bois Sidi Ali, Aïn Saïss. Évite glaçons hors restos haut de gamme.", emoji: "💧", level: "info" },
+
+  // Turquie - enrichissement
+  { id: "s-tr3", country: "turkey", title: "Taxi : trafic compteur 'cassé'", desc: "Refuse si compteur 'cassé'. Utilise BiTaksi (compteur garanti) ou Bolt.", emoji: "🚖", level: "warn" },
+  { id: "s-tr4", country: "turkey", title: "Échange de billets aéroport", desc: "Taux catastrophique. Change minimum à l'arrivée, prends en ville (Grand Bazar).", emoji: "💱", level: "info" },
+  { id: "s-tr5", country: "turkey", title: "Vols par 'aide' bagage métro", desc: "Quelqu'un t'aide à monter ta valise dans le métro Istanbul = poche vidée. Refuse.", emoji: "🎒", level: "warn" },
+  { id: "s-tr6", country: "turkey", title: "Vapoter = amende lourde", desc: "Cigarette électronique interdite. Confiscation aéroport + amende possible.", emoji: "🚭", level: "danger" },
+  { id: "s-tr7", country: "turkey", title: "Antiquités : douanes très strictes", desc: "Pierre/objet 'ancien' vendu en souk = saisie + procès à la sortie. Refuse.", emoji: "🏺", level: "danger" },
+  { id: "s-tr8", country: "turkey", title: "Eau du robinet : non Istanbul", desc: "Bois en bouteille (Erikli, Hayat). OK pour brossage des dents.", emoji: "💧", level: "info" },
+
+  // Indonésie - enrichissement
+  { id: "s-id3", country: "indonesia", title: "Méthanol dans cocktails bon marché", desc: "Cocktails très bon marché = arak frelaté = méthanol = mort/cécité. Évite les jungle juice.", emoji: "🍹", level: "danger" },
+  { id: "s-id4", country: "indonesia", title: "Drogues à Bali = peine de mort", desc: "Trafic = peloton d'exécution. Possession = Kerobokan. Refuse TOUT, même un joint.", emoji: "🚬", level: "danger" },
+  { id: "s-id5", country: "indonesia", title: "Vol scooter sans permis = 0 assurance", desc: "Sans permis international, ton assurance ne te couvre pas. Hôpitaux chers cash.", emoji: "🛵", level: "danger" },
+  { id: "s-id6", country: "indonesia", title: "Faux billet 100k IDR", desc: "Refuse billets pliés/déchirés. Compte ton change. Préfère ATM banque (BCA, Mandiri).", emoji: "💵", level: "warn" },
+  { id: "s-id7", country: "indonesia", title: "Bali belly (tourista) ultra fréquent", desc: "Pris probios + Smecta. Évite glaçons dans warungs douteux. Mange où il y a du monde local.", emoji: "🤢", level: "info" },
+  { id: "s-id8", country: "indonesia", title: "Tsunamis : zones côtières", desc: "Sirène = monte sur hauteur immédiatement. Pas attendre vague visible.", emoji: "🌊", level: "warn" },
+
+  // Vietnam - enrichissement
+  { id: "s-vn2", country: "vietnam", title: "Cyclo pousse : prix x10 sans accord", desc: "Fixe prix + durée AVANT (30k VND/15 min raisonnable). Sinon ils inventent.", emoji: "🚲", level: "warn" },
+  { id: "s-vn3", country: "vietnam", title: "Taxi piège aéroport Hanoi/HCM", desc: "Uniquement Vinasun ou Mai Linh (couleurs précises). Sinon Grab depuis l'app.", emoji: "🚕", level: "warn" },
+  { id: "s-vn4", country: "vietnam", title: "Cireur qui détruit ta chaussure", desc: "Refuse cireur de rue. Découpe la semelle 'pour réparer' = paiement forcé.", emoji: "👞", level: "warn" },
+  { id: "s-vn5", country: "vietnam", title: "Eau robinet = bouteille toujours", desc: "Aquafina, La Vie. Vérifie capsule scellée. Glaçons OK en chaînes/restos modernes.", emoji: "💧", level: "info" },
+  { id: "s-vn6", country: "vietnam", title: "Mousson : juin-septembre Nord et Centre", desc: "Inondations Hoi An et Hué fréquentes. Vérifie météo + assurance annulation.", emoji: "🌧️", level: "info" },
+  { id: "s-vn7", country: "vietnam", title: "Drogues = prison ou peine de mort", desc: "Possession >600g héroïne = exécution. Cannabis = prison ferme. Zéro tolérance.", emoji: "🚬", level: "danger" },
+
+  // Égypte - enrichissement
+  { id: "s-eg3", country: "egypt", title: "Faux policier qui veut tes papiers", desc: "Vrai policier ne demande pas argent. Demande badge + va au poste si insiste.", emoji: "👮", level: "warn" },
+  { id: "s-eg4", country: "egypt", title: "Pyramides : guide chameau forcé", desc: "Refuse ceux qui te 'montrent l'entrée'. Achète ticket UNIQUEMENT au guichet officiel.", emoji: "🐫", level: "warn" },
+  { id: "s-eg5", country: "egypt", title: "Photos avec gens = bakchich", desc: "Demande AVANT. Sinon scène + paiement forcé. Refuse poliment 'la, shukran'.", emoji: "📸", level: "info" },
+  { id: "s-eg6", country: "egypt", title: "Femmes seules : harcèlement courant", desc: "Tenue couvrante. Wagon métro réservé femmes. Refuse contact appuyé direct.", emoji: "⚠️", level: "warn" },
+  { id: "s-eg7", country: "egypt", title: "Tramadol et opiacés = drogue dure", desc: "Médicaments codéine/tramadol saisis à l'aéroport. Ordonnance traduite obligatoire.", emoji: "💊", level: "danger" },
+  { id: "s-eg8", country: "egypt", title: "Croisière Nil : choisis 5* sérieux", desc: "Bateaux discount = hygiène limite. Préfère Movenpick, Sonesta, Oberoi.", emoji: "🛳️", level: "info" },
+  { id: "s-eg9", country: "egypt", title: "Eau robinet : non, glaçons non", desc: "Bois Baraka, Nestlé Pure. Brossage dents en bouteille aussi au Caire.", emoji: "💧", level: "info" },
+
 ];
 
 export type ChecklistItem = { id: string; country: string; label: string; cat: string };
@@ -1155,6 +1284,39 @@ export const CHECKLIST: ChecklistItem[] = [
   { id: "ck-eg1", country: "egypt", label: "Visa à l'arrivée (25 USD cash)", cat: "Papiers" },
   { id: "ck-eg2", country: "egypt", label: "Installer Uber", cat: "Transport" },
   { id: "ck-eg3", country: "egypt", label: "Petits billets EGP (bakchich)", cat: "Argent" },
+
+  // Maroc - enrichissement
+  { id: "ck-ma6", country: "morocco", label: "Adaptateur prise type C/E (220V)", cat: "Équipement" },
+  { id: "ck-ma7", country: "morocco", label: "Assurance voyage + scooter", cat: "Sécurité" },
+  { id: "ck-ma8", country: "morocco", label: "Booking + Riad réservés à l'avance", cat: "Réservations" },
+  { id: "ck-ma9", country: "morocco", label: "App ONCF (trains)", cat: "Transport" },
+
+  // Turquie - enrichissement
+  { id: "ck-tr4", country: "turkey", label: "Vignette douane si voiture perso", cat: "Papiers" },
+  { id: "ck-tr5", country: "turkey", label: "Assurance hammam/ballons Cappadoce", cat: "Sécurité" },
+  { id: "ck-tr6", country: "turkey", label: "Adaptateur type F (220V)", cat: "Équipement" },
+  { id: "ck-tr7", country: "turkey", label: "Réserver vol ballon 1 mois avant", cat: "Réservations" },
+
+  // Indonésie - enrichissement
+  { id: "ck-id5", country: "indonesia", label: "Vaccin typhoïde + hépatite A", cat: "Santé" },
+  { id: "ck-id6", country: "indonesia", label: "Anti-moustiques DEET 30%+", cat: "Santé" },
+  { id: "ck-id7", country: "indonesia", label: "Médicaments tourista (Smecta)", cat: "Santé" },
+  { id: "ck-id8", country: "indonesia", label: "Sarong (temples balinais)", cat: "Équipement" },
+  { id: "ck-id9", country: "indonesia", label: "Adaptateur type C/F (230V)", cat: "Équipement" },
+
+  // Vietnam - enrichissement
+  { id: "ck-vn4", country: "vietnam", label: "Vaccins hépatite A + typhoïde", cat: "Santé" },
+  { id: "ck-vn5", country: "vietnam", label: "K-way + chaussures sèches (mousson)", cat: "Équipement" },
+  { id: "ck-vn6", country: "vietnam", label: "Adaptateur type A/C (220V)", cat: "Équipement" },
+  { id: "ck-vn7", country: "vietnam", label: "Tenue pour pagodes (couvrante)", cat: "Équipement" },
+
+  // Égypte - enrichissement
+  { id: "ck-eg4", country: "egypt", label: "Photos passeport (visa à l'arrivée)", cat: "Papiers" },
+  { id: "ck-eg5", country: "egypt", label: "Vaccins hépatite A + typhoïde", cat: "Santé" },
+  { id: "ck-eg6", country: "egypt", label: "Lunettes soleil + chapeau (sites)", cat: "Équipement" },
+  { id: "ck-eg7", country: "egypt", label: "Adaptateur type C/F (220V)", cat: "Équipement" },
+  { id: "ck-eg8", country: "egypt", label: "Tenue couvrante + foulard", cat: "Équipement" },
+
 ];
 
 export type Law = {
