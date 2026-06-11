@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { ComponentType } from "react";
 import { AppShell } from "@/components/AppShell";
 import { TipCard } from "@/components/TipCard";
-import { ScamReportsSection } from "@/components/ScamReportsSection";
+
 import { Chip, Scroller } from "./explore";
 import { CATEGORIES, CITIES, TIPS, type Category, type City } from "@/lib/thai-data";
 
@@ -154,9 +154,6 @@ function CityPage() {
         )}
       </section>
 
-      <section className="px-5 pt-8">
-        <ScamReportsSection countrySlug={city.country} citySlug={city.slug} />
-      </section>
     </AppShell>
   );
 }

@@ -1,15 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Bookmark, MapPin, MessageCircle, Star } from "lucide-react";
-import { useState } from "react";
+import { Bookmark, MapPin, Star } from "lucide-react";
 import type { Tip } from "@/lib/thai-data";
 import { CATEGORIES, TAG_STYLES } from "@/lib/thai-data";
 import { useSavedTips } from "@/lib/storage";
-import { ReviewsSection } from "./ReviewsSection";
 
 export function TipCard({
   tip,
-  countrySlug,
-  citySlug,
 }: {
   tip: Tip;
   countrySlug?: string;
@@ -18,7 +14,6 @@ export function TipCard({
   const [saved, setSaved] = useSavedTips();
   const isSaved = saved.includes(tip.id);
   const cat = CATEGORIES.find((c) => c.id === tip.category);
-  const [showReviews, setShowReviews] = useState(false);
 
   return (
     <article className="overflow-hidden rounded-3xl border border-border bg-card shadow-[0_2px_18px_-12px_rgba(0,0,0,0.15)] transition-transform active:scale-[0.99]">
@@ -94,20 +89,6 @@ export function TipCard({
           <span className="font-bold">Astuce locale · </span>
           {tip.localTip}
         </p>
-        {countrySlug && (
-          <button
-            onClick={() => setShowReviews((v) => !v)}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-[11px] font-bold text-secondary-foreground"
-          >
-            <MessageCircle className="h-3 w-3" />
-            {showReviews ? "—" : "💬"} Avis / Reviews
-          </button>
-        )}
-        {showReviews && countrySlug && (
-          <div className="pt-2">
-            <ReviewsSection tipId={tip.id} countrySlug={countrySlug} citySlug={citySlug} />
-          </div>
-        )}
       </div>
     </article>
   );
