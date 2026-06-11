@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Heart, MapPin } from "lucide-react";
+import { Heart, MapPin, Check } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { TipCard } from "@/components/TipCard";
-import { CITIES, TIPS } from "@/lib/thai-data";
-import { useSavedTips, useCompletedChallenges } from "@/lib/storage";
+import { CITIES, TIPS, CHECKLIST } from "@/lib/thai-data";
+import { useSavedTips, useCompletedChallenges, useChecklist } from "@/lib/storage";
 
 export const Route = createFileRoute("/trip")({
   head: () => ({
     meta: [
       { title: "Mon voyage — ThaiTips" },
-      { name: "description", content: "Tes favoris et ton itinéraire en Thaïlande." },
+      { name: "description", content: "Tes favoris, ton mini itinéraire et ta checklist avant départ." },
     ],
   }),
   component: TripPage,
@@ -18,12 +18,15 @@ export const Route = createFileRoute("/trip")({
 function TripPage() {
   const [saved] = useSavedTips();
   const [done] = useCompletedChallenges();
+  const [checked, setChecked] = useChecklist();
   const savedTips = TIPS.filter((t) => saved.includes(t.id));
 
   const itinerary = CITIES.map((c) => ({
     city: c,
     items: savedTips.filter((t) => t.city === c.slug),
   })).filter((b) => b.items.length > 0);
+
+  const checkPct = Math.round((checked.length / CHECKLIST.length) * 100);
 
   return (
     <AppShell>
@@ -39,14 +42,72 @@ function TripPage() {
           <div>
             <h1 className="text-2xl font-black leading-tight">Mon voyage</h1>
             <p className="text-sm opacity-90">
-              {savedTips.length} favori{savedTips.length > 1 ? "s" : ""} · {done.length} défi{done.length > 1 ? "s" : ""}
+              {savedTips.length} favori{savedTips.length > 1 ? "s" : ""} · {done.length} défi{done.length > 1 ? "s" : ""} · {checked.length}/{CHECKLIST.length} prêt
             </p>
           </div>
         </div>
       </header>
 
+      <section className="px-5 pt-6">
+        <div className="rounded-3xl border border-border bg-card p-4 shadow-sm">
+          <div className="mb-3 flex items-end justify-between">
+            <h2 className="text-base font-bold">✅ Checklist avant départ</h2>
+            <span className="text-xs font-bold" style={{ color: "var(--color-palm)" }}>
+              {checkPct}%
+            </span>
+          </div>
+          <div className="mb-3 h-2 w-full overflow-hidden rounded-full bg-secondary">
+            <div
+              className="h-full rounded-full transition-all duration-300"
+              style={{ width: `${checkPct}%`, background: "var(--color-palm)" }}
+            />
+          </div>
+          <ul className="space-y-1.5">
+            {CHECKLIST.map((it) => {
+              const on = checked.includes(it.id);
+              return (
+                <li key={it.id}>
+                  <button
+                    onClick={() =>
+                      setChecked((prev) =>
+                        prev.includes(it.id) ? prev.filter((x) => x !== it.id) : [...prev, it.id],
+                      )
+                    }
+                    className="flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-left transition-colors hover:bg-secondary/60"
+                  >
+                    <span
+                      className="grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 transition-all"
+                      style={{
+                        borderColor: on ? "var(--color-palm)" : "var(--color-border)",
+                        background: on ? "var(--color-palm)" : "transparent",
+                      }}
+                    >
+                      {on && <Check className="h-3.5 w-3.5 text-white" strokeWidth={3.5} />}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span
+                        className="block text-sm font-semibold"
+                        style={{
+                          textDecoration: on ? "line-through" : "none",
+                          color: on ? "var(--color-muted-foreground)" : "var(--color-foreground)",
+                        }}
+                      >
+                        {it.label}
+                      </span>
+                      <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                        {it.cat}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
       {savedTips.length === 0 ? (
-        <div className="mx-5 mt-10 rounded-3xl border border-dashed border-border p-10 text-center">
+        <div className="mx-5 mt-6 rounded-3xl border border-dashed border-border p-10 text-center">
           <Heart className="mx-auto mb-3 h-8 w-8 text-muted-foreground" />
           <p className="text-sm font-semibold">Aucun favori pour le moment</p>
           <p className="mt-1 text-xs text-muted-foreground">
