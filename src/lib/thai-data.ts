@@ -1603,6 +1603,41 @@ export const CHECKLIST: ChecklistItem[] = [
   { id: "ck-eg7", country: "egypt", label: "Adaptateur type C/F (220V)", cat: "Équipement" },
   { id: "ck-eg8", country: "egypt", label: "Tenue couvrante + foulard", cat: "Équipement" },
 
+
+  // Tunisie
+  { id: "ck-tn1", country: "tunisia", label: "Passeport valide 3 mois après retour", cat: "Papiers" },
+  { id: "ck-tn2", country: "tunisia", label: "SIM Ooredoo/Orange à l'aéroport", cat: "Connectivité" },
+  { id: "ck-tn3", country: "tunisia", label: "Installer Bolt + Glovo", cat: "Transport" },
+  { id: "ck-tn4", country: "tunisia", label: "Cash EUR à changer sur place", cat: "Argent" },
+  { id: "ck-tn5", country: "tunisia", label: "Adaptateur type C/E (230V)", cat: "Équipement" },
+  { id: "ck-tn6", country: "tunisia", label: "Tenue couvrante (médinas, mosquées)", cat: "Équipement" },
+
+  // Inde
+  { id: "ck-in1", country: "india", label: "e-visa Inde (5 jours délai)", cat: "Papiers" },
+  { id: "ck-in2", country: "india", label: "Vaccins typhoïde + hépatite A + rage", cat: "Santé" },
+  { id: "ck-in3", country: "india", label: "Prophylaxie palu (selon région/saison)", cat: "Santé" },
+  { id: "ck-in4", country: "india", label: "Installer Uber + Ola + Zomato", cat: "Transport" },
+  { id: "ck-in5", country: "india", label: "SIM Airtel/Jio avec passeport", cat: "Connectivité" },
+  { id: "ck-in6", country: "india", label: "Cash INR (change à l'aéroport)", cat: "Argent" },
+  { id: "ck-in7", country: "india", label: "Médicaments tourista + probiotiques", cat: "Santé" },
+  { id: "ck-in8", country: "india", label: "Tenue couvrante (temples, monuments)", cat: "Équipement" },
+  { id: "ck-in9", country: "india", label: "Adaptateur type C/D/M (230V)", cat: "Équipement" },
+
+  // Sénégal
+  { id: "ck-sn1", country: "senegal", label: "Vaccin fièvre jaune obligatoire", cat: "Santé" },
+  { id: "ck-sn2", country: "senegal", label: "Prophylaxie paludisme", cat: "Santé" },
+  { id: "ck-sn3", country: "senegal", label: "Anti-moustiques DEET 30%+", cat: "Santé" },
+  { id: "ck-sn4", country: "senegal", label: "Installer Yango + Heetch", cat: "Transport" },
+  { id: "ck-sn5", country: "senegal", label: "SIM Orange/Free à l'aéroport", cat: "Connectivité" },
+  { id: "ck-sn6", country: "senegal", label: "Cash XOF (change à l'arrivée)", cat: "Argent" },
+  { id: "ck-sn7", country: "senegal", label: "Adaptateur type C/E (230V)", cat: "Équipement" },
+
+  // Espagne
+  { id: "ck-es1", country: "spain", label: "Carte d'identité ou passeport (UE)", cat: "Papiers" },
+  { id: "ck-es2", country: "spain", label: "Carte européenne d'assurance maladie", cat: "Santé" },
+  { id: "ck-es3", country: "spain", label: "eSIM Airalo / forfait UE free roaming", cat: "Connectivité" },
+  { id: "ck-es4", country: "spain", label: "Installer Cabify + Free Now + ElTenedor", cat: "Transport" },
+  { id: "ck-es5", country: "spain", label: "Sacoche anti-vol (Barcelone)", cat: "Équipement" },
 ];
 
 export type Law = {
