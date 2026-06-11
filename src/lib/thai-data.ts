@@ -588,6 +588,45 @@ export const CITIES: City[] = [
       apps: ["Gojek", "Grab", "Traveloka"],
     },
   },
+  {
+    slug: "yogyakarta", country: "indonesia",
+    name: "Yogyakarta", emoji: "🛕", tagline: "Cœur culturel de Java",
+    vibe: "Borobudur, Prambanan, batik, palais du Sultan",
+    gradient: "from-gold to-coral",
+    lat: -7.7956, lng: 110.3695,
+    budgetPerDay: { backpacker: "300k IDR", mid: "750k IDR", comfort: "1.8M IDR+" },
+    neighborhoods: [
+      { name: "Malioboro", desc: "Rue mythique, batik, food", emoji: "🛍️" },
+      { name: "Prawirotaman", desc: "Hôtels, cafés expats", emoji: "☕" },
+    ],
+    practical: {
+      transport: "Gojek/Grab moto. Scooter loué pour temples.",
+      payment: "Cash. Cartes en chaînes.",
+      internet: "4G très bonne.",
+      apps: ["Gojek", "Grab", "Traveloka"],
+    },
+  },
+  {
+    slug: "lombok", country: "indonesia",
+    name: "Lombok", emoji: "🏝️", tagline: "Voisine sauvage de Bali",
+    vibe: "Plages désertes, surf, Mont Rinjani, Gilis",
+    gradient: "from-lagoon to-palm",
+    lat: -8.6500, lng: 116.3242,
+    budgetPerDay: { backpacker: "350k IDR", mid: "900k IDR", comfort: "2.2M IDR+" },
+    neighborhoods: [
+      { name: "Kuta Lombok", desc: "Surf, plages turquoise", emoji: "🏄" },
+      { name: "Gili Trawangan", desc: "Île festive, snorkel", emoji: "🐠" },
+      { name: "Senggigi", desc: "Côte ouest, calme", emoji: "🌅" },
+    ],
+    practical: {
+      transport: "Scooter indispensable. Ferry pour Gilis.",
+      payment: "Cash sur les Gilis (pas d'ATM fiables).",
+      internet: "4G ok côte ouest, faible Rinjani.",
+      apps: ["Gojek", "Grab", "Booking"],
+    },
+  },
+
+
 
   // ============ VIETNAM (preview) ============
   {
