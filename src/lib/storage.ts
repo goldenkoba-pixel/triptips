@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { Profile } from "./thai-data";
 
 function read<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -37,4 +38,13 @@ export function useSavedTips() {
 }
 export function useCompletedChallenges() {
   return useLocalState<string[]>("thaitips:challenges", []);
+}
+export function useChecklist() {
+  return useLocalState<string[]>("thaitips:checklist", []);
+}
+export function useProfile() {
+  return useLocalState<Profile | null>("thaitips:profile", null);
+}
+export function useSelectedCity() {
+  return useLocalState<string | null>("thaitips:city", null);
 }
