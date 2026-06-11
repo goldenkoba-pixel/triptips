@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Wallet, Wifi, CreditCard, Bus } from "lucide-react";
 import { useState } from "react";
+import type { ComponentType } from "react";
 import { AppShell } from "@/components/AppShell";
 import { TipCard } from "@/components/TipCard";
 import { ScamReportsSection } from "@/components/ScamReportsSection";
@@ -162,7 +163,7 @@ function CityPage() {
 
 function PracticalRow({
   icon: Icon, title, text, tint,
-}: { icon: React.ComponentType<{ className?: string }>; title: string; text: string; tint: "palm" | "gold" | "lagoon" }) {
+}: { icon: ComponentType<{ className?: string }>; title: string; text: string; tint: "palm" | "gold" | "lagoon" }) {
   return (
     <div className="flex gap-3 rounded-2xl border border-border bg-card p-3 shadow-sm">
       <div

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import type { ComponentType } from "react";
 import { ArrowLeft, ExternalLink, CheckCircle2, AlertCircle, Globe, FileText } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 
@@ -143,7 +144,7 @@ function TdacPage() {
 
 function InfoCard({
   icon: Icon, title, text, tint,
-}: { icon: React.ComponentType<{ className?: string }>; title: string; text: string; tint: "palm" | "gold" | "lagoon" | "coral" }) {
+}: { icon: ComponentType<{ className?: string }>; title: string; text: string; tint: "palm" | "gold" | "lagoon" | "coral" }) {
   return (
     <div className="flex gap-3 rounded-2xl border border-border bg-card p-3 shadow-sm">
       <div

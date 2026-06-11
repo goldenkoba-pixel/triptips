@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import type { ReactNode } from "react";
 import { AppShell } from "@/components/AppShell";
 import { TipCard } from "@/components/TipCard";
 import { CATEGORIES, CITIES, COUNTRIES, PROFILES, TIPS, type Category } from "@/lib/thai-data";
@@ -95,7 +96,7 @@ function Explore() {
   );
 }
 
-export function Scroller({ children }: { children: React.ReactNode }) {
+export function Scroller({ children }: { children: ReactNode }) {
   return (
     <div className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <div className="flex gap-2 pb-1">{children}</div>
