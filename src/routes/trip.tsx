@@ -2,68 +2,75 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Heart, MapPin, Check } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { TipCard } from "@/components/TipCard";
-import { CITIES, TIPS, CHECKLIST } from "@/lib/thai-data";
-import { useSavedTips, useCompletedChallenges, useChecklist } from "@/lib/storage";
+import { CITIES, COUNTRIES, TIPS, CHECKLIST } from "@/lib/thai-data";
+import { useSavedTips, useCompletedChallenges, useChecklist, useSelectedCountry } from "@/lib/storage";
+import { Chip, Scroller } from "./explore";
 
 export const Route = createFileRoute("/trip")({
   head: () => ({
     meta: [
-      { title: "Mon voyage — ThaiTips" },
-      { name: "description", content: "Tes favoris, ton mini itinéraire et ta checklist avant départ." },
+      { title: "Mon voyage — TripTips" },
+      { name: "description", content: "Tes favoris, ton mini itinéraire et ta checklist par pays." },
     ],
   }),
   component: TripPage,
 });
 
 function TripPage() {
+  const [country, setCountry] = useSelectedCountry();
   const [saved] = useSavedTips();
   const [done] = useCompletedChallenges();
   const [checked, setChecked] = useChecklist();
-  const savedTips = TIPS.filter((t) => saved.includes(t.id));
+  const currentCountry = COUNTRIES.find((c) => c.slug === country) ?? COUNTRIES[0];
 
-  const itinerary = CITIES.map((c) => ({
+  const savedTips = TIPS.filter((t) => saved.includes(t.id));
+  const checklist = CHECKLIST.filter((c) => c.country === country);
+  const countryCities = CITIES.filter((c) => c.country === country);
+
+  const itinerary = countryCities.map((c) => ({
     city: c,
     items: savedTips.filter((t) => t.city === c.slug),
   })).filter((b) => b.items.length > 0);
 
-  const checkPct = Math.round((checked.length / CHECKLIST.length) * 100);
+  const countryChecked = checklist.filter((it) => checked.includes(it.id)).length;
+  const checkPct = checklist.length ? Math.round((countryChecked / checklist.length) * 100) : 0;
 
   return (
     <AppShell>
       <header
         className="relative overflow-hidden rounded-b-[2.5rem] px-5 pb-7 pt-10 text-white"
-        style={{
-          background:
-            "linear-gradient(135deg, var(--color-coral), var(--color-gold))",
-        }}
+        style={{ background: "linear-gradient(135deg, var(--color-coral), var(--color-gold))" }}
       >
         <div className="flex items-center gap-3">
           <div className="grid h-14 w-14 place-items-center rounded-2xl bg-white/20 text-3xl">❤️</div>
           <div>
             <h1 className="text-2xl font-black leading-tight">Mon voyage</h1>
             <p className="text-sm opacity-90">
-              {savedTips.length} favori{savedTips.length > 1 ? "s" : ""} · {done.length} défi{done.length > 1 ? "s" : ""} · {checked.length}/{CHECKLIST.length} prêt
+              {currentCountry.flag} {savedTips.length} favori{savedTips.length > 1 ? "s" : ""} · {done.length} défi{done.length > 1 ? "s" : ""} · {countryChecked}/{checklist.length} prêt
             </p>
           </div>
         </div>
       </header>
 
-      <section className="px-5 pt-6">
+      <div className="px-5 pt-4">
+        <Scroller>
+          {COUNTRIES.map((c) => (
+            <Chip key={c.slug} label={`${c.flag} ${c.name}`} active={country === c.slug} onClick={() => setCountry(c.slug)} />
+          ))}
+        </Scroller>
+      </div>
+
+      <section className="px-5 pt-5">
         <div className="rounded-3xl border border-border bg-card p-4 shadow-sm">
           <div className="mb-3 flex items-end justify-between">
-            <h2 className="text-base font-bold">✅ Checklist avant départ</h2>
-            <span className="text-xs font-bold" style={{ color: "var(--color-palm)" }}>
-              {checkPct}%
-            </span>
+            <h2 className="text-base font-bold">✅ Checklist — {currentCountry.name}</h2>
+            <span className="text-xs font-bold" style={{ color: "var(--color-palm)" }}>{checkPct}%</span>
           </div>
           <div className="mb-3 h-2 w-full overflow-hidden rounded-full bg-secondary">
-            <div
-              className="h-full rounded-full transition-all duration-300"
-              style={{ width: `${checkPct}%`, background: "var(--color-palm)" }}
-            />
+            <div className="h-full rounded-full transition-all duration-300" style={{ width: `${checkPct}%`, background: "var(--color-palm)" }} />
           </div>
           <ul className="space-y-1.5">
-            {CHECKLIST.map((it) => {
+            {checklist.map((it) => {
               const on = checked.includes(it.id);
               return (
                 <li key={it.id}>
@@ -113,18 +120,19 @@ function TripPage() {
           <p className="mt-1 text-xs text-muted-foreground">
             Appuie sur le marque-page d'un bon plan pour le retrouver ici.
           </p>
-          <Link
-            to="/explore"
-            className="mt-4 inline-block rounded-full px-5 py-2 text-sm font-bold text-white"
-            style={{ background: "var(--color-coral)" }}
-          >
+          <Link to="/explore" className="mt-4 inline-block rounded-full px-5 py-2 text-sm font-bold text-white" style={{ background: "var(--color-coral)" }}>
             Découvrir des plans
           </Link>
         </div>
       ) : (
         <>
           <section className="px-5 pt-6">
-            <h2 className="mb-3 text-lg font-bold">Mini itinéraire</h2>
+            <h2 className="mb-3 text-lg font-bold">Mini itinéraire — {currentCountry.name}</h2>
+            {itinerary.length === 0 && (
+              <p className="rounded-2xl border border-dashed border-border p-5 text-center text-xs text-muted-foreground">
+                Pas de favori dans ce pays.
+              </p>
+            )}
             <div className="space-y-4">
               {itinerary.map((b) => (
                 <div key={b.city.slug} className="rounded-3xl border border-border bg-card p-4 shadow-sm">
@@ -138,10 +146,7 @@ function TripPage() {
                   <ul className="space-y-1.5">
                     {b.items.map((t, i) => (
                       <li key={t.id} className="flex items-start gap-2 text-sm">
-                        <span
-                          className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-bold text-white"
-                          style={{ background: "var(--color-coral)" }}
-                        >
+                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-bold text-white" style={{ background: "var(--color-coral)" }}>
                           {i + 1}
                         </span>
                         <span className="min-w-0 flex-1">
@@ -160,7 +165,7 @@ function TripPage() {
           </section>
 
           <section className="px-5 pt-6">
-            <h2 className="mb-3 text-lg font-bold">Tes favoris</h2>
+            <h2 className="mb-3 text-lg font-bold">Tous tes favoris</h2>
             <div className="space-y-4">
               {savedTips.map((t) => (
                 <TipCard key={t.id} tip={t} />
