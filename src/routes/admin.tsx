@@ -53,9 +53,12 @@ function AdminPage() {
 
   const moderate = async (id: string, status: "approved" | "rejected") => {
     setBusy(id);
-    await supabase.from("scam_reports").update({ status }).eq("id", id);
-    setBusy(null);
-    void load();
+    try {
+      await moderateScamReport({ data: { id, status } });
+    } finally {
+      setBusy(null);
+      void load();
+    }
   };
 
   if (loading || !isAdmin) {
