@@ -2,12 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { TipCard } from "@/components/TipCard";
-import { CATEGORIES, CITIES, TIPS, type Category } from "@/lib/thai-data";
+import { CATEGORIES, CITIES, PROFILES, TIPS, type Category } from "@/lib/thai-data";
+import { useProfile, useSelectedCity } from "@/lib/storage";
 
 export const Route = createFileRoute("/explore")({
   head: () => ({
     meta: [
-      { title: "Explore — ThaiTips" },
+      { title: "Explorer — ThaiTips" },
       { name: "description", content: "Explore tous les bons plans Thaïlande par catégorie et par ville." },
     ],
   }),
@@ -15,18 +16,36 @@ export const Route = createFileRoute("/explore")({
 });
 
 function Explore() {
-  const [city, setCity] = useState<string | "all">("all");
+  const [savedCity] = useSelectedCity();
+  const [profile] = useProfile();
+  const [city, setCity] = useState<string | "all">(savedCity ?? "all");
   const [cat, setCat] = useState<Category | "all">("all");
 
-  const filtered = TIPS.filter(
-    (t) => (city === "all" || t.city === city) && (cat === "all" || t.category === cat),
-  );
+  const profileObj = PROFILES.find((p) => p.id === profile);
+
+  const filtered = TIPS.filter((t) => {
+    if (city !== "all" && t.city !== city) return false;
+    if (cat !== "all" && t.category !== cat) return false;
+    return true;
+  }).sort((a, b) => {
+    // priorité au profil
+    if (profileObj) {
+      const aMatch = profileObj.cats.includes(a.category) ? 1 : 0;
+      const bMatch = profileObj.cats.includes(b.category) ? 1 : 0;
+      if (aMatch !== bMatch) return bMatch - aMatch;
+    }
+    return b.rating - a.rating;
+  });
 
   return (
     <AppShell>
       <header className="px-5 pb-4 pt-10">
-        <h1 className="text-2xl font-black">Explore</h1>
-        <p className="text-sm text-muted-foreground">Filtre par ville et envie du moment.</p>
+        <h1 className="text-2xl font-black">Explorer</h1>
+        <p className="text-sm text-muted-foreground">
+          {profileObj
+            ? `Triés pour profil ${profileObj.emoji} ${profileObj.label.toLowerCase()}.`
+            : "Filtre par ville et envie du moment."}
+        </p>
       </header>
 
       <div className="space-y-3 px-5">

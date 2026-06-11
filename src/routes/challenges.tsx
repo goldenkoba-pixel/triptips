@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Trophy } from "lucide-react";
+import { Check, Lock } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
-import { CHALLENGES } from "@/lib/thai-data";
+import { CHALLENGES, BADGES } from "@/lib/thai-data";
 import { useCompletedChallenges } from "@/lib/storage";
 
 export const Route = createFileRoute("/challenges")({
   head: () => ({
     meta: [
-      { title: "Défis — ThaiTips" },
-      { name: "description", content: "Relève des défis voyageurs et gagne des badges en Thaïlande." },
+      { title: "Défis & badges — ThaiTips" },
+      { name: "description", content: "Relève des défis voyageurs et débloque des badges en Thaïlande." },
     ],
   }),
   component: ChallengesPage,
@@ -26,7 +26,7 @@ function ChallengesPage() {
         className="relative overflow-hidden rounded-b-[2.5rem] px-5 pb-7 pt-10 text-white"
         style={{
           background:
-            "linear-gradient(135deg, var(--color-jungle), var(--color-teal))",
+            "linear-gradient(135deg, var(--color-palm), var(--color-lagoon))",
         }}
       >
         <div className="flex items-center gap-3">
@@ -39,15 +39,49 @@ function ChallengesPage() {
           </div>
         </div>
         <div className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-white/25">
-          <div
-            className="h-full rounded-full bg-white transition-all duration-500"
-            style={{ width: `${pct}%` }}
-          />
+          <div className="h-full rounded-full bg-white transition-all duration-500" style={{ width: `${pct}%` }} />
         </div>
         <p className="mt-1.5 text-xs font-semibold opacity-90">{pct}% du voyage complété</p>
       </header>
 
-      <section className="space-y-3 px-5 pt-5">
+      <section className="px-5 pt-6">
+        <h2 className="mb-3 text-lg font-bold">Tes badges</h2>
+        <div className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {BADGES.map((b) => {
+            const unlocked = earned >= b.threshold;
+            return (
+              <div
+                key={b.id}
+                className="shrink-0 rounded-3xl border border-border p-3 text-center shadow-sm"
+                style={{
+                  width: 120,
+                  background: unlocked ? "var(--color-card)" : "color-mix(in oklab, var(--color-muted) 80%, transparent)",
+                  opacity: unlocked ? 1 : 0.65,
+                }}
+              >
+                <div
+                  className="mx-auto grid h-14 w-14 place-items-center rounded-full text-3xl"
+                  style={{
+                    background: unlocked
+                      ? `color-mix(in oklab, ${b.color} 30%, transparent)`
+                      : "var(--color-secondary)",
+                    boxShadow: unlocked ? `0 8px 18px -10px ${b.color}` : "none",
+                  }}
+                >
+                  {unlocked ? b.emoji : <Lock className="h-5 w-5 text-muted-foreground" />}
+                </div>
+                <p className="mt-2 text-xs font-bold leading-tight">{b.title}</p>
+                <p className="text-[10px] text-muted-foreground">
+                  {unlocked ? b.desc : `${b.threshold} pts`}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="space-y-3 px-5 pt-6">
+        <h2 className="text-lg font-bold">Défis</h2>
         {CHALLENGES.map((c) => {
           const completed = done.includes(c.id);
           return (
@@ -64,11 +98,11 @@ function ChallengesPage() {
                 className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-3xl"
                 style={{
                   background: completed
-                    ? "color-mix(in oklab, var(--color-jungle) 22%, transparent)"
+                    ? "color-mix(in oklab, var(--color-palm) 22%, transparent)"
                     : "color-mix(in oklab, var(--color-gold) 18%, transparent)",
                 }}
               >
-                {completed ? <Check className="h-7 w-7" style={{ color: "var(--color-jungle)" }} strokeWidth={3} /> : c.emoji}
+                {completed ? <Check className="h-7 w-7" style={{ color: "var(--color-palm)" }} strokeWidth={3} /> : c.emoji}
               </div>
               <div className="min-w-0 flex-1">
                 <h3
@@ -95,10 +129,6 @@ function ChallengesPage() {
           );
         })}
       </section>
-
-      <div className="px-5 pt-6 text-center text-xs text-muted-foreground">
-        <Trophy className="mx-auto mb-1 h-4 w-4" /> Tape un défi pour le marquer comme accompli.
-      </div>
     </AppShell>
   );
 }

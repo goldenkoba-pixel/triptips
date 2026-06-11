@@ -33,11 +33,16 @@
   --color-ring: var(--ring);
   --color-coral: var(--coral);
   --color-coral-foreground: var(--coral-foreground);
+  --color-lagoon: var(--lagoon);
+  --color-lagoon-foreground: var(--lagoon-foreground);
   --color-teal: var(--teal);
   --color-teal-foreground: var(--teal-foreground);
+  --color-palm: var(--palm);
+  --color-palm-foreground: var(--palm-foreground);
+  --color-jungle: var(--jungle);
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
-  --color-jungle: var(--jungle);
+  --color-sand: var(--sand);
   --color-sunset: var(--sunset);
   --font-display: "Fraunces", "Georgia", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
@@ -45,35 +50,45 @@
 
 :root {
   --radius: 1rem;
-  --background: oklch(0.985 0.012 90);
-  --foreground: oklch(0.22 0.04 30);
+  /* sable warm background */
+  --background: oklch(0.975 0.018 80);
+  --foreground: oklch(0.22 0.03 200);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.04 30);
+  --card-foreground: oklch(0.22 0.03 200);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.04 30);
-  --primary: oklch(0.68 0.19 32);
+  --popover-foreground: oklch(0.22 0.03 200);
+  /* corail doux */
+  --primary: oklch(0.72 0.15 30);
   --primary-foreground: oklch(0.99 0.01 90);
-  --secondary: oklch(0.94 0.04 80);
-  --secondary-foreground: oklch(0.3 0.06 40);
-  --muted: oklch(0.95 0.02 80);
-  --muted-foreground: oklch(0.5 0.03 40);
-  --accent: oklch(0.72 0.13 180);
-  --accent-foreground: oklch(0.15 0.02 200);
-  --destructive: oklch(0.6 0.22 25);
+  /* sable plus saturé */
+  --secondary: oklch(0.93 0.035 80);
+  --secondary-foreground: oklch(0.3 0.04 200);
+  --muted: oklch(0.95 0.018 80);
+  --muted-foreground: oklch(0.5 0.025 200);
+  /* bleu lagon */
+  --accent: oklch(0.72 0.11 210);
+  --accent-foreground: oklch(0.15 0.04 220);
+  --destructive: oklch(0.62 0.22 25);
   --destructive-foreground: oklch(0.99 0 0);
   --border: oklch(0.9 0.02 80);
   --input: oklch(0.92 0.02 80);
-  --ring: oklch(0.68 0.19 32);
+  --ring: oklch(0.72 0.15 30);
 
-  --coral: oklch(0.7 0.18 30);
+  --coral: oklch(0.74 0.14 28);
   --coral-foreground: oklch(0.99 0.01 90);
-  --teal: oklch(0.65 0.12 190);
+  --lagoon: oklch(0.68 0.12 215);
+  --lagoon-foreground: oklch(0.99 0 0);
+  --teal: oklch(0.68 0.12 200);
   --teal-foreground: oklch(0.99 0 0);
-  --gold: oklch(0.82 0.14 85);
+  --palm: oklch(0.58 0.13 150);
+  --palm-foreground: oklch(0.99 0.01 80);
+  --jungle: oklch(0.5 0.11 155);
+  --gold: oklch(0.84 0.13 85);
   --gold-foreground: oklch(0.25 0.05 60);
-  --jungle: oklch(0.55 0.13 155);
-  --sunset: oklch(0.75 0.16 55);
+  --sand: oklch(0.93 0.04 80);
+  --sunset: oklch(0.78 0.14 50);
 }
+
 
 .dark {
   --background: oklch(0.2 0.02 30);
