@@ -249,7 +249,8 @@ export type UsefulApp = {
 };
 
 export const USEFUL_APPS: UsefulApp[] = [
-  { name: "Grab", emoji: "🚖", desc: "Taxi, scooter & livraison food. Le Uber d'Asie.", category: "Transport" },
+  { name: "Grab", emoji: "🚖", desc: "Taxi, scooter & livraison food. Le Uber d'Asie. Pratique partout.", category: "Transport" },
+  { name: "LINE MAN", emoji: "🛵", desc: "Concurrent direct de Grab, souvent moins cher (taxi, food, courses). 100% local thaï.", category: "Transport" },
   { name: "Bolt", emoji: "⚡", desc: "Alternative à Grab, souvent moins cher à Bangkok & Phuket.", category: "Transport" },
   { name: "Agoda", emoji: "🏨", desc: "Réservation hôtels, leader local avec meilleurs prix Asie.", category: "Hébergement" },
   { name: "12Go Asia", emoji: "🚌", desc: "Trains, bus, ferries, vols intérieurs en 1 appli.", category: "Transport" },
@@ -326,7 +327,7 @@ export const SAFETY_TIPS: SafetyTip[] = [
 export type ChecklistItem = { id: string; label: string; cat: string };
 export const CHECKLIST: ChecklistItem[] = [
   { id: "ck1", label: "Acheter une eSIM (Airalo)", cat: "Connectivité" },
-  { id: "ck2", label: "Installer Grab + Bolt", cat: "Transport" },
+  { id: "ck2", label: "Installer Grab + LINE MAN + Bolt", cat: "Transport" },
   { id: "ck3", label: "Installer Agoda + 12Go", cat: "Réservations" },
   { id: "ck4", label: "Télécharger Google Translate (pack thaï offline)", cat: "Traduction" },
   { id: "ck5", label: "Carte sans frais (Wise / Revolut)", cat: "Argent" },
