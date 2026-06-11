@@ -399,6 +399,60 @@ export const CITIES: City[] = [
       apps: ["inDrive", "Careem", "Glovo"],
     },
   },
+  {
+    slug: "fes", country: "morocco",
+    name: "Fès", emoji: "🕌", tagline: "Capitale spirituelle",
+    vibe: "Plus grande médina piétonne au monde, tanneries",
+    gradient: "from-gold to-coral",
+    lat: 34.0181, lng: -5.0078,
+    budgetPerDay: { backpacker: "280 MAD", mid: "750 MAD", comfort: "1800 MAD+" },
+    neighborhoods: [
+      { name: "Fès el-Bali", desc: "Médina UNESCO, dédale 9000 ruelles", emoji: "🌀" },
+      { name: "Ville nouvelle", desc: "Cafés, restos modernes", emoji: "☕" },
+    ],
+    practical: {
+      transport: "Petit taxi rouge avec compteur. Médina = à pied.",
+      payment: "Cash. Cartes en riads haut de gamme.",
+      internet: "4G correcte. eSIM Inwi recommandée.",
+      apps: ["Careem", "inDrive", "Maps.me"],
+    },
+  },
+  {
+    slug: "chefchaouen", country: "morocco",
+    name: "Chefchaouen", emoji: "💙", tagline: "Perle bleue du Rif",
+    vibe: "Ruelles bleues, montagne, ambiance hippie",
+    gradient: "from-lagoon to-teal",
+    lat: 35.1715, lng: -5.2696,
+    budgetPerDay: { backpacker: "250 MAD", mid: "650 MAD", comfort: "1500 MAD+" },
+    neighborhoods: [
+      { name: "Médina bleue", desc: "Place Outa el Hammam, photos", emoji: "📸" },
+      { name: "Ras El Maa", desc: "Cascade et lavoir traditionnel", emoji: "💧" },
+    ],
+    practical: {
+      transport: "Tout à pied. Grand taxi pour rejoindre Tanger.",
+      payment: "Cash uniquement dans la médina.",
+      internet: "4G ok mais réseau parfois faible.",
+      apps: ["Maps.me", "Booking"],
+    },
+  },
+  {
+    slug: "essaouira", country: "morocco",
+    name: "Essaouira", emoji: "🌬️", tagline: "Cité des alizés",
+    vibe: "Port de pêche, remparts, surf, gnaoua",
+    gradient: "from-lagoon to-coral",
+    lat: 31.5085, lng: -9.7595,
+    budgetPerDay: { backpacker: "280 MAD", mid: "700 MAD", comfort: "1700 MAD+" },
+    neighborhoods: [
+      { name: "Médina fortifiée", desc: "Souks, galeries d'art, riads", emoji: "🏰" },
+      { name: "Plage / Port", desc: "Kitesurf, poissons grillés", emoji: "🐟" },
+    ],
+    practical: {
+      transport: "Tout à pied. CTM/Supratours depuis Marrakech (3h).",
+      payment: "Cash + cartes en restos touristiques.",
+      internet: "4G correcte.",
+      apps: ["CTM", "Booking", "Maps.me"],
+    },
+  },
 
   // ============ TURQUIE (preview) ============
   {
@@ -438,6 +492,63 @@ export const CITIES: City[] = [
       apps: ["Booking", "Maps.me"],
     },
   },
+  {
+    slug: "antalya", country: "turkey",
+    name: "Antalya", emoji: "🏖️", tagline: "Riviera turque",
+    vibe: "Plages, vieille ville Kaleiçi, ruines lyciennes",
+    gradient: "from-lagoon to-teal",
+    lat: 36.8969, lng: 30.7133,
+    budgetPerDay: { backpacker: "650 TL", mid: "1700 TL", comfort: "4000 TL+" },
+    neighborhoods: [
+      { name: "Kaleiçi", desc: "Vieille ville ottomane, port", emoji: "⛵" },
+      { name: "Konyaaltı", desc: "Grande plage, palmiers", emoji: "🌴" },
+      { name: "Lara", desc: "Hôtels resorts, plage de sable", emoji: "🏨" },
+    ],
+    practical: {
+      transport: "Tramway centre + bus. BiTaksi pour la nuit.",
+      payment: "Cartes partout. Cash en bazars.",
+      internet: "4G excellente.",
+      apps: ["BiTaksi", "Bolt", "Yemeksepeti"],
+    },
+  },
+  {
+    slug: "izmir", country: "turkey",
+    name: "Izmir", emoji: "🌊", tagline: "Perle égéenne",
+    vibe: "Côte égéenne, Éphèse, ambiance détendue",
+    gradient: "from-lagoon to-coral",
+    lat: 38.4237, lng: 27.1428,
+    budgetPerDay: { backpacker: "600 TL", mid: "1600 TL", comfort: "3800 TL+" },
+    neighborhoods: [
+      { name: "Alsancak", desc: "Bars, restos, front de mer", emoji: "🍷" },
+      { name: "Konak", desc: "Tour horloge, bazar Kemeraltı", emoji: "🕰️" },
+    ],
+    practical: {
+      transport: "Métro + ferry baie. Bolt facile.",
+      payment: "Cartes partout.",
+      internet: "4G top.",
+      apps: ["Bolt", "BiTaksi", "Yemeksepeti"],
+    },
+  },
+  {
+    slug: "bodrum", country: "turkey",
+    name: "Bodrum", emoji: "⛵", tagline: "Saint-Tropez turc",
+    vibe: "Marinas, beach clubs, villages blancs",
+    gradient: "from-sunset to-coral",
+    lat: 37.0344, lng: 27.4305,
+    budgetPerDay: { backpacker: "700 TL", mid: "2000 TL", comfort: "5500 TL+" },
+    neighborhoods: [
+      { name: "Bodrum centre", desc: "Château, port, vie nocturne", emoji: "🏰" },
+      { name: "Yalıkavak", desc: "Marina chic, beach clubs", emoji: "🛥️" },
+    ],
+    practical: {
+      transport: "Dolmuş entre villages. Voiture conseillée.",
+      payment: "Cartes partout.",
+      internet: "4G correcte.",
+      apps: ["Bolt", "Booking"],
+    },
+  },
+
+
 
   // ============ INDONÉSIE (preview) ============
   {
@@ -477,6 +588,45 @@ export const CITIES: City[] = [
       apps: ["Gojek", "Grab", "Traveloka"],
     },
   },
+  {
+    slug: "yogyakarta", country: "indonesia",
+    name: "Yogyakarta", emoji: "🛕", tagline: "Cœur culturel de Java",
+    vibe: "Borobudur, Prambanan, batik, palais du Sultan",
+    gradient: "from-gold to-coral",
+    lat: -7.7956, lng: 110.3695,
+    budgetPerDay: { backpacker: "300k IDR", mid: "750k IDR", comfort: "1.8M IDR+" },
+    neighborhoods: [
+      { name: "Malioboro", desc: "Rue mythique, batik, food", emoji: "🛍️" },
+      { name: "Prawirotaman", desc: "Hôtels, cafés expats", emoji: "☕" },
+    ],
+    practical: {
+      transport: "Gojek/Grab moto. Scooter loué pour temples.",
+      payment: "Cash. Cartes en chaînes.",
+      internet: "4G très bonne.",
+      apps: ["Gojek", "Grab", "Traveloka"],
+    },
+  },
+  {
+    slug: "lombok", country: "indonesia",
+    name: "Lombok", emoji: "🏝️", tagline: "Voisine sauvage de Bali",
+    vibe: "Plages désertes, surf, Mont Rinjani, Gilis",
+    gradient: "from-lagoon to-palm",
+    lat: -8.6500, lng: 116.3242,
+    budgetPerDay: { backpacker: "350k IDR", mid: "900k IDR", comfort: "2.2M IDR+" },
+    neighborhoods: [
+      { name: "Kuta Lombok", desc: "Surf, plages turquoise", emoji: "🏄" },
+      { name: "Gili Trawangan", desc: "Île festive, snorkel", emoji: "🐠" },
+      { name: "Senggigi", desc: "Côte ouest, calme", emoji: "🌅" },
+    ],
+    practical: {
+      transport: "Scooter indispensable. Ferry pour Gilis.",
+      payment: "Cash sur les Gilis (pas d'ATM fiables).",
+      internet: "4G ok côte ouest, faible Rinjani.",
+      apps: ["Gojek", "Grab", "Booking"],
+    },
+  },
+
+
 
   // ============ VIETNAM (preview) ============
   {
@@ -515,6 +665,60 @@ export const CITIES: City[] = [
       apps: ["Grab", "Be", "ShopeeFood"],
     },
   },
+  {
+    slug: "hoi-an", country: "vietnam",
+    name: "Hội An", emoji: "🏮", tagline: "Ville aux lanternes",
+    vibe: "Vieille ville UNESCO, tailleurs, plage An Bang",
+    gradient: "from-gold to-coral",
+    lat: 15.8801, lng: 108.3380,
+    budgetPerDay: { backpacker: "350k VND", mid: "900k VND", comfort: "2.2M VND+" },
+    neighborhoods: [
+      { name: "Vieille ville", desc: "Lanternes, pont japonais", emoji: "🏮" },
+      { name: "An Bang", desc: "Plage, cafés, surf léger", emoji: "🏖️" },
+    ],
+    practical: {
+      transport: "Vélo gratuit dans hôtels. Grab moto.",
+      payment: "Cash + cartes en restos touristiques.",
+      internet: "4G excellente.",
+      apps: ["Grab", "Booking", "12Go Asia"],
+    },
+  },
+  {
+    slug: "da-nang", country: "vietnam",
+    name: "Đà Nẵng", emoji: "🌉", tagline: "Plage et pont du dragon",
+    vibe: "My Khe Beach, Ba Na Hills, gastronomie centre",
+    gradient: "from-lagoon to-teal",
+    lat: 16.0544, lng: 108.2022,
+    budgetPerDay: { backpacker: "400k VND", mid: "1M VND", comfort: "2.5M VND+" },
+    neighborhoods: [
+      { name: "My An / My Khe", desc: "Plage, hôtels, expats", emoji: "🏖️" },
+      { name: "Han River", desc: "Pont du dragon, vie nocturne", emoji: "🐉" },
+    ],
+    practical: {
+      transport: "Grab partout. Scooter pour Hai Van Pass.",
+      payment: "Cash + cartes en chaînes.",
+      internet: "Viettel 4G top.",
+      apps: ["Grab", "Be", "Booking"],
+    },
+  },
+  {
+    slug: "ha-long", country: "vietnam",
+    name: "Baie d'Ha Long", emoji: "⛰️", tagline: "Karsts émeraudes",
+    vibe: "Croisières, kayak, grottes, jonques",
+    gradient: "from-jungle to-lagoon",
+    lat: 20.9101, lng: 107.1839,
+    budgetPerDay: { backpacker: "1.5M VND (croisière)", mid: "3M VND", comfort: "8M VND+" },
+    neighborhoods: [
+      { name: "Bai Chay", desc: "Port d'embarquement, hôtels", emoji: "⛵" },
+      { name: "Cat Ba", desc: "Île, base alternative moins chère", emoji: "🏝️" },
+    ],
+    practical: {
+      transport: "Bus/limousine depuis Hanoi (2h30 autoroute).",
+      payment: "Cash. Croisières prépayées en ligne.",
+      internet: "4G correcte à terre, faible en mer.",
+      apps: ["12Go Asia", "Booking", "Klook"],
+    },
+  },
 
   // ============ ÉGYPTE (preview) ============
   {
@@ -534,6 +738,60 @@ export const CITIES: City[] = [
       payment: "Cash. ATM ok mais frais.",
       internet: "Vodafone SIM ~200 EGP avec data.",
       apps: ["Uber", "Careem", "Talabat", "Maps.me"],
+    },
+  },
+  {
+    slug: "louxor", country: "egypt",
+    name: "Louxor", emoji: "🏛️", tagline: "Plus grand musée à ciel ouvert",
+    vibe: "Karnak, Vallée des Rois, Nil, felouques",
+    gradient: "from-gold to-coral",
+    lat: 25.6872, lng: 32.6396,
+    budgetPerDay: { backpacker: "400 EGP", mid: "1200 EGP", comfort: "3500 EGP+" },
+    neighborhoods: [
+      { name: "Rive Est", desc: "Karnak, Louxor, hôtels Nil", emoji: "🌅" },
+      { name: "Rive Ouest", desc: "Vallée des Rois, Memnon", emoji: "👑" },
+    ],
+    practical: {
+      transport: "Calèche, ferry public 5 EGP, Uber limité.",
+      payment: "Cash uniquement souvent.",
+      internet: "4G correcte centre, faible nécropoles.",
+      apps: ["Uber", "Maps.me", "Booking"],
+    },
+  },
+  {
+    slug: "hurghada", country: "egypt",
+    name: "Hurghada", emoji: "🤿", tagline: "Mer Rouge plongée",
+    vibe: "Récifs coralliens, resorts, kitesurf",
+    gradient: "from-lagoon to-teal",
+    lat: 27.2579, lng: 33.8116,
+    budgetPerDay: { backpacker: "500 EGP", mid: "1400 EGP", comfort: "4000 EGP+" },
+    neighborhoods: [
+      { name: "Sahl Hasheesh", desc: "Resorts haut de gamme", emoji: "🏨" },
+      { name: "El Dahar", desc: "Vieille ville, vie locale", emoji: "🕌" },
+    ],
+    practical: {
+      transport: "Microbus 5 EGP, Uber peu présent. Taxis à négocier.",
+      payment: "Cash + cartes dans resorts.",
+      internet: "4G correcte.",
+      apps: ["Booking", "Maps.me", "Talabat"],
+    },
+  },
+  {
+    slug: "alexandrie", country: "egypt",
+    name: "Alexandrie", emoji: "📚", tagline: "Cité méditerranéenne",
+    vibe: "Bibliotheca, citadelle Qaitbay, corniche",
+    gradient: "from-lagoon to-coral",
+    lat: 31.2001, lng: 29.9187,
+    budgetPerDay: { backpacker: "450 EGP", mid: "1300 EGP", comfort: "3500 EGP+" },
+    neighborhoods: [
+      { name: "Corniche", desc: "Front de mer, restos poissons", emoji: "🐟" },
+      { name: "Centre-ville", desc: "Architecture coloniale", emoji: "🏛️" },
+    ],
+    practical: {
+      transport: "Tramway historique, Uber dispo, microbus.",
+      payment: "Cash + cartes en chaînes.",
+      internet: "4G très bonne.",
+      apps: ["Uber", "Careem", "Talabat"],
     },
   },
 ];
