@@ -91,7 +91,7 @@ function ChallengesPage() {
 
       <section className="space-y-3 px-5 pt-6">
         <h2 className="text-lg font-bold">Défis</h2>
-        {CHALLENGES.map((c) => {
+        {challenges.map((c) => {
           const completed = done.includes(c.id);
           return (
             <button
