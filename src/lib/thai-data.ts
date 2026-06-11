@@ -842,6 +842,188 @@ export const CITIES: City[] = [
       apps: ["Uber", "Careem", "Talabat"],
     },
   },
+
+  // ============ TUNISIE (preview) ============
+  {
+    slug: "tunis", country: "tunisia",
+    name: "Tunis", emoji: "🕌", tagline: "Médina & Carthage",
+    vibe: "Médina UNESCO, Sidi Bou Saïd, ruines romaines",
+    gradient: "from-lagoon to-teal",
+    lat: 36.8065, lng: 10.1815,
+    budgetPerDay: { backpacker: "60 TND", mid: "160 TND", comfort: "400 TND+" },
+    neighborhoods: [
+      { name: "Médina", desc: "Souks, Zitouna, ruelles ottomanes", emoji: "🕌" },
+      { name: "Sidi Bou Saïd", desc: "Village bleu et blanc face à la mer", emoji: "💙" },
+      { name: "La Marsa / Gammarth", desc: "Plages, cafés branchés", emoji: "🏖️" },
+    ],
+    practical: {
+      transport: "Bolt à Tunis. Métro léger (TGM) vers Carthage et Marsa.",
+      payment: "Cash roi. CB ok en hôtels/grandes surfaces. ATM partout.",
+      internet: "eSIM limitée — SIM Ooredoo/Orange à l'aéroport (~20 TND).",
+      apps: ["Bolt", "Glovo", "Booking", "Google Translate"],
+    },
+  },
+  {
+    slug: "djerba", country: "tunisia",
+    name: "Djerba", emoji: "🏝️", tagline: "Île douce du Sud",
+    vibe: "Plages, synagogue Ghriba, street art à Erriadh",
+    gradient: "from-gold to-coral",
+    lat: 33.8076, lng: 10.8451,
+    budgetPerDay: { backpacker: "70 TND", mid: "180 TND", comfort: "450 TND+" },
+    neighborhoods: [
+      { name: "Houmt Souk", desc: "Capitale, marchés, restos de poisson", emoji: "🐟" },
+      { name: "Erriadh (Djerbahood)", desc: "Village peint par 150 street artistes", emoji: "🎨" },
+      { name: "Zone touristique", desc: "Resorts, plages de sable fin", emoji: "🌴" },
+    ],
+    practical: {
+      transport: "Louhage (taxi collectif) ou voiture de location.",
+      payment: "Cash. Hôtels acceptent CB.",
+      internet: "4G correcte en ville, plus faible côté plages sud.",
+      apps: ["Bolt", "Booking", "Maps.me"],
+    },
+  },
+
+  // ============ INDE (preview) ============
+  {
+    slug: "delhi", country: "india",
+    name: "Delhi", emoji: "🛺", tagline: "Capitale chaotique",
+    vibe: "Old Delhi, Fort Rouge, contrastes XXL",
+    gradient: "from-sunset to-coral",
+    lat: 28.6139, lng: 77.209,
+    budgetPerDay: { backpacker: "1500 INR", mid: "4000 INR", comfort: "10000 INR+" },
+    neighborhoods: [
+      { name: "Old Delhi", desc: "Chandni Chowk, Jama Masjid, street food", emoji: "🍛" },
+      { name: "Connaught Place", desc: "Centre colonial, restos, shopping", emoji: "🛍️" },
+      { name: "Hauz Khas", desc: "Lac, ruines, cafés branchés", emoji: "☕" },
+    ],
+    practical: {
+      transport: "Métro Delhi excellent. Uber/Ola partout. Évite tuk-tuks sans compteur.",
+      payment: "UPI roi (Paytm/PhonePe). Cash pour rickshaws. CB en mall.",
+      internet: "Airtel/Jio SIM ~500 INR avec passeport. 4G ultra rapide.",
+      apps: ["Uber", "Ola", "Zomato", "Swiggy", "IRCTC"],
+    },
+  },
+  {
+    slug: "goa", country: "india",
+    name: "Goa", emoji: "🏖️", tagline: "Plages et héritage portugais",
+    vibe: "Plages, marchés hippies, églises baroques",
+    gradient: "from-palm to-jungle",
+    lat: 15.2993, lng: 74.124,
+    budgetPerDay: { backpacker: "1200 INR", mid: "3500 INR", comfort: "9000 INR+" },
+    neighborhoods: [
+      { name: "Nord (Anjuna, Vagator)", desc: "Vie nocturne, marchés hippies", emoji: "🎵" },
+      { name: "Sud (Palolem, Agonda)", desc: "Plages calmes, familles", emoji: "🌴" },
+      { name: "Panjim", desc: "Vieille ville Latin Quarter portugais", emoji: "⛪" },
+    ],
+    practical: {
+      transport: "Scooter quasi indispensable (~400 INR/j). GoaMiles app pour taxi.",
+      payment: "Cash + UPI. Shacks acceptent rarement la CB.",
+      internet: "Jio fiable. Coworkings à Anjuna/Assagao.",
+      apps: ["GoaMiles", "Uber", "Zomato", "Airalo"],
+    },
+  },
+
+  // ============ SÉNÉGAL (preview) ============
+  {
+    slug: "dakar", country: "senegal",
+    name: "Dakar", emoji: "🌊", tagline: "Capitale atlantique",
+    vibe: "Île de Gorée, marchés colorés, scène musicale",
+    gradient: "from-jungle to-palm",
+    lat: 14.7167, lng: -17.4677,
+    budgetPerDay: { backpacker: "15000 XOF", mid: "40000 XOF", comfort: "100000 XOF+" },
+    neighborhoods: [
+      { name: "Plateau", desc: "Centre administratif, marchés, ferry Gorée", emoji: "🏛️" },
+      { name: "Almadies", desc: "Plages, restos, vie nocturne expat", emoji: "🍹" },
+      { name: "Médina", desc: "Populaire, authentique, marché Tilène", emoji: "🛍️" },
+      { name: "Île de Gorée", desc: "Mémoire de l'esclavage, ferry 20 min", emoji: "⛴️" },
+    ],
+    practical: {
+      transport: "Yango/Heetch fiables. Cars rapides locaux pour l'expérience.",
+      payment: "Cash XOF roi. Orange Money omniprésent. CB en hôtels/grandes surfaces.",
+      internet: "Orange/Free SIM à l'aéroport. 4G très correcte.",
+      apps: ["Yango", "Heetch", "Orange Money", "Maps.me"],
+    },
+  },
+  {
+    slug: "saint-louis", country: "senegal",
+    name: "Saint-Louis", emoji: "🎷", tagline: "Ancienne capitale coloniale",
+    vibe: "Île UNESCO, festival jazz, langue de Barbarie",
+    gradient: "from-gold to-sunset",
+    lat: 16.0179, lng: -16.4896,
+    budgetPerDay: { backpacker: "12000 XOF", mid: "30000 XOF", comfort: "80000 XOF+" },
+    neighborhoods: [
+      { name: "Île de Saint-Louis", desc: "Maisons coloniales, ponts, UNESCO", emoji: "🌉" },
+      { name: "Langue de Barbarie", desc: "Village de pêcheurs, plage", emoji: "🎣" },
+      { name: "Sor", desc: "Continent, marché, vie locale", emoji: "🛒" },
+    ],
+    practical: {
+      transport: "Calèche dans l'île. Taxi pour le parc national.",
+      payment: "Cash quasi exclusivement.",
+      internet: "4G ok en ville, faible dans le parc.",
+      apps: ["Maps.me", "Booking", "Orange Money"],
+    },
+  },
+
+  // ============ ESPAGNE (preview) ============
+  {
+    slug: "barcelona", country: "spain",
+    name: "Barcelone", emoji: "🏛️", tagline: "Gaudí & Méditerranée",
+    vibe: "Sagrada Família, tapas, plages urbaines",
+    gradient: "from-gold to-coral",
+    lat: 41.3851, lng: 2.1734,
+    budgetPerDay: { backpacker: "50€", mid: "120€", comfort: "250€+" },
+    neighborhoods: [
+      { name: "Gothic / El Born", desc: "Vieille ville médiévale, bars à tapas", emoji: "🍷" },
+      { name: "Eixample", desc: "Gaudí, shopping, restos chics", emoji: "🏛️" },
+      { name: "Gràcia", desc: "Bohème, places animées, locaux", emoji: "🎭" },
+      { name: "Barceloneta", desc: "Plage, paellas, vibe estivale", emoji: "🏖️" },
+    ],
+    practical: {
+      transport: "Métro TMB excellent. T-casual 10 trajets ~12€.",
+      payment: "CB acceptée partout (sans contact). Cash rarement nécessaire.",
+      internet: "eSIM Airalo/Orange impeccable. 5G partout.",
+      apps: ["TMB", "Cabify", "Free Now", "ElTenedor"],
+    },
+  },
+  {
+    slug: "madrid", country: "spain",
+    name: "Madrid", emoji: "🍷", tagline: "Capitale festive",
+    vibe: "Prado, tapas, terrazas, nightlife XXL",
+    gradient: "from-coral to-sunset",
+    lat: 40.4168, lng: -3.7038,
+    budgetPerDay: { backpacker: "45€", mid: "110€", comfort: "230€+" },
+    neighborhoods: [
+      { name: "Sol / Centro", desc: "Cœur touristique, Plaza Mayor", emoji: "📍" },
+      { name: "La Latina", desc: "Tapas du dimanche, El Rastro", emoji: "🍤" },
+      { name: "Malasaña", desc: "Branchée, bars indie, vintage", emoji: "🎸" },
+      { name: "Chueca", desc: "LGBT-friendly, restos, animation", emoji: "🌈" },
+    ],
+    practical: {
+      transport: "Métro Madrid très fiable. Abono touristique 1-7j.",
+      payment: "CB sans contact partout. Bizum entre locaux.",
+      internet: "Réseau parfait. eSIM Airalo nickel.",
+      apps: ["Metro Madrid", "Cabify", "Free Now", "ElTenedor"],
+    },
+  },
+  {
+    slug: "sevilla", country: "spain",
+    name: "Séville", emoji: "💃", tagline: "Andalousie passionnée",
+    vibe: "Flamenco, Alcázar, orangers et patios",
+    gradient: "from-sunset to-gold",
+    lat: 37.3891, lng: -5.9845,
+    budgetPerDay: { backpacker: "40€", mid: "100€", comfort: "220€+" },
+    neighborhoods: [
+      { name: "Santa Cruz", desc: "Ancien quartier juif, ruelles fleuries", emoji: "🌺" },
+      { name: "Triana", desc: "Berceau du flamenco, tapas authentiques", emoji: "💃" },
+      { name: "Alameda", desc: "Bohème, bars nocturnes", emoji: "🍻" },
+    ],
+    practical: {
+      transport: "Tout à pied. Métro 1 ligne. Vélos Sevici.",
+      payment: "CB partout. Cash pour petits bars.",
+      internet: "5G excellent.",
+      apps: ["Cabify", "Sevici", "ElTenedor"],
+    },
+  },
 ];
 
 export type Category =
