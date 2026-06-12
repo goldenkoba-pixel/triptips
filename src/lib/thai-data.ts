@@ -1140,6 +1140,44 @@ export const CITIES: City[] = [
       apps: ["Cabify", "Sevici", "ElTenedor"],
     },
   },
+  {
+    slug: "valencia", country: "spain",
+    name: "Valence", emoji: "🍊", tagline: "Paella & Cité des Arts",
+    vibe: "Cité des Arts et des Sciences, plage Malvarrosa, paella authentique",
+    gradient: "from-palm to-gold",
+    lat: 39.4699, lng: -0.3763,
+    budgetPerDay: { backpacker: "40€", mid: "100€", comfort: "210€+" },
+    neighborhoods: [
+      { name: "Ciutat Vella", desc: "Vieille ville, cathédrale, Mercado Central", emoji: "🏛️" },
+      { name: "Ruzafa", desc: "Hipster, bars, street art", emoji: "🎨" },
+      { name: "Malvarrosa", desc: "Plage urbaine, paellas en bord de mer", emoji: "🏖️" },
+    ],
+    practical: {
+      transport: "Métro + Valenbisi (vélos). Tout accessible à pied/vélo.",
+      payment: "CB sans contact partout.",
+      internet: "5G excellent.",
+      apps: ["Valenbisi", "Cabify", "EMT Valencia", "ElTenedor"],
+    },
+  },
+  {
+    slug: "granada", country: "spain",
+    name: "Grenade", emoji: "🕌", tagline: "L'Alhambra magique",
+    vibe: "Alhambra, Albaicín, tapas gratuites avec chaque conso",
+    gradient: "from-sunset to-coral",
+    lat: 37.1773, lng: -3.5986,
+    budgetPerDay: { backpacker: "35€", mid: "90€", comfort: "200€+" },
+    neighborhoods: [
+      { name: "Albaicín", desc: "Quartier mauresque, vues sur l'Alhambra", emoji: "🌅" },
+      { name: "Sacromonte", desc: "Grottes flamenco, gitan", emoji: "💃" },
+      { name: "Centro", desc: "Cathédrale, tapas, vie étudiante", emoji: "🍷" },
+    ],
+    practical: {
+      transport: "Tout à pied. Bus C30/C32 pour l'Alhambra.",
+      payment: "CB partout. Cash pour petits bars.",
+      internet: "4G/5G excellent.",
+      apps: ["Cabify", "Alhambra Tickets", "ElTenedor"],
+    },
+  },
 ];
 
 export type Category =
