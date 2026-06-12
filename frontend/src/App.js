@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from "rea
 import { Toaster } from "sonner";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { TripProvider } from "./context/TripContext";
+import { LanguageProvider } from "./context/LanguageContext";
 import { BottomNav } from "./components/BottomNav";
 import AuthCallback from "./pages/AuthCallback";
 import Login from "./pages/Login";
@@ -11,6 +12,8 @@ import Explore from "./pages/Explore";
 import Phrases from "./pages/Phrases";
 import ChatAI from "./pages/ChatAI";
 import Profile from "./pages/Profile";
+import MapPage from "./pages/MapPage";
+import Challenges from "./pages/Challenges";
 
 const Splash = () => (
   <div className="min-h-screen max-w-md mx-auto bg-gradient-to-br from-rose-400 to-orange-400 flex flex-col items-center justify-center gap-3">
@@ -53,6 +56,8 @@ function AppRouter() {
         <Route path="/phrases" element={<Phrases />} />
         <Route path="/chat" element={<ChatAI />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/map" element={<MapPage />} />
+        <Route path="/challenges" element={<Challenges />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
@@ -63,10 +68,12 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <TripProvider>
-          <AppRouter />
-          <Toaster position="top-center" richColors />
-        </TripProvider>
+        <LanguageProvider>
+          <TripProvider>
+            <AppRouter />
+            <Toaster position="top-center" richColors />
+          </TripProvider>
+        </LanguageProvider>
       </AuthProvider>
     </BrowserRouter>
   );

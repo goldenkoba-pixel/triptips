@@ -107,6 +107,19 @@ class TestData:
             if t.get("profiles"):
                 assert "foodie" in t["profiles"]
 
+    def test_list_all_cities_with_coords(self, client):
+        r = client.get(f"{API}/cities")
+        assert r.status_code == 200
+        data = r.json()
+        assert isinstance(data, list)
+        assert len(data) == 110, f"Expected 110 cities, got {len(data)}"
+        missing = [c["name"] for c in data if c.get("lat") is None or c.get("lng") is None]
+        assert not missing, f"Cities without lat/lng: {missing[:10]}"
+        for c in data:
+            assert "_id" not in c
+            assert isinstance(c["lat"], (int, float))
+            assert isinstance(c["lng"], (int, float))
+
     def test_top_cities_sorted(self, client):
         r = client.get(f"{API}/cities/top")
         assert r.status_code == 200
@@ -184,3 +197,106 @@ class TestChat:
 
         # Cleanup
         auth_client.delete(f"{API}/chat/history/{session_id}")
+
+
+# --- Challenges & badges ---
+class TestChallenges:
+    """Reset user state then test progress + unlocking semantics.
+
+    Relies on the seeded user `test-user-tripper`. The fixture clears
+    db.user_events / db.user_badges before the class via a direct mongosh shell
+    is too heavy here — we simply use a fresh ad-hoc user for deterministic tests.
+    """
+
+    @pytest.fixture(scope="class")
+    def fresh_user(self):
+        """Create a brand-new test user + session directly via MongoDB."""
+        from pymongo import MongoClient
+        mongo_url = os.environ.get("MONGO_URL", "mongodb://localhost:27017")
+        db_name = os.environ.get("DB_NAME", "test_database")
+        m = MongoClient(mongo_url)
+        db = m[db_name]
+        uid = f"TEST_chu_{uuid.uuid4().hex[:8]}"
+        token = f"TEST_tok_{uuid.uuid4().hex[:12]}"
+        from datetime import datetime, timedelta, timezone
+        db.users.insert_one({
+            "user_id": uid,
+            "email": f"{uid}@example.com",
+            "name": "Challenge Tester",
+            "picture": "",
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        })
+        db.user_sessions.insert_one({
+            "user_id": uid,
+            "session_token": token,
+            "expires_at": (datetime.now(timezone.utc) + timedelta(days=1)).isoformat(),
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        })
+        yield {"user_id": uid, "token": token}
+        # Cleanup
+        db.users.delete_many({"user_id": uid})
+        db.user_sessions.delete_many({"user_id": uid})
+        db.user_events.delete_many({"user_id": uid})
+        db.user_badges.delete_many({"user_id": uid})
+        m.close()
+
+    @pytest.fixture
+    def cuser(self, fresh_user):
+        s = requests.Session()
+        s.headers.update({"Content-Type": "application/json",
+                          "Authorization": f"Bearer {fresh_user['token']}"})
+        return s
+
+    def test_list_challenges_initial_state(self, cuser):
+        r = cuser.get(f"{API}/challenges")
+        assert r.status_code == 200
+        data = r.json()
+        assert len(data) == 11, f"Expected 11 challenges, got {len(data)}"
+        for ch in data:
+            assert ch["progress"] == 0
+            assert ch["unlocked"] is False
+            for k in ("id", "emoji", "name", "name_en", "desc", "desc_en", "event", "target", "distinct"):
+                assert k in ch
+
+    def test_challenges_requires_auth(self, client):
+        r = client.get(f"{API}/challenges")
+        assert r.status_code == 401
+        r = client.post(f"{API}/challenges/track", json={"event": "x"})
+        assert r.status_code == 401
+
+    def test_first_phrase_unlock_once(self, cuser):
+        # First call should unlock first_phrase
+        r = cuser.post(f"{API}/challenges/track", json={"event": "phrase_copied"})
+        assert r.status_code == 200
+        ids = [b["id"] for b in r.json()["unlocked"]]
+        assert "first_phrase" in ids, f"first_phrase not unlocked: {ids}"
+        # Second call should NOT re-unlock
+        r2 = cuser.post(f"{API}/challenges/track", json={"event": "phrase_copied"})
+        assert r2.status_code == 200
+        ids2 = [b["id"] for b in r2.json()["unlocked"]]
+        assert "first_phrase" not in ids2, "first_phrase unlocked twice"
+
+    def test_distinct_explorer_3_requires_distinct_values(self, cuser):
+        # 3 identical values should NOT unlock explorer_3
+        for _ in range(3):
+            cuser.post(f"{API}/challenges/track", json={"event": "country_selected", "value": "thailande"})
+        r = cuser.get(f"{API}/challenges")
+        chs = {c["id"]: c for c in r.json()}
+        assert chs["first_country"]["unlocked"] is True
+        assert chs["explorer_3"]["unlocked"] is False
+        assert chs["explorer_3"]["progress"] == 1  # only 1 distinct
+        # Now 2 more distinct values -> should unlock
+        cuser.post(f"{API}/challenges/track", json={"event": "country_selected", "value": "japon"})
+        r3 = cuser.post(f"{API}/challenges/track", json={"event": "country_selected", "value": "maroc"})
+        ids = [b["id"] for b in r3.json()["unlocked"]]
+        assert "explorer_3" in ids, f"explorer_3 should unlock now: {ids}"
+        # Verify list reflects unlocked
+        r4 = cuser.get(f"{API}/challenges")
+        chs2 = {c["id"]: c for c in r4.json()}
+        assert chs2["explorer_3"]["unlocked"] is True
+        assert chs2["explorer_3"]["progress"] == 3
+
+    def test_map_viewed_unlocks_cartographer(self, cuser):
+        r = cuser.post(f"{API}/challenges/track", json={"event": "map_viewed"})
+        ids = [b["id"] for b in r.json()["unlocked"]]
+        assert "cartographer" in ids

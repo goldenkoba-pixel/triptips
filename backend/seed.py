@@ -3,10 +3,11 @@ import uuid
 
 from seed_data import COUNTRIES_1
 from seed_data2 import COUNTRIES_2
+from coords import CITY_COORDS
 
 logger = logging.getLogger(__name__)
 
-SEED_VERSION = 1
+SEED_VERSION = 2
 
 
 async def seed_database(db):
@@ -28,8 +29,10 @@ async def seed_database(db):
         country["city_count"] = len(c["cities"])
         countries.append(country)
         for city in c["cities"]:
+            lat, lng = CITY_COORDS.get(city["name"], (None, None))
             cities.append({**city, "id": str(uuid.uuid4()), "country_slug": c["slug"],
-                           "country_name": c["name"], "country_flag": c["flag"]})
+                           "country_name": c["name"], "country_flag": c["flag"],
+                           "lat": lat, "lng": lng})
         for p in c["phrases"]:
             phrases.append({**p, "id": str(uuid.uuid4()), "country_slug": c["slug"]})
         for t in c["tips"]:

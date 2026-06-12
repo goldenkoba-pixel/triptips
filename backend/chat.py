@@ -27,9 +27,10 @@ class ChatRequest(BaseModel):
     country: str = ""
     city: str = ""
     profile: str = ""
+    language: str = "fr"
 
 
-def build_system_message(country: str, city: str, profile: str) -> str:
+def build_system_message(country: str, city: str, profile: str, language: str = "fr") -> str:
     context = ""
     if country:
         context += f"\nLe voyageur s'intéresse actuellement à ce pays : {country}."
@@ -37,9 +38,14 @@ def build_system_message(country: str, city: str, profile: str) -> str:
         context += f" Ville sélectionnée : {city}."
     if profile:
         context += f" Style de voyage : {profile}."
+    lang_rule = (
+        "Tu réponds TOUJOURS en anglais (the user switched the app to English)."
+        if language == "en"
+        else "Tu parles français de manière amicale et tutoies l'utilisateur."
+    )
     return (
         "Tu es TripAI 🌴, l'assistant voyage expert et fun de l'application TripTips. "
-        "Tu parles français de manière amicale et tutoies l'utilisateur. "
+        + lang_rule + " "
         "Tu donnes des bons plans concrets, des conseils anti-arnaques, des prix réels locaux, "
         "des phrases utiles dans la langue locale, et des conseils culturels. "
         "Tu es direct, pratique et concis (réponses courtes, listes à puces quand utile, quelques emojis). "
@@ -58,7 +64,7 @@ async def chat_stream(body: ChatRequest, user: User = Depends(get_current_user))
         {"session_id": body.session_id, "user_id": user.user_id}, {"_id": 0}
     ).sort("created_at", 1).to_list(50)
 
-    system_message = build_system_message(body.country, body.city, body.profile)
+    system_message = build_system_message(body.country, body.city, body.profile, body.language)
     initial_messages = [{"role": "system", "content": system_message}]
     for doc in history_docs:
         initial_messages.append({"role": doc["role"], "content": doc["content"]})

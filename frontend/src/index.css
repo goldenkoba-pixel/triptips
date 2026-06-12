@@ -38,6 +38,26 @@ body {
     animation: fadeUp 0.45s ease both;
 }
 
+.map-pin {
+    width: 34px;
+    height: 34px;
+    background: #fff;
+    border: 2px solid #fb7185;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    box-shadow: 0 2px 8px rgba(22, 40, 46, 0.25);
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 18px;
+}
+.leaflet-popup-content {
+    margin: 12px 14px;
+}
+
 @layer base {
     :root {
         --background: 42 56% 95%;

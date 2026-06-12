@@ -3,7 +3,9 @@ import { motion } from "framer-motion";
 import { Copy, Check } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "../lib/api";
+import { track } from "../lib/track";
 import { useTrip } from "../context/TripContext";
+import { useLang } from "../context/LanguageContext";
 
 const CATEGORY_ORDER = ["Salutations", "Politesse", "Achats", "Restaurant", "Transport", "Urgence"];
 const CATEGORY_EMOJI = {
@@ -12,6 +14,7 @@ const CATEGORY_EMOJI = {
 
 export default function Phrases() {
   const { country, setCountry } = useTrip();
+  const { t } = useLang();
   const [countries, setCountries] = useState([]);
   const [phrases, setPhrases] = useState([]);
   const [copied, setCopied] = useState(null);
@@ -28,7 +31,8 @@ export default function Phrases() {
   const copyPhrase = (p) => {
     navigator.clipboard?.writeText(p.local).catch(() => {});
     setCopied(p.id);
-    toast.success("Phrase copiée !");
+    toast.success(t("copied"));
+    track("phrase_copied", p.id);
     setTimeout(() => setCopied(null), 1500);
   };
 
@@ -40,9 +44,9 @@ export default function Phrases() {
   return (
     <div className="pb-28">
       <header className="bg-gradient-to-br from-rose-400 to-orange-400 text-white px-6 pt-10 pb-8 rounded-b-[40px]">
-        <h1 className="font-display text-4xl font-semibold">Phrases utiles</h1>
+        <h1 className="font-display text-4xl font-semibold">{t("phrasesTitle")}</h1>
         <p className="text-white/90 text-sm mt-1.5">
-          {country ? `Parle comme un local en ${country.name} ${country.flag}` : "Choisis un pays pour tes phrases"}
+          {country ? `${t("phrasesSub")} ${country.name} ${country.flag}` : t("phrasesChoose")}
         </p>
       </header>
 
@@ -65,9 +69,7 @@ export default function Phrases() {
       </div>
 
       {!country ? (
-        <p className="text-sm text-[#16282E]/50 text-center mt-10 px-6">
-          👆 Sélectionne un pays pour découvrir les phrases indispensables
-        </p>
+        <p className="text-sm text-[#16282E]/50 text-center mt-10 px-6">{t("phrasesSelectPrompt")}</p>
       ) : (
         <div className="px-6 mt-6 space-y-6" data-testid="phrases-list">
           {grouped.map(({ cat, items }) => (

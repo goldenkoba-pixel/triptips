@@ -1,21 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Send, RotateCcw, Sparkles } from "lucide-react";
-import { API, PROFILES } from "../lib/api";
-import { api } from "../lib/api";
+import { API, api } from "../lib/api";
+import { track } from "../lib/track";
 import { useTrip } from "../context/TripContext";
-
-const SUGGESTIONS = [
-  "Quel budget par jour sur place ?",
-  "Les 3 arnaques à éviter absolument ?",
-  "Que manger en premier ?",
-  "Un itinéraire de 3 jours ?",
-];
+import { useLang } from "../context/LanguageContext";
 
 const newSessionId = () => `chat_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
 export default function ChatAI() {
   const { country, city, profile } = useTrip();
+  const { lang, t } = useLang();
   const [sessionId, setSessionId] = useState(() => {
     const saved = localStorage.getItem("triptips_chat_session");
     if (saved) return saved;
@@ -42,6 +37,7 @@ export default function ChatAI() {
     setInput("");
     setMessages((m) => [...m, { role: "user", content }, { role: "assistant", content: "" }]);
     setStreaming(true);
+    track("chat_message_sent");
 
     try {
       const res = await fetch(`${API}/chat`, {
@@ -53,7 +49,8 @@ export default function ChatAI() {
           message: content,
           country: country?.name || "",
           city: city || "",
-          profile: PROFILES.find((p) => p.id === profile)?.name || "",
+          profile: profile ? t("profiles")[profile]?.name : "",
+          language: lang,
         }),
       });
       if (!res.ok || !res.body) throw new Error("stream failed");
@@ -85,10 +82,7 @@ export default function ChatAI() {
     } catch {
       setMessages((m) => {
         const copy = [...m];
-        copy[copy.length - 1] = {
-          role: "assistant",
-          content: "Oups, petit souci de connexion 😅 Réessaie dans un instant !",
-        };
+        copy[copy.length - 1] = { role: "assistant", content: t("chatError") };
         return copy;
       });
     } finally {
@@ -112,7 +106,9 @@ export default function ChatAI() {
               TripAI <Sparkles size={20} />
             </h1>
             <p className="text-white/90 text-xs mt-1" data-testid="chat-context">
-              {country ? `Expert ${country.flag} ${country.name}${city ? ` · ${city}` : ""}` : "Ton assistant voyage personnel"}
+              {country
+                ? `${t("chatExpert")} ${country.flag} ${country.name}${city ? ` · ${city}` : ""}`
+                : t("chatSub")}
             </p>
           </div>
           <button
@@ -131,18 +127,14 @@ export default function ChatAI() {
           <div className="mt-6">
             <div className="text-center mb-6">
               <span className="text-4xl">🤖🌴</span>
-              <p className="font-display text-xl font-semibold text-[#16282E] mt-2">
-                Salut ! Je suis TripAI
-              </p>
-              <p className="text-sm text-[#16282E]/60 mt-1 px-4">
-                Pose-moi tes questions voyage : budgets, arnaques, itinéraires, phrases locales…
-              </p>
+              <p className="font-display text-xl font-semibold text-[#16282E] mt-2">{t("chatHello")}</p>
+              <p className="text-sm text-[#16282E]/60 mt-1 px-4">{t("chatIntro")}</p>
             </div>
             <div className="space-y-2">
-              {SUGGESTIONS.map((s) => (
+              {t("suggestions").map((s, idx) => (
                 <button
                   key={s}
-                  data-testid={`chat-suggestion-${SUGGESTIONS.indexOf(s)}`}
+                  data-testid={`chat-suggestion-${idx}`}
                   onClick={() => sendMessage(s)}
                   className="w-full bg-white rounded-2xl px-4 py-3 text-left text-sm font-medium text-[#16282E]/80 border border-[#16282E]/8 shadow-sm hover:-translate-y-0.5 transition-transform"
                 >
@@ -187,7 +179,7 @@ export default function ChatAI() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-            placeholder="Pose ta question voyage…"
+            placeholder={t("chatPlaceholder")}
             className="flex-1 bg-transparent outline-none text-sm text-[#16282E] placeholder:text-[#16282E]/40"
           />
           <button

@@ -1,0 +1,41 @@
+{
+  "summary": "Iteration 2 testing: challenges/badges, interactive map, FR/EN language toggle. All 21 backend pytest tests passed (100%): 6 new challenges tests cover GET /api/challenges (11 challenges, initial progress=0/unlocked=false), auth-required, first_phrase unlock-once semantics (no double-unlock), distinct-value semantics for explorer_3 (3 identical -> progress 1, 3 distinct -> unlocked), map_viewed -> cartographer; plus new GET /api/cities test confirms 110 cities all with lat/lng. All frontend critical flows passed: Home Raccourcis (shortcut-map, shortcut-challenges), lang-toggle FR<->EN with localStorage persistence across reload (verified '1. Your country' appears post-toggle and survives reload), country selection triggers badge toast '🏆 Badge débloqué : 🌍 Premier décollage' on fresh user. Map page renders 21 world_top pins in world view (after data loads), 6 pins when Thaïlande chip clicked, marker popups expose map-explore-Bangkok button. Challenges page shows 11 cards + badges-count text. Phrase copy triggers feedback. Profile exposes profile-challenges-link and lang-toggle-profile. Final badges-count ended at 3/11 reflecting cumulative tracking through the e2e flow.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "MapPage", "issue": "data-testid=\"map-container\" prop is passed to react-leaflet's MapContainer but it does NOT forward custom data-* attributes onto the rendered .leaflet-container div, so the selector is unreachable from tests. Wrap MapContainer in a <div data-testid=\"map-container\"> or use whenCreated to set the attribute manually.", "selector": "[data-testid=\"map-container\"]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Optional, low priority) Make map-container data-testid actually appear on the DOM by wrapping <MapContainer> in a parent <div data-testid=\"map-container\">. All functional flows still work; only the explicit selector is missing."
+  ],
+  "critical_code_review_comments": [
+    "challenges.py: re-computes get_progress() inside track_event then writes badges based on it -- could race on rapid POSTs; for MVP scale acceptable. Consider an idempotency check (find_one before insert) to avoid duplicate badge docs if two requests land simultaneously.",
+    "challenges.py: progress computation uses len(values) regardless of whether the event also stored a value. For non-distinct events the response still keys on 'count' which is correct, but `update_one` always increments count, including for distinct events -- harmless but slightly wasteful.",
+    "MapPage.jsx: api.get('/cities') fetches all 110 cities on every page mount with no caching; cheap now but consider in-memory cache or React Query.",
+    "MapPage.jsx: react-leaflet doesn't forward data-testid (see ui_bug above).",
+    "coords.py / seed.py: SEED_VERSION=2 is used to merge coords, but city ids may be regenerated -- confirm idempotency on subsequent restarts (smoke confirmed 110 cities returned)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {
+    "backend": "100% (21/21)",
+    "frontend": "100% (all critical flows verified)"
+  },
+  "test_credentials": "session_token=test_session_tripper_001 (user test-user-tripper / test.user.tripper@example.com / Théo Voyageur). Valid until 2026-06-19. Per-class fresh users (TEST_chu_*) created inside backend_test.py TestChallenges for deterministic badge tests and cleaned up after.",
+  "seed_data_creation": "TestChallenges fixture creates a fresh TEST_chu_* user + session for each test class run and deletes them (with their user_events/user_badges) afterward. db.user_events / db.user_badges for test-user-tripper were cleared once before the frontend e2e run to make the 'Premier décollage' badge toast deterministic. test-user-tripper user + session were preserved as instructed.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Run: pytest /app/backend/tests/ -v --junitxml=/app/test_reports/pytest/pytest_results.xml. Backend suite now has 21 tests across TestAuth / TestData / TestChat / TestChallenges. For deterministic badge tests on test-user-tripper, clear db.user_events and db.user_badges for user_id=test-user-tripper first. Set cookie session_token=test_session_tripper_001 on journey-tracker-191.preview.emergentagent.com for UI. Mobile viewport 390x844. EN strings are activated via lang-toggle and persisted in localStorage key triptips_lang. /api/cities/top returns 21 world_top cities; map world view should show 21 pins (allow ~2-3s after networkidle for /api/cities to resolve before counting markers).",
+  "rca of the issue": "Only minor finding: data-testid='map-container' not on DOM because react-leaflet ignores unknown props on its top-level <MapContainer>. Mitigation: wrap with <div data-testid='map-container'>...<MapContainer/>...</div>. Tests are using .leaflet-container as a stable selector in the meantime."
+}

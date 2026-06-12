@@ -50,6 +50,13 @@ async def get_tips(slug: str, city: Optional[str] = None, profile: Optional[str]
     return tips
 
 
+@router.get("/cities")
+async def list_all_cities():
+    """All cities with coordinates, for the interactive map."""
+    cities = await db.cities.find({}, {"_id": 0}).to_list(200)
+    return cities
+
+
 @router.get("/cities/top")
 async def top_world_cities():
     """The biggest cities in the world, across all countries."""

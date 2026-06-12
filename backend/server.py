@@ -12,6 +12,7 @@ load_dotenv(ROOT_DIR / '.env')
 from auth import router as auth_router  # noqa: E402
 from chat import router as chat_router  # noqa: E402
 from data_routes import router as data_router  # noqa: E402
+from challenges import router as challenges_router  # noqa: E402
 from seed import seed_database  # noqa: E402
 
 mongo_url = os.environ['MONGO_URL']
@@ -31,6 +32,7 @@ async def root():
 api_router.include_router(auth_router)
 api_router.include_router(chat_router)
 api_router.include_router(data_router)
+api_router.include_router(challenges_router)
 
 app.include_router(api_router)
 

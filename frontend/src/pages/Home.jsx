@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { Sparkles, ArrowRight, Map, Trophy } from "lucide-react";
 import { api, PROFILES } from "../lib/api";
+import { track } from "../lib/track";
 import { useTrip } from "../context/TripContext";
 import { useAuth } from "../context/AuthContext";
+import { useLang } from "../context/LanguageContext";
 
 const SectionTitle = ({ children }) => (
   <h2 className="font-display text-2xl font-semibold text-[#16282E] mb-3 px-6">{children}</h2>
@@ -13,6 +15,7 @@ const SectionTitle = ({ children }) => (
 export default function Home() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { lang, t, toggleLang } = useLang();
   const { country, city, profile, setCountry, setCity, setProfile } = useTrip();
   const [countries, setCountries] = useState([]);
   const [cities, setCities] = useState([]);
@@ -31,6 +34,17 @@ export default function Home() {
 
   const firstName = user?.name?.split(" ")[0] || "voyageur";
 
+  const selectCountry = (c) => {
+    setCountry(c);
+    track("country_selected", c.slug);
+  };
+
+  const selectCity = (name) => {
+    const next = city === name ? null : name;
+    setCity(next);
+    if (next) track("city_selected", next);
+  };
+
   return (
     <div className="pb-28">
       {/* Hero */}
@@ -40,28 +54,35 @@ export default function Home() {
         className="bg-gradient-to-br from-rose-400 to-orange-400 text-white px-6 pt-10 pb-10 rounded-b-[40px] relative overflow-hidden"
       >
         <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10" />
-        <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur rounded-full px-3.5 py-1 mb-4">
-          <Sparkles size={14} />
-          <span className="text-xs font-semibold">Hello {firstName} !</span>
+        <div className="flex items-center justify-between relative z-10">
+          <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur rounded-full px-3.5 py-1 mb-4">
+            <Sparkles size={14} />
+            <span className="text-xs font-semibold">{t("hello")} {firstName} !</span>
+          </div>
+          <button
+            data-testid="lang-toggle"
+            onClick={toggleLang}
+            className="bg-white/20 backdrop-blur rounded-full px-3 py-1.5 text-xs font-bold hover:bg-white/30 transition-colors"
+          >
+            {lang === "fr" ? "🇬🇧 EN" : "🇫🇷 FR"}
+          </button>
         </div>
         <h1 className="font-display text-5xl font-semibold tracking-tight">TripTips</h1>
         <p className="font-display italic text-xl mt-1.5">
-          {country ? `${country.flag} ${country.tagline}` : "🌍 Choisis ta prochaine aventure"}
+          {country ? `${country.flag} ${country.tagline}` : t("chooseAdventure")}
         </p>
-        <p className="text-white/90 text-sm mt-2 max-w-xs">
-          Choisis ton pays, ta ville, ton style — et découvre les vrais bons plans.
-        </p>
+        <p className="text-white/90 text-sm mt-2 max-w-xs">{t("heroSub")}</p>
       </motion.header>
 
       {/* 1. Pays */}
       <section className="mt-8">
-        <SectionTitle>1. Ton pays</SectionTitle>
+        <SectionTitle>{t("sectionCountry")}</SectionTitle>
         <div className="flex gap-3 overflow-x-auto no-scrollbar px-6 pb-2" data-testid="country-list">
           {countries.map((c) => (
             <button
               key={c.slug}
               data-testid={`country-card-${c.slug}`}
-              onClick={() => setCountry(c)}
+              onClick={() => selectCountry(c)}
               className={`flex-shrink-0 w-28 bg-white rounded-[24px] p-4 text-center border-2 transition-all hover:-translate-y-1 ${
                 country?.slug === c.slug
                   ? "border-rose-400 shadow-md shadow-rose-200/60"
@@ -78,16 +99,16 @@ export default function Home() {
 
       {/* 2. Ville */}
       <section className="mt-7">
-        <SectionTitle>2. Ta ville</SectionTitle>
+        <SectionTitle>{t("sectionCity")}</SectionTitle>
         {cities.length === 0 ? (
-          <p className="px-6 text-sm text-[#16282E]/50">Choisis d'abord un pays ☝️</p>
+          <p className="px-6 text-sm text-[#16282E]/50">{t("chooseCountryFirst")}</p>
         ) : (
           <div className="flex gap-3 overflow-x-auto no-scrollbar px-6 pb-2" data-testid="city-list">
             {cities.map((v) => (
               <button
                 key={v.name}
                 data-testid={`city-card-${v.name}`}
-                onClick={() => setCity(city === v.name ? null : v.name)}
+                onClick={() => selectCity(v.name)}
                 className={`flex-shrink-0 w-32 bg-white rounded-[24px] p-4 text-center border-2 transition-all hover:-translate-y-1 ${
                   city === v.name
                     ? "border-rose-400 shadow-md shadow-rose-200/60"
@@ -107,26 +128,29 @@ export default function Home() {
 
       {/* 3. Profil */}
       <section className="mt-7">
-        <SectionTitle>3. Ton profil</SectionTitle>
+        <SectionTitle>{t("sectionProfile")}</SectionTitle>
         <div className="grid grid-cols-2 gap-3 px-6" data-testid="profile-list">
-          {PROFILES.map((p, i) => (
-            <button
-              key={p.id}
-              data-testid={`profile-card-${p.id}`}
-              onClick={() => setProfile(profile === p.id ? null : p.id)}
-              className={`bg-white rounded-[24px] p-4 text-left border-2 transition-all hover:-translate-y-1 ${
-                i === 4 ? "col-span-2" : ""
-              } ${
-                profile === p.id
-                  ? "border-rose-400 shadow-md shadow-rose-200/60"
-                  : "border-[#16282E]/5 shadow-sm"
-              }`}
-            >
-              <span className="text-2xl">{p.emoji}</span>
-              <p className="font-bold text-sm mt-1.5 text-[#16282E]">{p.name}</p>
-              <p className="text-xs text-[#16282E]/55 mt-0.5 leading-snug">{p.desc}</p>
-            </button>
-          ))}
+          {PROFILES.map((p, i) => {
+            const label = t("profiles")[p.id];
+            return (
+              <button
+                key={p.id}
+                data-testid={`profile-card-${p.id}`}
+                onClick={() => setProfile(profile === p.id ? null : p.id)}
+                className={`bg-white rounded-[24px] p-4 text-left border-2 transition-all hover:-translate-y-1 ${
+                  i === 4 ? "col-span-2" : ""
+                } ${
+                  profile === p.id
+                    ? "border-rose-400 shadow-md shadow-rose-200/60"
+                    : "border-[#16282E]/5 shadow-sm"
+                }`}
+              >
+                <span className="text-2xl">{p.emoji}</span>
+                <p className="font-bold text-sm mt-1.5 text-[#16282E]">{label.name}</p>
+                <p className="text-xs text-[#16282E]/55 mt-0.5 leading-snug">{label.desc}</p>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -138,12 +162,39 @@ export default function Home() {
           disabled={!country}
           className="w-full rounded-full bg-gradient-to-r from-rose-400 to-orange-400 text-white font-bold py-4 px-8 shadow-lg shadow-rose-300/40 hover:-translate-y-1 transition-transform disabled:opacity-50 disabled:hover:translate-y-0 flex items-center justify-center gap-2"
         >
-          Voir mes bons plans <ArrowRight size={18} />
+          {t("seeTips")} <ArrowRight size={18} />
         </button>
-        <p className="text-center text-xs text-[#16282E]/50 mt-3">
-          Astuce : choisis une ville et un profil pour des plans plus ciblés.
-        </p>
+        <p className="text-center text-xs text-[#16282E]/50 mt-3">{t("tipHint")}</p>
       </div>
+
+      {/* Raccourcis */}
+      <section className="mt-8">
+        <SectionTitle>{t("shortcuts")}</SectionTitle>
+        <div className="grid grid-cols-2 gap-3 px-6">
+          <Link
+            to="/map"
+            data-testid="shortcut-map"
+            className="bg-white rounded-[24px] p-4 border border-[#16282E]/5 shadow-sm hover:-translate-y-1 transition-transform"
+          >
+            <span className="w-10 h-10 rounded-full bg-gradient-to-br from-rose-100 to-orange-100 flex items-center justify-center">
+              <Map size={19} className="text-rose-500" />
+            </span>
+            <p className="font-bold text-sm mt-2 text-[#16282E]">🗺️ {t("mapCard")}</p>
+            <p className="text-xs text-[#16282E]/55 mt-0.5">{t("mapCardSub")}</p>
+          </Link>
+          <Link
+            to="/challenges"
+            data-testid="shortcut-challenges"
+            className="bg-white rounded-[24px] p-4 border border-[#16282E]/5 shadow-sm hover:-translate-y-1 transition-transform"
+          >
+            <span className="w-10 h-10 rounded-full bg-gradient-to-br from-rose-100 to-orange-100 flex items-center justify-center">
+              <Trophy size={19} className="text-rose-500" />
+            </span>
+            <p className="font-bold text-sm mt-2 text-[#16282E]">🏆 {t("challengesCard")}</p>
+            <p className="text-xs text-[#16282E]/55 mt-0.5">{t("challengesCardSub")}</p>
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

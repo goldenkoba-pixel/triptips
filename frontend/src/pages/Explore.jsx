@@ -1,32 +1,39 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { api, PROFILES } from "../lib/api";
+import { api } from "../lib/api";
+import { track } from "../lib/track";
 import { useTrip } from "../context/TripContext";
-
-const TABS = [
-  { id: "", label: "Tous" },
-  { id: "bon_plan", label: "💎 Bons plans" },
-  { id: "arnaque", label: "⚠️ Arnaques" },
-  { id: "regle", label: "📋 Règles" },
-];
-
-const TYPE_STYLE = {
-  bon_plan: { badge: "Bon plan", cls: "bg-emerald-100 text-emerald-700" },
-  arnaque: { badge: "Arnaque", cls: "bg-red-100 text-red-600" },
-  regle: { badge: "Règle locale", cls: "bg-sky-100 text-sky-700" },
-};
+import { useLang } from "../context/LanguageContext";
 
 export default function Explore() {
   const { country, city, profile } = useTrip();
+  const { t } = useLang();
   const [tab, setTab] = useState("");
   const [tips, setTips] = useState([]);
   const [topCities, setTopCities] = useState([]);
   const [loading, setLoading] = useState(false);
 
+  const TABS = [
+    { id: "", label: t("tabAll") },
+    { id: "bon_plan", label: t("tabDeals") },
+    { id: "arnaque", label: t("tabScams") },
+    { id: "regle", label: t("tabRules") },
+  ];
+
+  const TYPE_STYLE = {
+    bon_plan: { badge: t("badgeDeal"), cls: "bg-emerald-100 text-emerald-700" },
+    arnaque: { badge: t("badgeScam"), cls: "bg-red-100 text-red-600" },
+    regle: { badge: t("badgeRule"), cls: "bg-sky-100 text-sky-700" },
+  };
+
   useEffect(() => {
     api.get("/cities/top").then((res) => setTopCities(res.data)).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (country?.slug) track("tips_viewed", country.slug);
+  }, [country?.slug]);
 
   useEffect(() => {
     if (!country?.slug) return;
@@ -42,24 +49,27 @@ export default function Explore() {
       .finally(() => setLoading(false));
   }, [country?.slug, city, profile, tab]);
 
-  const profileName = PROFILES.find((p) => p.id === profile)?.name;
+  const selectTab = (id) => {
+    setTab(id);
+    if (id === "arnaque" && country?.slug) track("scam_tab_viewed", country.slug);
+  };
+
+  const profileName = profile ? t("profiles")[profile]?.name : null;
 
   return (
     <div className="pb-28">
       <header className="bg-gradient-to-br from-rose-400 to-orange-400 text-white px-6 pt-10 pb-8 rounded-b-[40px]">
-        <h1 className="font-display text-4xl font-semibold">Explorer</h1>
+        <h1 className="font-display text-4xl font-semibold">{t("exploreTitle")}</h1>
         <p className="text-white/90 text-sm mt-1.5" data-testid="explore-context">
           {country
             ? `${country.flag} ${country.name}${city ? ` · ${city}` : ""}${profileName ? ` · ${profileName}` : ""}`
-            : "Sélectionne un pays sur l'accueil pour tes bons plans"}
+            : t("exploreEmpty")}
         </p>
       </header>
 
       {/* Top villes du monde */}
       <section className="mt-7">
-        <h2 className="font-display text-2xl font-semibold text-[#16282E] mb-3 px-6">
-          🌍 Les plus grandes villes du monde
-        </h2>
+        <h2 className="font-display text-2xl font-semibold text-[#16282E] mb-3 px-6">{t("topCities")}</h2>
         <div className="flex gap-3 overflow-x-auto no-scrollbar px-6 pb-2" data-testid="top-cities-list">
           {topCities.map((v) => (
             <div
@@ -73,7 +83,9 @@ export default function Explore() {
               </div>
               <p className="font-bold text-sm mt-2 text-[#16282E]">{v.name}</p>
               <p className="text-[11px] text-[#16282E]/55 leading-tight">{v.tagline}</p>
-              <p className="text-[11px] font-bold text-rose-500 mt-1.5">{v.population_m} M hab.</p>
+              <p className="text-[11px] font-bold text-rose-500 mt-1.5">
+                {v.population_m} {t("inhabitants")}
+              </p>
             </div>
           ))}
         </div>
@@ -82,7 +94,7 @@ export default function Explore() {
       {/* Tips */}
       <section className="mt-7 px-6">
         <h2 className="font-display text-2xl font-semibold text-[#16282E] mb-3">
-          {country ? `Tes plans en ${country.name}` : "Tes bons plans"}
+          {country ? `${t("plansIn")} ${country.name}` : t("yourPlans")}
         </h2>
 
         {!country ? (
@@ -91,29 +103,29 @@ export default function Explore() {
             data-testid="explore-go-home"
             className="block bg-white rounded-[24px] p-6 text-center border border-dashed border-rose-300 text-sm text-[#16282E]/60"
           >
-            👉 Choisis un pays sur l'accueil pour débloquer tes plans
+            {t("goHomePrompt")}
           </Link>
         ) : (
           <>
             <div className="flex gap-2 overflow-x-auto no-scrollbar mb-4" data-testid="tips-tabs">
-              {TABS.map((t) => (
+              {TABS.map((tb) => (
                 <button
-                  key={t.id}
-                  data-testid={`tips-tab-${t.id || "all"}`}
-                  onClick={() => setTab(t.id)}
+                  key={tb.id}
+                  data-testid={`tips-tab-${tb.id || "all"}`}
+                  onClick={() => selectTab(tb.id)}
                   className={`flex-shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-colors ${
-                    tab === t.id
+                    tab === tb.id
                       ? "bg-gradient-to-r from-rose-400 to-orange-400 text-white shadow"
                       : "bg-white text-[#16282E]/70 border border-[#16282E]/10"
                   }`}
                 >
-                  {t.label}
+                  {tb.label}
                 </button>
               ))}
             </div>
 
             {loading ? (
-              <p className="text-sm text-[#16282E]/50 py-6 text-center">Chargement…</p>
+              <p className="text-sm text-[#16282E]/50 py-6 text-center">{t("loading")}</p>
             ) : (
               <div className="space-y-3" data-testid="tips-list">
                 {tips.map((tip, i) => {
@@ -146,7 +158,7 @@ export default function Explore() {
                   );
                 })}
                 {tips.length === 0 && (
-                  <p className="text-sm text-[#16282E]/50 py-6 text-center">Aucun plan dans cette catégorie pour l'instant.</p>
+                  <p className="text-sm text-[#16282E]/50 py-6 text-center">{t("noPlans")}</p>
                 )}
               </div>
             )}
