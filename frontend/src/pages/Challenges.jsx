@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Trophy } from "lucide-react";
 import { api } from "../lib/api";
 import { useLang } from "../context/LanguageContext";
+import { Seo } from "../components/Seo";
 
 export default function Challenges() {
   const { lang, t } = useLang();
@@ -16,6 +17,11 @@ export default function Challenges() {
 
   return (
     <div className="pb-28">
+      <Seo
+        title="Défis & badges de voyageur"
+        description="Gagne des trophées en explorant : Globe-trotteur, Polyglotte, Anti-arnaque, Cartographe… 11 défis de voyage à débloquer sur TripTips."
+        keywords="défis voyage, badges voyage, gamification voyage, trophées voyageur"
+      />
       <header className="bg-gradient-to-br from-rose-400 to-orange-400 text-white px-6 pt-10 pb-8 rounded-b-[40px]">
         <h1 className="font-display text-4xl font-semibold flex items-center gap-2">
           {t("challengesTitle")} <Trophy size={26} />

@@ -3,6 +3,7 @@ import { LogOut, MapPin, Trophy, ChevronRight } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useTrip } from "../context/TripContext";
 import { useLang } from "../context/LanguageContext";
+import { Seo } from "../components/Seo";
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -19,6 +20,7 @@ export default function Profile() {
 
   return (
     <div className="pb-28">
+      <Seo title="Mon profil" description="Ton profil TripTips : voyage en cours, badges et préférences." />
       <header className="bg-gradient-to-br from-rose-400 to-orange-400 text-white px-6 pt-10 pb-14 rounded-b-[40px] text-center relative">
         <button
           data-testid="lang-toggle-profile"

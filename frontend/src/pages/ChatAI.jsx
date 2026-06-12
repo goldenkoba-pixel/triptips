@@ -5,6 +5,7 @@ import { API, api } from "../lib/api";
 import { track } from "../lib/track";
 import { useTrip } from "../context/TripContext";
 import { useLang } from "../context/LanguageContext";
+import { Seo } from "../components/Seo";
 
 const newSessionId = () => `chat_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
@@ -99,6 +100,11 @@ export default function ChatAI() {
 
   return (
     <div className="flex flex-col h-screen pb-20">
+      <Seo
+        title={country ? `TripAI — Assistant voyage IA ${country.name}` : "TripAI — Assistant voyage IA"}
+        description="Pose tes questions voyage à TripAI : budget par jour, arnaques à éviter, itinéraires, plats à goûter, phrases locales. Réponses instantanées par IA."
+        keywords="assistant voyage IA, chatbot voyage, IA voyage, conseils voyage personnalisés, itinéraire IA"
+      />
       <header className="bg-gradient-to-br from-rose-400 to-orange-400 text-white px-6 pt-10 pb-6 rounded-b-[32px] flex-shrink-0">
         <div className="flex items-center justify-between">
           <div>

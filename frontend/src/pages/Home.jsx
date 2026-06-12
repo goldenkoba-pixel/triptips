@@ -7,6 +7,7 @@ import { track } from "../lib/track";
 import { useTrip } from "../context/TripContext";
 import { useAuth } from "../context/AuthContext";
 import { useLang } from "../context/LanguageContext";
+import { Seo } from "../components/Seo";
 
 const SectionTitle = ({ children }) => (
   <h2 className="font-display text-2xl font-semibold text-[#16282E] mb-3 px-6">{children}</h2>
@@ -47,6 +48,19 @@ export default function Home() {
 
   return (
     <div className="pb-28">
+      <Seo
+        title={country ? `Bons plans ${country.name} ${country.flag}` : "Bons plans voyage, arnaques & phrases locales"}
+        description={
+          country
+            ? `Bons plans, arnaques à éviter, règles locales et phrases utiles en ${country.name} : ${cities.map((v) => v.name).join(", ")}. Monnaie : ${country.currency} (${country.currency_code}).`
+            : "Choisis ton pays parmi 21 destinations (Thaïlande, Japon, Maroc, Mexique…), ta ville et ton style de voyage — découvre les vrais bons plans locaux."
+        }
+        keywords={
+          country
+            ? `${country.name}, voyage ${country.name}, bons plans ${country.name}, arnaques ${country.name}, phrases ${country.language}, ${cities.map((v) => v.name).join(", ")}`
+            : undefined
+        }
+      />
       {/* Hero */}
       <motion.header
         initial={{ opacity: 0, y: -12 }}

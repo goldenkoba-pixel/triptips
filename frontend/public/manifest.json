@@ -1,0 +1,12 @@
+{
+  "short_name": "TripTips",
+  "name": "TripTips 🌴 — Bons plans voyage",
+  "description": "Bons plans, anti-arnaques, phrases locales et assistant voyage IA pour 21 pays et les plus grandes villes du monde.",
+  "lang": "fr",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#fb7185",
+  "background_color": "#fbf5e9",
+  "categories": ["travel", "lifestyle"],
+  "icons": []
+}

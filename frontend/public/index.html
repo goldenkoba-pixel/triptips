@@ -1,10 +1,92 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="A product of emergent.sh" />
+        <meta name="theme-color" content="#fb7185" />
+        <meta
+            name="description"
+            content="TripTips 🌴 — Bons plans voyage, anti-arnaques, phrases utiles et assistant IA pour 21 pays : Thaïlande, Maroc, Japon, Turquie, Mexique, Italie… et les plus grandes villes du monde : Tokyo, Paris, New York, Istanbul, Bangkok, Dubaï."
+        />
+        <meta
+            name="keywords"
+            content="bons plans voyage, arnaques voyage, conseils voyage, phrases utiles voyage, assistant voyage IA, chatbot voyage, guide voyage, Thaïlande, Algérie, Maroc, Turquie, Indonésie, Vietnam, Égypte, Tunisie, Inde, Sénégal, Espagne, Japon, États-Unis, France, Brésil, Mexique, Chine, Italie, Royaume-Uni, Corée du Sud, Émirats arabes unis, Bangkok, Tokyo, Paris, New York, Istanbul, Dubaï, Marrakech, Bali, Rio de Janeiro, Le Caire, Mexico, Séoul, Shanghai, Londres, Rome, Delhi, plus grandes villes du monde, voyage pas cher, petit budget, street food, règles locales"
+        />
+        <meta name="author" content="TripTips" />
+        <meta name="robots" content="index, follow" />
+        <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+        <!-- Open Graph -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="TripTips" />
+        <meta property="og:title" content="TripTips 🌴 — Bons plans voyage, anti-arnaques & assistant IA" />
+        <meta
+            property="og:description"
+            content="Choisis ton pays, ta ville, ton style de voyage — découvre les vrais bons plans, évite les arnaques, parle comme un local et discute avec TripAI. 21 pays et les plus grandes villes du monde."
+        />
+        <meta property="og:locale" content="fr_FR" />
+        <meta property="og:locale:alternate" content="en_GB" />
+
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="TripTips 🌴 — Bons plans voyage & assistant IA" />
+        <meta
+            name="twitter:description"
+            content="Bons plans, anti-arnaques, phrases locales et chatbot IA pour 21 pays : Thaïlande, Japon, Maroc, Mexique… et les plus grandes villes du monde."
+        />
+
+        <!-- Structured data -->
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "TripTips",
+            "applicationCategory": "TravelApplication",
+            "operatingSystem": "Web",
+            "inLanguage": ["fr", "en"],
+            "description": "Bons plans voyage, anti-arnaques, phrases utiles par pays et assistant voyage IA (TripAI) pour 21 pays et les plus grandes villes du monde.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "featureList": [
+                "Bons plans locaux par pays et par ville",
+                "Conseils anti-arnaques testés sur le terrain",
+                "Phrases utiles avec prononciation pour chaque pays",
+                "Assistant voyage IA TripAI",
+                "Carte interactive des plus grandes villes du monde",
+                "Défis et badges de voyageur"
+            ]
+        }
+        </script>
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": "Pays couverts par TripTips",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Thaïlande — Bangkok, Chiang Mai, Phuket"},
+                {"@type": "ListItem", "position": 2, "name": "Algérie — Alger, Oran, Constantine"},
+                {"@type": "ListItem", "position": 3, "name": "Maroc — Marrakech, Casablanca, Fès"},
+                {"@type": "ListItem", "position": 4, "name": "Turquie — Istanbul, Antalya, Cappadoce"},
+                {"@type": "ListItem", "position": 5, "name": "Indonésie — Jakarta, Bali, Yogyakarta"},
+                {"@type": "ListItem", "position": 6, "name": "Vietnam — Hanoï, Hô Chi Minh-Ville, Hoi An"},
+                {"@type": "ListItem", "position": 7, "name": "Égypte — Le Caire, Louxor, Hurghada"},
+                {"@type": "ListItem", "position": 8, "name": "Tunisie — Tunis, Sousse, Djerba"},
+                {"@type": "ListItem", "position": 9, "name": "Inde — Delhi, Mumbai, Jaipur, Agra"},
+                {"@type": "ListItem", "position": 10, "name": "Sénégal — Dakar, Saint-Louis, Saly"},
+                {"@type": "ListItem", "position": 11, "name": "Espagne — Madrid, Barcelone, Séville"},
+                {"@type": "ListItem", "position": 12, "name": "Japon — Tokyo, Osaka, Kyoto"},
+                {"@type": "ListItem", "position": 13, "name": "États-Unis — New York, Los Angeles, Miami"},
+                {"@type": "ListItem", "position": 14, "name": "France — Paris, Lyon, Marseille"},
+                {"@type": "ListItem", "position": 15, "name": "Brésil — São Paulo, Rio de Janeiro, Salvador"},
+                {"@type": "ListItem", "position": 16, "name": "Mexique — Mexico, Cancún, Tulum"},
+                {"@type": "ListItem", "position": 17, "name": "Chine — Shanghai, Pékin, Hong Kong"},
+                {"@type": "ListItem", "position": 18, "name": "Italie — Rome, Venise, Florence"},
+                {"@type": "ListItem", "position": 19, "name": "Royaume-Uni — Londres, Édimbourg, Manchester"},
+                {"@type": "ListItem", "position": 20, "name": "Corée du Sud — Séoul, Busan, Jeju"},
+                {"@type": "ListItem", "position": 21, "name": "Émirats arabes unis — Dubaï, Abu Dhabi"}
+            ]
+        }
+        </script>
+
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />

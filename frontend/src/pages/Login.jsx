@@ -1,10 +1,15 @@
 import { useAuth } from "../context/AuthContext";
+import { Seo } from "../components/Seo";
 
 export default function Login() {
   const { login } = useAuth();
 
   return (
     <div className="min-h-screen w-full max-w-md mx-auto relative overflow-hidden bg-gradient-to-br from-rose-400 via-rose-400 to-orange-400 flex flex-col">
+      <Seo
+        title="Connexion"
+        description="Connecte-toi avec Google et accède aux bons plans voyage, anti-arnaques, phrases locales et à TripAI, ton assistant voyage IA — 21 pays, les plus grandes villes du monde."
+      />
       <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-white/10 blur-2xl" />
       <div className="absolute bottom-32 -left-16 w-48 h-48 rounded-full bg-orange-300/30 blur-2xl" />
 

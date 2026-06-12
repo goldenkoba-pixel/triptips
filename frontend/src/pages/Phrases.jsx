@@ -6,6 +6,7 @@ import { api } from "../lib/api";
 import { track } from "../lib/track";
 import { useTrip } from "../context/TripContext";
 import { useLang } from "../context/LanguageContext";
+import { Seo } from "../components/Seo";
 
 const CATEGORY_ORDER = ["Salutations", "Politesse", "Achats", "Restaurant", "Transport", "Urgence"];
 const CATEGORY_EMOJI = {
@@ -43,6 +44,19 @@ export default function Phrases() {
 
   return (
     <div className="pb-28">
+      <Seo
+        title={country ? `Phrases utiles en ${country.language} — ${country.name} ${country.flag}` : "Phrases utiles par pays"}
+        description={
+          country
+            ? `${phrases.length} phrases indispensables en ${country.language} avec prononciation : bonjour, merci, combien ça coûte, au secours… Parle comme un local en ${country.name}.`
+            : "Les phrases types indispensables (salutations, achats, restaurant, urgence) avec prononciation pour 21 pays : thaï, japonais, arabe, espagnol, vietnamien…"
+        }
+        keywords={
+          country
+            ? `phrases ${country.language}, parler ${country.language}, bonjour en ${country.language}, merci en ${country.language}, phrases voyage ${country.name}`
+            : "phrases utiles voyage, phrases par pays, prononciation, vocabulaire voyage"
+        }
+      />
       <header className="bg-gradient-to-br from-rose-400 to-orange-400 text-white px-6 pt-10 pb-8 rounded-b-[40px]">
         <h1 className="font-display text-4xl font-semibold">{t("phrasesTitle")}</h1>
         <p className="text-white/90 text-sm mt-1.5">

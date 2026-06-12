@@ -5,6 +5,7 @@ import { api } from "../lib/api";
 import { track } from "../lib/track";
 import { useTrip } from "../context/TripContext";
 import { useLang } from "../context/LanguageContext";
+import { Seo } from "../components/Seo";
 
 export default function Explore() {
   const { country, city, profile } = useTrip();
@@ -58,6 +59,19 @@ export default function Explore() {
 
   return (
     <div className="pb-28">
+      <Seo
+        title={country ? `Bons plans & arnaques ${country.name} ${country.flag}` : "Explorer les plus grandes villes du monde"}
+        description={
+          country
+            ? `${tips.length} conseils en ${country.name}${city ? ` à ${city}` : ""} : bons plans locaux, arnaques à éviter et règles culturelles. Plus les plus grandes villes du monde : Tokyo, Delhi, Shanghai, São Paulo…`
+            : "Les plus grandes villes du monde (Tokyo, Delhi, Shanghai, New York, Le Caire, Mexico…) et tous les bons plans voyage par pays."
+        }
+        keywords={
+          country
+            ? `bons plans ${country.name}, arnaques ${country.name}, règles locales ${country.name}${city ? `, ${city}` : ""}, plus grandes villes du monde`
+            : "plus grandes villes du monde, Tokyo, Delhi, Shanghai, New York, mégalopoles, bons plans voyage"
+        }
+      />
       <header className="bg-gradient-to-br from-rose-400 to-orange-400 text-white px-6 pt-10 pb-8 rounded-b-[40px]">
         <h1 className="font-display text-4xl font-semibold">{t("exploreTitle")}</h1>
         <p className="text-white/90 text-sm mt-1.5" data-testid="explore-context">

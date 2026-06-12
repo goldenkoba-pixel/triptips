@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /profile
+Disallow: /chat
+
+Sitemap: https://journey-tracker-191.preview.emergentagent.com/sitemap.xml

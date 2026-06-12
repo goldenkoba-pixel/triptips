@@ -30,14 +30,17 @@ Par pays : 4-6 villes (avec population, flag world_top pour les mégalopoles), 8
 
 ## Implémenté (12/06/2026)
 - ✅ MVP complet : auth Google, Home, Explore, Phrases, ChatAI streaming multi-tours, Profile
-- ✅ Seed 21 pays / 115 villes / 168 phrases / 126 tips
-- ✅ Testé : iteration_1.json — 100 % backend (15/15 pytest) + 100 % frontend (Playwright)
+- ✅ Seed 21 pays / 110 villes (avec lat/lng) / 168 phrases / 126 tips
+- ✅ Itération 2 : Défis & badges (11 défis, tracking d'événements, toasts de déblocage), Carte interactive react-leaflet (vue monde = grandes villes world_top, zoom pays via chips, popup → Explorer la ville), Toggle FR/EN (LanguageContext, UI chrome traduite, TripAI répond dans la langue choisie, persisté localStorage `triptips_lang`)
+- ✅ Itération 3 : SEO complet — index.html lang=fr, meta description/keywords (21 pays + grandes villes + mots-clés voyage), Open Graph, Twitter Card, 2 blocs JSON-LD (WebApplication + ItemList des 21 pays), sitemap.xml, robots.txt, manifest.json PWA, composant `Seo.jsx` (titres + meta dynamiques par page et par pays sélectionné)
+- ✅ Testé : iteration_1.json + iteration_2.json — 100 % backend (21/21 pytest) + 100 % frontend ; SEO auto-testé (titres dynamiques vérifiés)
 - Tests régression : `pytest /app/backend/tests/ -v`
+- Note : sur la preview, /robots.txt est intercepté par le proxy de la plateforme (notre fichier sera servi tel quel en déploiement) ; sitemap.xml et manifest.json sont bien servis.
 
 ## Backlog priorisé
-- **P1** : Apple Sign-In (si l'utilisateur fournit clés Apple Developer), plus de tips par ville/profil, toggle FR/EN
-- **P2** : Carte interactive (l'app originale avait /map Thaïlande), pages TDAC/Apps utiles, Défis & badges (gamification de l'app originale), audio TTS sur les phrases (OpenAI TTS via clé Emergent), favoris/sauvegarde de tips
-- **P3** : PWA installable, partage de bons plans, mode hors-ligne
+- **P1** : Apple Sign-In (refusé pour l'instant — pas de compte Apple Developer), audio TTS phrases (refusé par l'utilisateur), plus de tips par ville/profil
+- **P2** : Pages TDAC/Apps utiles (app originale), partage de bons plans (WhatsApp/lien), favoris/sauvegarde de tips, traduction EN du contenu DB (tips/phrases — actuellement UI seule)
+- **P3** : PWA installable (icônes), mode hors-ligne
 
 ## Notes techniques
 - EMERGENT_LLM_KEY dans backend/.env ; chat = coûts réels en crédits

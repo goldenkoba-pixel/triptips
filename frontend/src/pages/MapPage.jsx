@@ -7,6 +7,7 @@ import { api } from "../lib/api";
 import { track } from "../lib/track";
 import { useTrip } from "../context/TripContext";
 import { useLang } from "../context/LanguageContext";
+import { Seo } from "../components/Seo";
 
 const cityIcon = (emoji) =>
   L.divIcon({
@@ -63,7 +64,12 @@ export default function MapPage() {
   };
 
   return (
-    <div className="relative h-screen pb-16">
+    <div className="relative h-screen pb-16" data-testid="map-container">
+      <Seo
+        title="Carte interactive des plus grandes villes du monde"
+        description="Explore la carte mondiale TripTips : Tokyo, Delhi, Shanghai, New York, Le Caire, Mexico, São Paulo… Zoome sur un pays pour découvrir ses villes et leurs bons plans."
+        keywords="carte voyage interactive, plus grandes villes du monde, carte du monde voyage, mégalopoles"
+      />
       {/* Country chips overlay */}
       <div className="absolute top-0 left-0 right-0 z-[1000] pt-4 px-4">
         <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1" data-testid="map-country-chips">
@@ -101,7 +107,6 @@ export default function MapPage() {
         maxBoundsViscosity={1.0}
         scrollWheelZoom
         className="h-full w-full"
-        data-testid="map-container"
         attributionControl={false}
         zoomControl={false}
       >
