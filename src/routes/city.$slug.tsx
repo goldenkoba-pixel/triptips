@@ -11,11 +11,21 @@ import { CATEGORIES, CITIES, TIPS, type Category, type City } from "@/lib/thai-d
 export const Route = createFileRoute("/city/$slug")({
   head: ({ params }) => {
     const city = CITIES.find((c) => c.slug === params.slug);
+    const title = city ? `${city.name} — Bons plans & conseils | TripTips` : "Ville — TripTips";
+    const desc = city?.vibe ?? "Bons plans voyage et conseils locaux.";
+    const url = `https://triptips.lovable.app/city/${params.slug}`;
     return {
       meta: [
-        { title: city ? `${city.name} — TripTips` : "Ville — TripTips" },
-        { name: "description", content: city?.vibe ?? "Bons plans Thaïlande." },
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: title },
+        { property: "og:description", content: desc },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "article" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: desc },
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   loader: ({ params }) => {
