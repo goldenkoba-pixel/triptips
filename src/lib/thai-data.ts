@@ -882,6 +882,44 @@ export const CITIES: City[] = [
       apps: ["Bolt", "Booking", "Maps.me"],
     },
   },
+  {
+    slug: "sousse", country: "tunisia",
+    name: "Sousse", emoji: "🏖️", tagline: "Perle du Sahel",
+    vibe: "Médina UNESCO, plages, vie nocturne à Port El Kantaoui",
+    gradient: "from-coral to-sunset",
+    lat: 35.8256, lng: 10.6369,
+    budgetPerDay: { backpacker: "55 TND", mid: "150 TND", comfort: "380 TND+" },
+    neighborhoods: [
+      { name: "Médina", desc: "Ribat, Grande Mosquée, souks", emoji: "🕌" },
+      { name: "Boujaffar", desc: "Front de mer, plage centrale", emoji: "🌊" },
+      { name: "Port El Kantaoui", desc: "Marina, restos, vie nocturne", emoji: "⛵" },
+    ],
+    practical: {
+      transport: "Bolt fiable. Métro du Sahel vers Monastir/Mahdia.",
+      payment: "Cash roi. CB en hôtels.",
+      internet: "4G correcte. SIM Ooredoo recommandée.",
+      apps: ["Bolt", "Glovo", "Booking"],
+    },
+  },
+  {
+    slug: "hammamet", country: "tunisia",
+    name: "Hammamet", emoji: "🌴", tagline: "Station balnéaire chic",
+    vibe: "Plages fines, Yasmine Hammamet, médina paisible",
+    gradient: "from-lagoon to-palm",
+    lat: 36.4, lng: 10.6167,
+    budgetPerDay: { backpacker: "60 TND", mid: "170 TND", comfort: "420 TND+" },
+    neighborhoods: [
+      { name: "Vieille ville", desc: "Médina fortifiée face à la mer", emoji: "🏰" },
+      { name: "Yasmine Hammamet", desc: "Marina moderne, resorts", emoji: "⛵" },
+      { name: "Plage Nord", desc: "Sable fin, hôtels all-inclusive", emoji: "🏖️" },
+    ],
+    practical: {
+      transport: "Taxis jaunes au compteur. Louage vers Tunis (1h).",
+      payment: "Cash + CB en zone touristique.",
+      internet: "4G très correcte.",
+      apps: ["Bolt", "Booking", "Maps.me"],
+    },
+  },
 
   // ============ INDE (preview) ============
   {
