@@ -1,0 +1,158 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { api, PROFILES } from "../lib/api";
+import { useTrip } from "../context/TripContext";
+
+const TABS = [
+  { id: "", label: "Tous" },
+  { id: "bon_plan", label: "💎 Bons plans" },
+  { id: "arnaque", label: "⚠️ Arnaques" },
+  { id: "regle", label: "📋 Règles" },
+];
+
+const TYPE_STYLE = {
+  bon_plan: { badge: "Bon plan", cls: "bg-emerald-100 text-emerald-700" },
+  arnaque: { badge: "Arnaque", cls: "bg-red-100 text-red-600" },
+  regle: { badge: "Règle locale", cls: "bg-sky-100 text-sky-700" },
+};
+
+export default function Explore() {
+  const { country, city, profile } = useTrip();
+  const [tab, setTab] = useState("");
+  const [tips, setTips] = useState([]);
+  const [topCities, setTopCities] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    api.get("/cities/top").then((res) => setTopCities(res.data)).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!country?.slug) return;
+    setLoading(true);
+    const params = {};
+    if (tab) params.type = tab;
+    if (city) params.city = city;
+    if (profile) params.profile = profile;
+    api
+      .get(`/countries/${country.slug}/tips`, { params })
+      .then((res) => setTips(res.data))
+      .catch(() => {})
+      .finally(() => setLoading(false));
+  }, [country?.slug, city, profile, tab]);
+
+  const profileName = PROFILES.find((p) => p.id === profile)?.name;
+
+  return (
+    <div className="pb-28">
+      <header className="bg-gradient-to-br from-rose-400 to-orange-400 text-white px-6 pt-10 pb-8 rounded-b-[40px]">
+        <h1 className="font-display text-4xl font-semibold">Explorer</h1>
+        <p className="text-white/90 text-sm mt-1.5" data-testid="explore-context">
+          {country
+            ? `${country.flag} ${country.name}${city ? ` · ${city}` : ""}${profileName ? ` · ${profileName}` : ""}`
+            : "Sélectionne un pays sur l'accueil pour tes bons plans"}
+        </p>
+      </header>
+
+      {/* Top villes du monde */}
+      <section className="mt-7">
+        <h2 className="font-display text-2xl font-semibold text-[#16282E] mb-3 px-6">
+          🌍 Les plus grandes villes du monde
+        </h2>
+        <div className="flex gap-3 overflow-x-auto no-scrollbar px-6 pb-2" data-testid="top-cities-list">
+          {topCities.map((v) => (
+            <div
+              key={v.id}
+              data-testid={`top-city-${v.name}`}
+              className="flex-shrink-0 w-36 bg-white rounded-[24px] p-4 border border-[#16282E]/5 shadow-sm"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-2xl">{v.emoji}</span>
+                <span className="text-lg">{v.country_flag}</span>
+              </div>
+              <p className="font-bold text-sm mt-2 text-[#16282E]">{v.name}</p>
+              <p className="text-[11px] text-[#16282E]/55 leading-tight">{v.tagline}</p>
+              <p className="text-[11px] font-bold text-rose-500 mt-1.5">{v.population_m} M hab.</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Tips */}
+      <section className="mt-7 px-6">
+        <h2 className="font-display text-2xl font-semibold text-[#16282E] mb-3">
+          {country ? `Tes plans en ${country.name}` : "Tes bons plans"}
+        </h2>
+
+        {!country ? (
+          <Link
+            to="/"
+            data-testid="explore-go-home"
+            className="block bg-white rounded-[24px] p-6 text-center border border-dashed border-rose-300 text-sm text-[#16282E]/60"
+          >
+            👉 Choisis un pays sur l'accueil pour débloquer tes plans
+          </Link>
+        ) : (
+          <>
+            <div className="flex gap-2 overflow-x-auto no-scrollbar mb-4" data-testid="tips-tabs">
+              {TABS.map((t) => (
+                <button
+                  key={t.id}
+                  data-testid={`tips-tab-${t.id || "all"}`}
+                  onClick={() => setTab(t.id)}
+                  className={`flex-shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-colors ${
+                    tab === t.id
+                      ? "bg-gradient-to-r from-rose-400 to-orange-400 text-white shadow"
+                      : "bg-white text-[#16282E]/70 border border-[#16282E]/10"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
+            {loading ? (
+              <p className="text-sm text-[#16282E]/50 py-6 text-center">Chargement…</p>
+            ) : (
+              <div className="space-y-3" data-testid="tips-list">
+                {tips.map((tip, i) => {
+                  const style = TYPE_STYLE[tip.type];
+                  return (
+                    <motion.div
+                      key={tip.id}
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.04 }}
+                      data-testid={`tip-card-${tip.id}`}
+                      className="bg-white rounded-[24px] p-5 border border-[#16282E]/5 shadow-sm"
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className="text-2xl">{tip.emoji}</span>
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className={`text-[10px] font-bold uppercase tracking-wide rounded-full px-2.5 py-0.5 ${style.cls}`}>
+                              {style.badge}
+                            </span>
+                            {tip.city && (
+                              <span className="text-[10px] font-semibold text-[#16282E]/50">📍 {tip.city}</span>
+                            )}
+                          </div>
+                          <h3 className="font-bold text-[15px] text-[#16282E] mt-1.5">{tip.title}</h3>
+                          <p className="text-[13px] text-[#16282E]/65 mt-1 leading-relaxed">{tip.description}</p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+                {tips.length === 0 && (
+                  <p className="text-sm text-[#16282E]/50 py-6 text-center">Aucun plan dans cette catégorie pour l'instant.</p>
+                )}
+              </div>
+            )}
+          </>
+        )}
+      </section>
+    </div>
+  );
+}

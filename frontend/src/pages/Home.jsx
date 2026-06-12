@@ -1,0 +1,149 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Sparkles, ArrowRight } from "lucide-react";
+import { api, PROFILES } from "../lib/api";
+import { useTrip } from "../context/TripContext";
+import { useAuth } from "../context/AuthContext";
+
+const SectionTitle = ({ children }) => (
+  <h2 className="font-display text-2xl font-semibold text-[#16282E] mb-3 px-6">{children}</h2>
+);
+
+export default function Home() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const { country, city, profile, setCountry, setCity, setProfile } = useTrip();
+  const [countries, setCountries] = useState([]);
+  const [cities, setCities] = useState([]);
+
+  useEffect(() => {
+    api.get("/countries").then((res) => setCountries(res.data)).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!country?.slug) {
+      setCities([]);
+      return;
+    }
+    api.get(`/countries/${country.slug}`).then((res) => setCities(res.data.cities || [])).catch(() => {});
+  }, [country?.slug]);
+
+  const firstName = user?.name?.split(" ")[0] || "voyageur";
+
+  return (
+    <div className="pb-28">
+      {/* Hero */}
+      <motion.header
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="bg-gradient-to-br from-rose-400 to-orange-400 text-white px-6 pt-10 pb-10 rounded-b-[40px] relative overflow-hidden"
+      >
+        <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10" />
+        <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur rounded-full px-3.5 py-1 mb-4">
+          <Sparkles size={14} />
+          <span className="text-xs font-semibold">Hello {firstName} !</span>
+        </div>
+        <h1 className="font-display text-5xl font-semibold tracking-tight">TripTips</h1>
+        <p className="font-display italic text-xl mt-1.5">
+          {country ? `${country.flag} ${country.tagline}` : "🌍 Choisis ta prochaine aventure"}
+        </p>
+        <p className="text-white/90 text-sm mt-2 max-w-xs">
+          Choisis ton pays, ta ville, ton style — et découvre les vrais bons plans.
+        </p>
+      </motion.header>
+
+      {/* 1. Pays */}
+      <section className="mt-8">
+        <SectionTitle>1. Ton pays</SectionTitle>
+        <div className="flex gap-3 overflow-x-auto no-scrollbar px-6 pb-2" data-testid="country-list">
+          {countries.map((c) => (
+            <button
+              key={c.slug}
+              data-testid={`country-card-${c.slug}`}
+              onClick={() => setCountry(c)}
+              className={`flex-shrink-0 w-28 bg-white rounded-[24px] p-4 text-center border-2 transition-all hover:-translate-y-1 ${
+                country?.slug === c.slug
+                  ? "border-rose-400 shadow-md shadow-rose-200/60"
+                  : "border-[#16282E]/5 shadow-sm"
+              }`}
+            >
+              <span className="text-3xl">{c.flag}</span>
+              <p className="font-bold text-sm mt-1.5 text-[#16282E] leading-tight">{c.name}</p>
+              <p className="text-xs text-[#16282E]/55 mt-0.5">{c.currency}</p>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* 2. Ville */}
+      <section className="mt-7">
+        <SectionTitle>2. Ta ville</SectionTitle>
+        {cities.length === 0 ? (
+          <p className="px-6 text-sm text-[#16282E]/50">Choisis d'abord un pays ☝️</p>
+        ) : (
+          <div className="flex gap-3 overflow-x-auto no-scrollbar px-6 pb-2" data-testid="city-list">
+            {cities.map((v) => (
+              <button
+                key={v.name}
+                data-testid={`city-card-${v.name}`}
+                onClick={() => setCity(city === v.name ? null : v.name)}
+                className={`flex-shrink-0 w-32 bg-white rounded-[24px] p-4 text-center border-2 transition-all hover:-translate-y-1 ${
+                  city === v.name
+                    ? "border-rose-400 shadow-md shadow-rose-200/60"
+                    : "border-[#16282E]/5 shadow-sm"
+                }`}
+              >
+                <span className="w-12 h-12 mx-auto rounded-full bg-gradient-to-br from-rose-100 to-orange-100 flex items-center justify-center text-2xl">
+                  {v.emoji}
+                </span>
+                <p className="font-bold text-sm mt-2 text-[#16282E] leading-tight">{v.name}</p>
+                <p className="text-[11px] text-[#16282E]/55 mt-0.5 leading-tight">{v.tagline}</p>
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* 3. Profil */}
+      <section className="mt-7">
+        <SectionTitle>3. Ton profil</SectionTitle>
+        <div className="grid grid-cols-2 gap-3 px-6" data-testid="profile-list">
+          {PROFILES.map((p, i) => (
+            <button
+              key={p.id}
+              data-testid={`profile-card-${p.id}`}
+              onClick={() => setProfile(profile === p.id ? null : p.id)}
+              className={`bg-white rounded-[24px] p-4 text-left border-2 transition-all hover:-translate-y-1 ${
+                i === 4 ? "col-span-2" : ""
+              } ${
+                profile === p.id
+                  ? "border-rose-400 shadow-md shadow-rose-200/60"
+                  : "border-[#16282E]/5 shadow-sm"
+              }`}
+            >
+              <span className="text-2xl">{p.emoji}</span>
+              <p className="font-bold text-sm mt-1.5 text-[#16282E]">{p.name}</p>
+              <p className="text-xs text-[#16282E]/55 mt-0.5 leading-snug">{p.desc}</p>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <div className="px-6 mt-8">
+        <button
+          data-testid="see-tips-btn"
+          onClick={() => navigate("/explore")}
+          disabled={!country}
+          className="w-full rounded-full bg-gradient-to-r from-rose-400 to-orange-400 text-white font-bold py-4 px-8 shadow-lg shadow-rose-300/40 hover:-translate-y-1 transition-transform disabled:opacity-50 disabled:hover:translate-y-0 flex items-center justify-center gap-2"
+        >
+          Voir mes bons plans <ArrowRight size={18} />
+        </button>
+        <p className="text-center text-xs text-[#16282E]/50 mt-3">
+          Astuce : choisis une ville et un profil pour des plans plus ciblés.
+        </p>
+      </div>
+    </div>
+  );
+}
