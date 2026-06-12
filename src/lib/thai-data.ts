@@ -882,6 +882,44 @@ export const CITIES: City[] = [
       apps: ["Bolt", "Booking", "Maps.me"],
     },
   },
+  {
+    slug: "sousse", country: "tunisia",
+    name: "Sousse", emoji: "🏖️", tagline: "Perle du Sahel",
+    vibe: "Médina UNESCO, plages, vie nocturne à Port El Kantaoui",
+    gradient: "from-coral to-sunset",
+    lat: 35.8256, lng: 10.6369,
+    budgetPerDay: { backpacker: "55 TND", mid: "150 TND", comfort: "380 TND+" },
+    neighborhoods: [
+      { name: "Médina", desc: "Ribat, Grande Mosquée, souks", emoji: "🕌" },
+      { name: "Boujaffar", desc: "Front de mer, plage centrale", emoji: "🌊" },
+      { name: "Port El Kantaoui", desc: "Marina, restos, vie nocturne", emoji: "⛵" },
+    ],
+    practical: {
+      transport: "Bolt fiable. Métro du Sahel vers Monastir/Mahdia.",
+      payment: "Cash roi. CB en hôtels.",
+      internet: "4G correcte. SIM Ooredoo recommandée.",
+      apps: ["Bolt", "Glovo", "Booking"],
+    },
+  },
+  {
+    slug: "hammamet", country: "tunisia",
+    name: "Hammamet", emoji: "🌴", tagline: "Station balnéaire chic",
+    vibe: "Plages fines, Yasmine Hammamet, médina paisible",
+    gradient: "from-lagoon to-palm",
+    lat: 36.4, lng: 10.6167,
+    budgetPerDay: { backpacker: "60 TND", mid: "170 TND", comfort: "420 TND+" },
+    neighborhoods: [
+      { name: "Vieille ville", desc: "Médina fortifiée face à la mer", emoji: "🏰" },
+      { name: "Yasmine Hammamet", desc: "Marina moderne, resorts", emoji: "⛵" },
+      { name: "Plage Nord", desc: "Sable fin, hôtels all-inclusive", emoji: "🏖️" },
+    ],
+    practical: {
+      transport: "Taxis jaunes au compteur. Louage vers Tunis (1h).",
+      payment: "Cash + CB en zone touristique.",
+      internet: "4G très correcte.",
+      apps: ["Bolt", "Booking", "Maps.me"],
+    },
+  },
 
   // ============ INDE (preview) ============
   {
@@ -920,6 +958,63 @@ export const CITIES: City[] = [
       payment: "Cash + UPI. Shacks acceptent rarement la CB.",
       internet: "Jio fiable. Coworkings à Anjuna/Assagao.",
       apps: ["GoaMiles", "Uber", "Zomato", "Airalo"],
+    },
+  },
+  {
+    slug: "mumbai", country: "india",
+    name: "Mumbai", emoji: "🌆", tagline: "Bombay, capitale économique",
+    vibe: "Gateway of India, Bollywood, marchés et bord de mer",
+    gradient: "from-coral to-sunset",
+    lat: 19.076, lng: 72.8777,
+    budgetPerDay: { backpacker: "1800 INR", mid: "5000 INR", comfort: "12000 INR+" },
+    neighborhoods: [
+      { name: "Colaba / Fort", desc: "Gateway of India, cafés coloniaux", emoji: "🏛️" },
+      { name: "Bandra", desc: "Branché, cafés, Bollywood stars", emoji: "🎬" },
+      { name: "Marine Drive", desc: "Promenade en arc face à la mer", emoji: "🌅" },
+    ],
+    practical: {
+      transport: "Train local rapide mais bondé. Uber/Ola partout. Métro en extension.",
+      payment: "UPI roi. CB en mall et hôtels.",
+      internet: "Jio/Airtel 4G excellent.",
+      apps: ["Uber", "Ola", "Zomato", "Mumbai Local"],
+    },
+  },
+  {
+    slug: "jaipur", country: "india",
+    name: "Jaipur", emoji: "🐘", tagline: "Ville rose du Rajasthan",
+    vibe: "Palais des Vents, forts, bazars colorés",
+    gradient: "from-sunset to-gold",
+    lat: 26.9124, lng: 75.7873,
+    budgetPerDay: { backpacker: "1200 INR", mid: "3500 INR", comfort: "9000 INR+" },
+    neighborhoods: [
+      { name: "Old City (Pink City)", desc: "Hawa Mahal, City Palace, bazars", emoji: "🏯" },
+      { name: "Amer", desc: "Fort majestueux à 11 km", emoji: "🏰" },
+      { name: "Bani Park", desc: "Quartier calme, guesthouses", emoji: "🏡" },
+    ],
+    practical: {
+      transport: "Uber/Ola fiables. Tuk-tuk négocier avant.",
+      payment: "Cash + UPI. CB en hôtels.",
+      internet: "4G très bonne.",
+      apps: ["Uber", "Ola", "Zomato", "IRCTC"],
+    },
+  },
+  {
+    slug: "agra", country: "india",
+    name: "Agra", emoji: "🕌", tagline: "Le Taj Mahal",
+    vibe: "Taj Mahal au lever du soleil, Fort Rouge, héritage moghol",
+    gradient: "from-gold to-coral",
+    lat: 27.1767, lng: 78.0081,
+    budgetPerDay: { backpacker: "1000 INR", mid: "3000 INR", comfort: "8000 INR+" },
+    neighborhoods: [
+      { name: "Taj Ganj", desc: "Près du Taj Mahal, guesthouses", emoji: "🌅" },
+      { name: "Sadar Bazaar", desc: "Restos, shopping, vie locale", emoji: "🛍️" },
+      { name: "Fatehpur Sikri", desc: "Cité moghole abandonnée à 40 km", emoji: "🏛️" },
+    ],
+    practical: {
+      transport: "Train rapide Gatimaan depuis Delhi (1h40). Uber en ville.",
+      payment: "Cash recommandé. UPI en hôtels.",
+      internet: "4G correcte au centre.",
+      apps: ["Uber", "IRCTC", "Zomato"],
     },
   },
 
@@ -963,6 +1058,27 @@ export const CITIES: City[] = [
       apps: ["Maps.me", "Booking", "Orange Money"],
     },
   },
+  {
+    slug: "saly", country: "senegal",
+    name: "Saly", emoji: "🌴", tagline: "Station balnéaire de la Petite Côte",
+    vibe: "Plages, hôtels-clubs, pêche, ambiance détente",
+    gradient: "from-gold to-coral",
+    lat: 14.4419, lng: -17.0086,
+    budgetPerDay: { backpacker: "13000 XOF", mid: "35000 XOF", comfort: "90000 XOF+" },
+    neighborhoods: [
+      { name: "Saly Portudal", desc: "Cœur touristique, resorts, plage", emoji: "🏖️" },
+      { name: "Saly Niakh Niakhal", desc: "Plus calme, villas et locations", emoji: "🏡" },
+      { name: "Mbour", desc: "Marché aux poissons à 10 min", emoji: "🐟" },
+    ],
+    practical: {
+      transport: "Taxis locaux. Yango limité hors Dakar. Loue une voiture.",
+      payment: "Cash XOF. Hôtels acceptent CB.",
+      internet: "4G correcte en centre, faible sur les plages.",
+      apps: ["Yango", "Booking", "Orange Money"],
+    },
+  },
+
+
 
   // ============ ESPAGNE (preview) ============
   {
@@ -1022,6 +1138,44 @@ export const CITIES: City[] = [
       payment: "CB partout. Cash pour petits bars.",
       internet: "5G excellent.",
       apps: ["Cabify", "Sevici", "ElTenedor"],
+    },
+  },
+  {
+    slug: "valencia", country: "spain",
+    name: "Valence", emoji: "🍊", tagline: "Paella & Cité des Arts",
+    vibe: "Cité des Arts et des Sciences, plage Malvarrosa, paella authentique",
+    gradient: "from-palm to-gold",
+    lat: 39.4699, lng: -0.3763,
+    budgetPerDay: { backpacker: "40€", mid: "100€", comfort: "210€+" },
+    neighborhoods: [
+      { name: "Ciutat Vella", desc: "Vieille ville, cathédrale, Mercado Central", emoji: "🏛️" },
+      { name: "Ruzafa", desc: "Hipster, bars, street art", emoji: "🎨" },
+      { name: "Malvarrosa", desc: "Plage urbaine, paellas en bord de mer", emoji: "🏖️" },
+    ],
+    practical: {
+      transport: "Métro + Valenbisi (vélos). Tout accessible à pied/vélo.",
+      payment: "CB sans contact partout.",
+      internet: "5G excellent.",
+      apps: ["Valenbisi", "Cabify", "EMT Valencia", "ElTenedor"],
+    },
+  },
+  {
+    slug: "granada", country: "spain",
+    name: "Grenade", emoji: "🕌", tagline: "L'Alhambra magique",
+    vibe: "Alhambra, Albaicín, tapas gratuites avec chaque conso",
+    gradient: "from-sunset to-coral",
+    lat: 37.1773, lng: -3.5986,
+    budgetPerDay: { backpacker: "35€", mid: "90€", comfort: "200€+" },
+    neighborhoods: [
+      { name: "Albaicín", desc: "Quartier mauresque, vues sur l'Alhambra", emoji: "🌅" },
+      { name: "Sacromonte", desc: "Grottes flamenco, gitan", emoji: "💃" },
+      { name: "Centro", desc: "Cathédrale, tapas, vie étudiante", emoji: "🍷" },
+    ],
+    practical: {
+      transport: "Tout à pied. Bus C30/C32 pour l'Alhambra.",
+      payment: "CB partout. Cash pour petits bars.",
+      internet: "4G/5G excellent.",
+      apps: ["Cabify", "Alhambra Tickets", "ElTenedor"],
     },
   },
 ];
