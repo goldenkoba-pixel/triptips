@@ -960,6 +960,63 @@ export const CITIES: City[] = [
       apps: ["GoaMiles", "Uber", "Zomato", "Airalo"],
     },
   },
+  {
+    slug: "mumbai", country: "india",
+    name: "Mumbai", emoji: "🌆", tagline: "Bombay, capitale économique",
+    vibe: "Gateway of India, Bollywood, marchés et bord de mer",
+    gradient: "from-coral to-sunset",
+    lat: 19.076, lng: 72.8777,
+    budgetPerDay: { backpacker: "1800 INR", mid: "5000 INR", comfort: "12000 INR+" },
+    neighborhoods: [
+      { name: "Colaba / Fort", desc: "Gateway of India, cafés coloniaux", emoji: "🏛️" },
+      { name: "Bandra", desc: "Branché, cafés, Bollywood stars", emoji: "🎬" },
+      { name: "Marine Drive", desc: "Promenade en arc face à la mer", emoji: "🌅" },
+    ],
+    practical: {
+      transport: "Train local rapide mais bondé. Uber/Ola partout. Métro en extension.",
+      payment: "UPI roi. CB en mall et hôtels.",
+      internet: "Jio/Airtel 4G excellent.",
+      apps: ["Uber", "Ola", "Zomato", "Mumbai Local"],
+    },
+  },
+  {
+    slug: "jaipur", country: "india",
+    name: "Jaipur", emoji: "🐘", tagline: "Ville rose du Rajasthan",
+    vibe: "Palais des Vents, forts, bazars colorés",
+    gradient: "from-sunset to-gold",
+    lat: 26.9124, lng: 75.7873,
+    budgetPerDay: { backpacker: "1200 INR", mid: "3500 INR", comfort: "9000 INR+" },
+    neighborhoods: [
+      { name: "Old City (Pink City)", desc: "Hawa Mahal, City Palace, bazars", emoji: "🏯" },
+      { name: "Amer", desc: "Fort majestueux à 11 km", emoji: "🏰" },
+      { name: "Bani Park", desc: "Quartier calme, guesthouses", emoji: "🏡" },
+    ],
+    practical: {
+      transport: "Uber/Ola fiables. Tuk-tuk négocier avant.",
+      payment: "Cash + UPI. CB en hôtels.",
+      internet: "4G très bonne.",
+      apps: ["Uber", "Ola", "Zomato", "IRCTC"],
+    },
+  },
+  {
+    slug: "agra", country: "india",
+    name: "Agra", emoji: "🕌", tagline: "Le Taj Mahal",
+    vibe: "Taj Mahal au lever du soleil, Fort Rouge, héritage moghol",
+    gradient: "from-gold to-coral",
+    lat: 27.1767, lng: 78.0081,
+    budgetPerDay: { backpacker: "1000 INR", mid: "3000 INR", comfort: "8000 INR+" },
+    neighborhoods: [
+      { name: "Taj Ganj", desc: "Près du Taj Mahal, guesthouses", emoji: "🌅" },
+      { name: "Sadar Bazaar", desc: "Restos, shopping, vie locale", emoji: "🛍️" },
+      { name: "Fatehpur Sikri", desc: "Cité moghole abandonnée à 40 km", emoji: "🏛️" },
+    ],
+    practical: {
+      transport: "Train rapide Gatimaan depuis Delhi (1h40). Uber en ville.",
+      payment: "Cash recommandé. UPI en hôtels.",
+      internet: "4G correcte au centre.",
+      apps: ["Uber", "IRCTC", "Zomato"],
+    },
+  },
 
   // ============ SÉNÉGAL (preview) ============
   {
