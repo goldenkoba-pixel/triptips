@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TripRouteImport } from './routes/trip'
 import { Route as TdacRouteImport } from './routes/tdac'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as LawsRouteImport } from './routes/laws'
@@ -28,6 +29,11 @@ const TripRoute = TripRouteImport.update({
 const TdacRoute = TdacRouteImport.update({
   id: '/tdac',
   path: '/tdac',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SafetyRoute = SafetyRouteImport.update({
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/laws': typeof LawsRoute
   '/map': typeof MapRoute
   '/safety': typeof SafetyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tdac': typeof TdacRoute
   '/trip': typeof TripRoute
   '/city/$slug': typeof CitySlugRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/laws': typeof LawsRoute
   '/map': typeof MapRoute
   '/safety': typeof SafetyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tdac': typeof TdacRoute
   '/trip': typeof TripRoute
   '/city/$slug': typeof CitySlugRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/laws': typeof LawsRoute
   '/map': typeof MapRoute
   '/safety': typeof SafetyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tdac': typeof TdacRoute
   '/trip': typeof TripRoute
   '/city/$slug': typeof CitySlugRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/laws'
     | '/map'
     | '/safety'
+    | '/sitemap.xml'
     | '/tdac'
     | '/trip'
     | '/city/$slug'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/laws'
     | '/map'
     | '/safety'
+    | '/sitemap.xml'
     | '/tdac'
     | '/trip'
     | '/city/$slug'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/laws'
     | '/map'
     | '/safety'
+    | '/sitemap.xml'
     | '/tdac'
     | '/trip'
     | '/city/$slug'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   LawsRoute: typeof LawsRoute
   MapRoute: typeof MapRoute
   SafetyRoute: typeof SafetyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TdacRoute: typeof TdacRoute
   TripRoute: typeof TripRoute
   CitySlugRoute: typeof CitySlugRoute
@@ -174,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/tdac'
       fullPath: '/tdac'
       preLoaderRoute: typeof TdacRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/safety': {
@@ -243,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   LawsRoute: LawsRoute,
   MapRoute: MapRoute,
   SafetyRoute: SafetyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TdacRoute: TdacRoute,
   TripRoute: TripRoute,
   CitySlugRoute: CitySlugRoute,
@@ -250,3 +271,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
