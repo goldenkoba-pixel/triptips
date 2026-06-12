@@ -1058,6 +1058,27 @@ export const CITIES: City[] = [
       apps: ["Maps.me", "Booking", "Orange Money"],
     },
   },
+  {
+    slug: "saly", country: "senegal",
+    name: "Saly", emoji: "🌴", tagline: "Station balnéaire de la Petite Côte",
+    vibe: "Plages, hôtels-clubs, pêche, ambiance détente",
+    gradient: "from-gold to-coral",
+    lat: 14.4419, lng: -17.0086,
+    budgetPerDay: { backpacker: "13000 XOF", mid: "35000 XOF", comfort: "90000 XOF+" },
+    neighborhoods: [
+      { name: "Saly Portudal", desc: "Cœur touristique, resorts, plage", emoji: "🏖️" },
+      { name: "Saly Niakh Niakhal", desc: "Plus calme, villas et locations", emoji: "🏡" },
+      { name: "Mbour", desc: "Marché aux poissons à 10 min", emoji: "🐟" },
+    ],
+    practical: {
+      transport: "Taxis locaux. Yango limité hors Dakar. Loue une voiture.",
+      payment: "Cash XOF. Hôtels acceptent CB.",
+      internet: "4G correcte en centre, faible sur les plages.",
+      apps: ["Yango", "Booking", "Orange Money"],
+    },
+  },
+
+
 
   // ============ ESPAGNE (preview) ============
   {
